@@ -238,6 +238,9 @@ object YTPlayerUtils {
         // Resilient: the chosen main client can fail outright. Use getOrNull, not getOrThrow, so
         // one bad client never kills the whole resolution — the stream loop below falls through to
         // the next enabled client, and metadata is captured from the first client that returns OK.
+        // The last thrown /player failure: when no client answered at all it is the cause of "All clients failed",
+        // so a play lost to a dead network is seen (and not reported) as the connectivity failure it is.
+        var lastRequestFailure: Throwable? = null
         val mainPlayerResponse =
             YouTube.player(
                 videoId, playlistId, mainClient, signatureTimestamp,
@@ -246,7 +249,9 @@ object YTPlayerUtils {
                 // Distinguish thrown request/parse failures from genuine playability rejections
                 // (both otherwise surface as a null response downstream).
                 logPlayerRequestFailure(it, mainClient)
+                lastRequestFailure = it
             }.getOrNull()
+        var anyClientAnswered = mainPlayerResponse != null
         Timber.tag(TAG).d( "Main response status: ${mainPlayerResponse?.playabilityStatus?.status ?: "request failed"}")
         var audioConfig = mainPlayerResponse?.playerConfig?.audioConfig
         var videoDetails = mainPlayerResponse?.videoDetails
@@ -289,7 +294,9 @@ object YTPlayerUtils {
                         // A thrown network/HTTP/deserialization failure is not the same signal as
                         // a "Status NOT OK" playability rejection — log which one it was.
                         logPlayerRequestFailure(it, client)
+                        lastRequestFailure = it
                     }.getOrNull()
+                if (streamPlayerResponse != null) anyClientAnswered = true
             }
 
             // process current client response
@@ -420,7 +427,7 @@ object YTPlayerUtils {
             Timber.tag(TAG).e( "All clients failed for $videoId")
             throw PlaybackException(
                 "All clients failed for $videoId",
-                null,
+                if (anyClientAnswered) null else lastRequestFailure,
                 PlaybackException.ERROR_CODE_REMOTE_ERROR
             )
         }
