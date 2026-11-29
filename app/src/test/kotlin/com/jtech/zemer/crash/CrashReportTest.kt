@@ -155,6 +155,8 @@ class CrashReportTest {
         // the peer reset raised as a plain IOException, and ktor's EOF on a dropped socket (v40 reports)
         assertTrue(CrashReport.isConnectivityFailure(IOException("Connection reset by peer")))
         assertTrue(CrashReport.isConnectivityFailure(IOException("wrap", java.io.EOFException("Not enough data available"))))
+        // ktor's EOF when the device's HTTP proxy drops the CONNECT handshake (v41 report)
+        assertTrue(CrashReport.isConnectivityFailure(java.io.EOFException("Failed to parse CONNECT response: unexpected EOF")))
         assertFalse(CrashReport.isConnectivityFailure(java.io.EOFException("End of input at line 1"))) // a parser's EOF is a bug
         assertFalse(CrashReport.isConnectivityFailure(IllegalStateException("Connection reset")))
         assertFalse(CrashReport.isConnectivityFailure(IllegalStateException("search.zemer.io")))

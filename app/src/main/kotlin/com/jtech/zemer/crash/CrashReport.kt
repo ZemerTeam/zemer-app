@@ -152,7 +152,9 @@ internal object CrashReport {
             // the peer reset the connection (raised as a plain IOException by some socket paths, not a SocketException)
             (it is java.io.IOException && it.message?.contains("Connection reset", ignoreCase = true) == true) ||
             // ktor: the socket closed before a response was fully read (kotlinx.io's EOFException is java.io's)
-            (it is java.io.EOFException && it.message?.contains("Not enough data available") == true)
+            (it is java.io.EOFException && it.message?.contains("Not enough data available") == true) ||
+            // ktor: the device's HTTP proxy closed the connection during the CONNECT handshake
+            (it is java.io.EOFException && it.message?.contains("Failed to parse CONNECT response") == true)
     }
 
     private fun chain(throwable: Throwable): List<Throwable> {
