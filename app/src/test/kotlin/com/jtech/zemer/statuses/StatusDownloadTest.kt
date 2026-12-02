@@ -15,6 +15,12 @@ class StatusDownloadTest {
     )
 
     @Test
+    fun `save is offered only for the kinds the gallery can hold`() {
+        assertEquals(setOf("video", "image", "text"), SAVEABLE_STATUS_KINDS)
+        assertTrue("audio" !in SAVEABLE_STATUS_KINDS) // v41 crash: Save on an audio status threw
+    }
+
+    @Test
     fun `encode then decode round-trips every field`() {
         val items = listOf(sample("a", "video"), sample("b", "text"), sample("c", "image"))
         val decoded = StatusDownload.decodeList(StatusDownload.encodeList(items))

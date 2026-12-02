@@ -576,7 +576,8 @@ fun StoryScreen(
 
         // Whether the save FAB (bottom-right) is currently shown - the caption reserves space on its right
         // for it so the caption's copy icon never sits under the FAB.
-        val fabShowing = !blockVideos && !showDateSheet && !captionExpanded && currentPost != null && posts != null
+        val fabShowing = !blockVideos && !showDateSheet && !captionExpanded && currentPost != null && posts != null &&
+            currentPost.kind in com.jtech.zemer.statuses.SAVEABLE_STATUS_KINDS
 
         // Bottom overlay: a "jump to date" chevron (when the creator posted on more than one day), then
         // the caption. Inset above the system navigation bar so nothing is clipped by the gesture pill.
