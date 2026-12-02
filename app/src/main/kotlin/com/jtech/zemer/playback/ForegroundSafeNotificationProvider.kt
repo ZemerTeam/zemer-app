@@ -44,5 +44,5 @@ internal inline fun ignoringForegroundRefusal(
     }
 }
 
-private fun isForegroundStartRefusal(e: Throwable): Boolean =
+internal fun isForegroundStartRefusal(e: Throwable): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && e is ForegroundServiceStartNotAllowedException

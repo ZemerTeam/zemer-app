@@ -65,8 +65,12 @@ class MediaStoreDownloadService : Service() {
                 return
             }
             val intent = Intent(context, MediaStoreDownloadService::class.java)
-            kotlin.runCatching { context.startForegroundService(intent) }
-                .onFailure { Timber.e(it, "Failed to start MediaStoreDownloadService") }
+            kotlin.runCatching { context.startForegroundService(intent) }.onFailure {
+                // Android 12+ refuses a foreground start while the app is in the background (a download
+                // enqueued from playback or sync): the download still runs, only without the notification.
+                if (isForegroundStartRefusal(it)) Timber.w(it, "Download service start not allowed in the background")
+                else Timber.e(it, "Failed to start MediaStoreDownloadService")
+            }
         }
     }
 
