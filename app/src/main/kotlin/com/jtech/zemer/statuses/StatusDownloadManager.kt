@@ -118,5 +118,8 @@ class StatusDownloadManager @Inject constructor(
     }
 }
 
+/** The status kinds [StatusDownloadManager.save] can write to the gallery; the viewer offers Save only for these. */
+val SAVEABLE_STATUS_KINDS = setOf("video", "image", "text")
+
 /** A status whose media path the platform did not send: nothing to save, and nothing to report. */
 internal class MissingStatusMedia : Exception("status media url was null")
