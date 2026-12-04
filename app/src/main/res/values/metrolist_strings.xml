@@ -261,6 +261,7 @@
     <string name="login_filter_blocks_playback">I have a filter</string>
     <string name="relay_error_unavailable">This track is not available.</string>
     <string name="relay_error_retry">Trouble finding a stream, try again.</string>
+    <string name="relay_error_download_limit">Daily download limit reached, try again tomorrow.</string>
     <string name="stream_source_order">Current order</string>
     <string name="stream_source_web_clients">Web clients</string>
     <string name="stream_source_native_clients">Native clients</string>

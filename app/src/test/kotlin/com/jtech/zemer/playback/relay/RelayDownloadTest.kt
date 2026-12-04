@@ -48,6 +48,13 @@ class RelayDownloadTest {
     }
 
     @Test
+    fun `relay 429 daily cap fails fast`() {
+        // v41 retried a 429 /download every 1-3 s: a retry gets the same cap.
+        assertEquals(RelayDownload.HttpErrorAction.LIMITED, RelayDownload.classifyHttpError(isRelay = true, code = 429))
+        assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = false, code = 429))
+    }
+
+    @Test
     fun `relay 502 and 503 are transient (retry with message)`() {
         assertEquals(RelayDownload.HttpErrorAction.TRANSIENT, RelayDownload.classifyHttpError(isRelay = true, code = 502))
         assertEquals(RelayDownload.HttpErrorAction.TRANSIENT, RelayDownload.classifyHttpError(isRelay = true, code = 503))

@@ -2785,7 +2785,7 @@ class MusicService :
                 // without it an .ogg/.opus download fails with "Source error" into a re-download loop.
                 arrayOf(MatroskaExtractor(), FragmentedMp4Extractor(), Mp4Extractor(), OggExtractor())
             },
-        )
+        ).setLoadErrorHandlingPolicy(com.jtech.zemer.playback.relay.RelayLoadErrorPolicy)
         // SABR video mode: a `sabrvideo://<id>` item is a dual-track SABR session (video-only + audio,
         // both cache-free, resolved by SabrVideoResolver). Its two children read the isolated SABR-video
         // DataSources (never the DIRECT/relay factory), merged like an adaptive rung. Same extractors
