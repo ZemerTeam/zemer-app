@@ -15,8 +15,8 @@
 | BuildConfig fields visible in Gradle | `ARCHITECTURE`, `COMMIT_HASH`, `RUN_NUMBER`, `GOOGLE_TOKEN_EXCHANGE_URL`, `CONTENT_MIRROR_URL`, `ZEMER_LYRICS_BASE_URL` |
 | Room schema directory | `app/schemas` |
 | Native build | Yes (see `build-release.md`) |
-| Tracked app paths | `1180` |
-| Tracked app Kotlin files | `879` (`645` in `src/main`, `230` in `src/test`, `4` in `src/androidTest`) |
+| Tracked app paths | `1181` |
+| Tracked app Kotlin files | `880` (`646` in `src/main`, `230` in `src/test`, `4` in `src/androidTest`) |
 | Tracked app resource paths | `215` |
 | Tracked app asset paths | `0` in `src/main` (`3` test fixtures under `src/androidTest/assets`) |
 | Tracked app Room schema files | `36` |
@@ -74,7 +74,7 @@
 | `com.jtech.zemer.payments` | 1 |
 | `com.jtech.zemer.playback` | 52 |
 | `com.jtech.zemer.playback.queues` | 7 |
-| `com.jtech.zemer.playback.relay` | 4 |
+| `com.jtech.zemer.playback.relay` | 5 |
 | `com.jtech.zemer.playback.sabr` | 14 |
 | `com.jtech.zemer.recognition` | 9 |
 | `com.jtech.zemer.recognition.shazam` | 2 |
@@ -142,7 +142,7 @@
 | `com/jtech/zemer/payments` | 1 |
 | `com/jtech/zemer/playback` | 52 |
 | `com/jtech/zemer/playback/queues` | 7 |
-| `com/jtech/zemer/playback/relay` | 4 |
+| `com/jtech/zemer/playback/relay` | 5 |
 | `com/jtech/zemer/playback/sabr` | 14 |
 | `com/jtech/zemer/recognition` | 9 |
 | `com/jtech/zemer/recognition/shazam` | 2 |
