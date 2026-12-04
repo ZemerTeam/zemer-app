@@ -775,16 +775,16 @@ constructor(
             // Must rethrow — otherwise the retry branch below would swallow it, resurrect the download,
             // overwrite the CANCELLED state, and pin the foreground notification service open forever.
             throw e
-        } catch (e: RelayUnavailableException) {
-            // A relay 404: the track is genuinely unavailable. Fail immediately (no 3x retry) with the
-            // same contracted message the playback path surfaces.
-            Timber.w("Relay download unavailable (404) for ${song.id}")
+        } catch (e: RelayFinalException) {
+            // A relay 404 (unavailable) or 429 (daily cap): a retry gets the same answer. Fail immediately
+            // (no 3x retry) with the relay's message.
+            Timber.w("Relay download refused for ${song.id}: ${e.message}")
             updateDownloadState(
                 song.id,
                 DownloadState(
                     songId = song.id,
                     status = DownloadState.Status.FAILED,
-                    error = context.getString(R.string.relay_error_unavailable),
+                    error = e.message,
                     retryAttempt = retryAttempt,
                 ),
             )
@@ -822,9 +822,9 @@ constructor(
         }
     }
 
-    /** A relay /download returned 404: the track is genuinely unavailable, so the download must fail fast
-     *  (no retry) with the contracted message rather than the generic retry-then-fail path. */
-    private class RelayUnavailableException : Exception("Relay: track unavailable (404)")
+    /** A relay /download answer a retry cannot change (404 unavailable, 429 daily cap): the download fails
+     *  fast (no retry) with [message] rather than the generic retry-then-fail path. */
+    private class RelayFinalException(message: String) : Exception(message)
 
     /**
      * Best-effort media duration in seconds from a downloaded file, for RELAY/SABR downloads where there is no
@@ -1086,7 +1086,10 @@ constructor(
             response.close()
             when (RelayDownload.classifyHttpError(isRelay, responseCode)) {
                 // Genuinely unavailable: fail fast (no 3x retry) with the contracted message.
-                RelayDownload.HttpErrorAction.UNAVAILABLE -> throw RelayUnavailableException()
+                RelayDownload.HttpErrorAction.UNAVAILABLE ->
+                    throw RelayFinalException(context.getString(R.string.relay_error_unavailable))
+                RelayDownload.HttpErrorAction.LIMITED ->
+                    throw RelayFinalException(context.getString(R.string.relay_error_download_limit))
                 // Transient relay/upstream error: retryable, but the message the user finally sees should be
                 // the contracted one, not a raw "HTTP error 502" — it rides the exception to the FAILED state.
                 RelayDownload.HttpErrorAction.TRANSIENT -> throw Exception(context.getString(R.string.relay_error_retry))
