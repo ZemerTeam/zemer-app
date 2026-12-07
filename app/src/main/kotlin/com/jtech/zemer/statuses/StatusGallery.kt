@@ -31,15 +31,15 @@ object StatusGallery {
     private fun moviesDir(creatorName: String) =
         "${Environment.DIRECTORY_MOVIES}/$ZEMER/$STATUS/${sanitizeCreatorForFile(creatorName)}"
 
-    /** Save downloaded image bytes under the creator's images folder; [baseName] has no extension. */
-    suspend fun saveImage(context: Context, bytes: ByteArray, mime: String, creatorName: String, baseName: String): Uri =
+    /** Save a downloaded image file under the creator's images folder; [baseName] has no extension. */
+    suspend fun saveImage(context: Context, file: File, mime: String, creatorName: String, baseName: String): Uri =
         write(context, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, picturesDir(creatorName), mime,
-            imageExt(mime), baseName) { it.write(bytes) }
+            imageExt(mime), baseName) { out -> file.inputStream().use { it.copyTo(out) } }
 
-    /** Save downloaded video bytes under the creator's movies folder. */
-    suspend fun saveVideo(context: Context, bytes: ByteArray, mime: String, creatorName: String, baseName: String): Uri =
+    /** Save a downloaded video file under the creator's movies folder. */
+    suspend fun saveVideo(context: Context, file: File, mime: String, creatorName: String, baseName: String): Uri =
         write(context, MediaStore.Video.Media.EXTERNAL_CONTENT_URI, moviesDir(creatorName), mime,
-            videoExt(mime), baseName) { it.write(bytes) }
+            videoExt(mime), baseName) { out -> file.inputStream().use { it.copyTo(out) } }
 
     /** Save a rendered bitmap (a text status) as a PNG under the creator's images folder. */
     suspend fun saveBitmap(context: Context, bitmap: Bitmap, creatorName: String, baseName: String): Uri =

@@ -69,7 +69,8 @@ object AudioResampler {
             for (i in 0 until outputLength) {
                 ensureActive()
                 val srcPos = i / ratio
-                val srcIndex = srcPos.toInt()
+                // Clamped: in range by arithmetic, yet an Android 8.1 device (MP5) read one past the end here.
+                val srcIndex = minOf(srcPos.toInt(), inputSamples.size - 1)
                 val fraction = srcPos - srcIndex
                 val sample = if (srcIndex + 1 < inputSamples.size) {
                     (inputSamples[srcIndex] * (1.0 - fraction) + inputSamples[srcIndex + 1] * fraction)

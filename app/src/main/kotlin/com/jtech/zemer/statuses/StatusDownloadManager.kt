@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import okhttp3.Request
-import java.io.ByteArrayOutputStream
+import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -45,13 +45,11 @@ class StatusDownloadManager @Inject constructor(
         val creatorName = creator.displayName
         val baseName = statusDownloadStamp(post.postedAt)
         val uri: Uri = when (post.kind) {
-            "video" -> {
-                val (bytes, mime) = fetch(statusMediaUrl(post.mediaPath), onProgress)
-                StatusGallery.saveVideo(context, bytes, mime.ifBlank { "video/mp4" }, creatorName, baseName)
+            "video" -> fetched(statusMediaUrl(post.mediaPath), onProgress) { file, mime ->
+                StatusGallery.saveVideo(context, file, mime.ifBlank { "video/mp4" }, creatorName, baseName)
             }
-            "image" -> {
-                val (bytes, mime) = fetch(statusMediaUrl(post.mediaPath), onProgress)
-                StatusGallery.saveImage(context, bytes, mime.ifBlank { "image/jpeg" }, creatorName, baseName)
+            "image" -> fetched(statusMediaUrl(post.mediaPath), onProgress) { file, mime ->
+                StatusGallery.saveImage(context, file, mime.ifBlank { "image/jpeg" }, creatorName, baseName)
             }
             "text" -> {
                 val bitmap = renderTextBitmap?.invoke()
@@ -82,19 +80,38 @@ class StatusDownloadManager @Inject constructor(
         store.remove(download.id)
     }
 
-    private suspend fun fetch(
+    /**
+     * Downloads [url] into a temporary cache file and hands it to [save] with its mime type. A file, not a
+     * byte array: a video status can be tens of MB, more than a small heap holds (v41: 128 MB heap, a 38 MB
+     * video). A failed download never reaches the gallery; the temporary file is always deleted.
+     */
+    private suspend fun <T> fetched(
         url: String?,
-        onProgress: (Float) -> Unit = {},
-    ): Pair<ByteArray, String> = withContext(Dispatchers.IO) {
+        onProgress: (Float) -> Unit,
+        save: suspend (File, String) -> T,
+    ): T {
         // the platform listed the status without its media: the save fails (the caller says so), not a bug
         if (url == null) throw MissingStatusMedia()
+        val file = withContext(Dispatchers.IO) { File.createTempFile("status", null, context.cacheDir) }
+        try {
+            return save(file, download(url, file, onProgress))
+        } finally {
+            file.delete()
+        }
+    }
+
+    /** Writes [url]'s body into [file] and returns its mime type. */
+    private suspend fun download(
+        url: String,
+        file: File,
+        onProgress: (Float) -> Unit,
+    ): String = withContext(Dispatchers.IO) {
         http.newCall(Request.Builder().url(url).build()).execute().use { response ->
             require(response.isSuccessful) { "status media fetch failed: HTTP ${response.code}" }
             val body = response.body ?: error("empty status media body")
             val mime = body.contentType()?.toString()?.substringBefore(';')?.trim().orEmpty()
             val total = body.contentLength() // -1 if the server didn't send Content-Length
-            val out = ByteArrayOutputStream(if (total > 0) total.toInt() else 32 * 1024)
-            body.byteStream().use { input ->
+            file.outputStream().use { out -> body.byteStream().use { input ->
                 val buffer = ByteArray(16 * 1024)
                 var read = 0L
                 var lastReported = 0f
@@ -112,8 +129,8 @@ class StatusDownloadManager @Inject constructor(
                         }
                     }
                 }
-            }
-            out.toByteArray() to mime
+            } }
+            mime
         }
     }
 }
