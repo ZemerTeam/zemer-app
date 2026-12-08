@@ -435,6 +435,12 @@ enum class PlayerBackgroundStyle {
 }
 
 val TopSize = stringPreferencesKey("topSize")
+
+/**
+ * The "My Top" length stored under [TopSize], or 50. The settings field accepts only a positive number, but a
+ * synced or restored value skips it (v41 crashed opening My Top on "100,000").
+ */
+fun topSizeOf(stored: String?): Int = stored?.toIntOrNull()?.takeIf { it > 0 } ?: 50
 val HistoryDuration = floatPreferencesKey("historyDuration")
 
 val PlayerButtonsStyleKey = stringPreferencesKey("player_buttons_style")

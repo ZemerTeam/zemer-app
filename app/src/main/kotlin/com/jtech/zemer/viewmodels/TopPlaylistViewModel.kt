@@ -33,6 +33,6 @@ constructor(
     val topSongs =
         topPeriod
             .flatMapLatest { period ->
-                database.mostPlayedSongs(period.toTimeMillis(), top.toInt())
+                database.mostPlayedSongs(period.toTimeMillis(), com.jtech.zemer.constants.topSizeOf(top))
             }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 }

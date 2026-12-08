@@ -18,6 +18,7 @@ import com.jtech.zemer.constants.ArtistSortDescendingKey
 import com.jtech.zemer.constants.ArtistSortType
 import com.jtech.zemer.constants.ArtistSortTypeKey
 import com.jtech.zemer.constants.MyTopFilter
+import com.jtech.zemer.constants.topSizeOf
 import com.jtech.zemer.constants.PlaylistSortDescendingKey
 import com.jtech.zemer.constants.PlaylistSortType
 import com.jtech.zemer.constants.PlaylistSortTypeKey
@@ -248,7 +249,7 @@ constructor(
 
     val topValue =
         context.dataStore.data
-            .map { it[TopSize] ?: "50" }
+            .map { topSizeOf(it[TopSize]).toString() }
             .distinctUntilChanged()
 }
 
@@ -273,7 +274,7 @@ constructor(
     }
     val topValue =
         context.dataStore.data
-            .map { it[TopSize] ?: "50" }
+            .map { topSizeOf(it[TopSize]).toString() }
             .distinctUntilChanged()
     var artists =
         database
@@ -349,7 +350,7 @@ class LibraryAutoPlaylistViewModel @Inject constructor(
 
     private val topSize =
         context.dataStore.data
-            .map { it[TopSize] ?: "50" }
+            .map { topSizeOf(it[TopSize]).toString() }
             .distinctUntilChanged()
             .stateIn(viewModelScope, SharingStarted.Lazily, "50")
 
