@@ -23,4 +23,15 @@ class PreferenceKeysTest {
         val duplicates = names.groupingBy { it }.eachCount().filterValues { it > 1 }
         assertEquals("duplicate DataStore storage names: $duplicates", emptyMap<String, Int>(), duplicates)
     }
+
+    @Test
+    fun `a stored My Top length that is not a positive Int falls back to 50`() {
+        assertEquals(100, topSizeOf("100"))
+        assertEquals(50, topSizeOf(null))
+        // v41 crashed opening My Top on these synced values
+        assertEquals(50, topSizeOf("100,000"))
+        assertEquals(50, topSizeOf("10000000000000000"))
+        assertEquals(50, topSizeOf("0"))
+        assertEquals(50, topSizeOf("-5"))
+    }
 }
