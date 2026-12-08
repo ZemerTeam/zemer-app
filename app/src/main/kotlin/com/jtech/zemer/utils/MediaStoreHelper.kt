@@ -76,7 +76,23 @@ class MediaStoreHelper(private val context: Context) {
 
     private fun primaryVolumePresent(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
-            MediaStore.VOLUME_EXTERNAL_PRIMARY in MediaStore.getExternalVolumeNames(context)
+            MediaStore.VOLUME_EXTERNAL_PRIMARY in MediaStore.getExternalVolumeNames(context) &&
+            primaryVolumeQueryable()
+
+    /**
+     * Some devices list the primary volume before MediaProvider has attached it, and every query on it then throws
+     * "Volume external_primary not found". A query that matches nothing tells them apart.
+     */
+    private fun primaryVolumeQueryable(): Boolean =
+        runCatching {
+            context.contentResolver.query(
+                MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+                arrayOf(MediaStore.Audio.Media._ID),
+                "${MediaStore.Audio.Media._ID} = -1",
+                null,
+                null,
+            )?.close()
+        }.exceptionOrNull() !is IllegalArgumentException
 
     /** [canSaveDownload] for this device. Reads a preference: call off the main thread. */
     fun canSaveDownload(video: Boolean): Boolean =
