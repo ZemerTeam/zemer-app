@@ -114,6 +114,37 @@ class LatestReleasesStoreTest {
         assertEquals(2, LatestReleasesStore.refresh().size)
     }
 
+    @Test
+    fun `Zemer's route is read first, and the original feed only when it fails`() = runBlocking {
+        val urls = listOf("zemer", "original")
+        val asked = mutableListOf<String>()
+        val ok = LatestReleasesStore.FetchOutcome.Success(sampleBody, "e")
+
+        val first = LatestReleasesStore.fetchFirst(urls, null) { url, _ -> asked += url; ok }
+        assertEquals(ok, first)
+        assertEquals(listOf("zemer"), asked)
+
+        // 304 from Zemer's route keeps the cache; the original feed is not asked
+        asked.clear()
+        val unchanged = LatestReleasesStore.fetchFirst(urls, "e") { url, _ ->
+            asked += url; LatestReleasesStore.FetchOutcome.NotModified
+        }
+        assertEquals(LatestReleasesStore.FetchOutcome.NotModified, unchanged)
+        assertEquals(listOf("zemer"), asked)
+
+        // an HTTP failure or a throw on Zemer's route falls back to the original feed
+        asked.clear()
+        val fellBack = LatestReleasesStore.fetchFirst(urls, null) { url, _ ->
+            asked += url
+            if (url == "zemer") throw java.io.IOException("unreachable") else ok
+        }
+        assertEquals(ok, fellBack)
+        assertEquals(urls, asked)
+
+        val bothDown = LatestReleasesStore.fetchFirst(urls, null) { _, _ -> LatestReleasesStore.FetchOutcome.Failure }
+        assertEquals(LatestReleasesStore.FetchOutcome.Failure, bothDown)
+    }
+
     private companion object {
         const val NOW = 1_750_000_000_000L
     }

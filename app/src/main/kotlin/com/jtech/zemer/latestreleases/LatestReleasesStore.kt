@@ -1,6 +1,7 @@
 package com.jtech.zemer.latestreleases
 
 import android.content.Context
+import com.jtech.zemer.net.ZemerHeaders
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
@@ -17,12 +18,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import timber.log.Timber
 import java.io.File
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * The "latest releases" feed: recent releases from kosher (whitelisted) artists, precomputed
- * server-side and served as a small JSON. Mirrors the shape produced by the VPS builder
- * (flipphoneguy-api `/?page=zemer_releases`); `ignoreUnknownKeys` keeps the app forward-
- * compatible if the server adds fields.
+ * server-side and served as a small JSON. Mirrors the shape produced by the original builder
+ * (flipphoneguy-api `/?page=zemer_releases`), which Zemer's `/latest-releases` serves merged with the
+ * releases that feed misses; `ignoreUnknownKeys` keeps the app forward-compatible if the server adds fields.
  */
 @Serializable
 data class LatestReleasesFeed(
@@ -67,7 +69,12 @@ data class LatestRelease(
  */
 object LatestReleasesStore {
     private const val TAG = "Zemer_LatestReleases"
-    private const val FEED_URL = "https://flipphoneguy.duckdns.org/?page=zemer_releases"
+    // Zemer's route first (the original feed plus the releases it misses), then the original feed when
+    // Zemer's route fails, so the section still fills while either server is down.
+    private val FEED_URLS = listOf(
+        "https://search.zemer.io/latest-releases",
+        "https://flipphoneguy.duckdns.org/?page=zemer_releases",
+    )
     private const val MAX_ATTEMPTS = 3
 
     // A cached feed older than this (since its last successful fetch) is treated as gone: the server
@@ -90,7 +97,9 @@ object LatestReleasesStore {
 
     private val mutex = Mutex()
 
-    private val httpClient: HttpClient by lazy { HttpClient(CIO) }
+    // Signed on Zemer's host only (the plugin is host-gated). Keep Ktor's default User-Agent: the CDN in front
+    // of search.zemer.io admits the app by it.
+    private val httpClient: HttpClient by lazy { HttpClient(CIO) { install(ZemerHeaders.KtorPlugin) } }
 
     /** Result of one network attempt. Kept internal so tests can drive it without Ktor. */
     internal sealed interface FetchOutcome {
@@ -102,7 +111,7 @@ object LatestReleasesStore {
     // Test seams.
     internal var cacheDirForTest: File? = null
     internal var nowProvider: () -> Long = System::currentTimeMillis
-    internal var fetcher: suspend (etag: String?) -> FetchOutcome = ::httpFetch
+    internal var fetcher: suspend (etag: String?) -> FetchOutcome = { etag -> fetchFirst(FEED_URLS, etag, ::httpFetch) }
     internal var retryDelayMs = 1500L
 
     fun initialize(context: Context) {
@@ -174,13 +183,33 @@ object LatestReleasesStore {
         return feed.releases
     }
 
-    private suspend fun httpFetch(etag: String?): FetchOutcome {
-        val response: HttpResponse = httpClient.get(FEED_URL) {
+    /** The first of [urls] that answers (200 or 304); a failure or exception moves on to the next. */
+    internal suspend fun fetchFirst(
+        urls: List<String>,
+        etag: String?,
+        fetchOne: suspend (url: String, etag: String?) -> FetchOutcome,
+    ): FetchOutcome {
+        for (url in urls) {
+            val outcome = try {
+                fetchOne(url, etag)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.tag(TAG).w(e, "Feed fetch from $url threw: ${e.message}")
+                FetchOutcome.Failure
+            }
+            if (outcome != FetchOutcome.Failure) return outcome
+        }
+        return FetchOutcome.Failure
+    }
+
+    private suspend fun httpFetch(url: String, etag: String?): FetchOutcome {
+        val response: HttpResponse = httpClient.get(url) {
             if (!etag.isNullOrEmpty()) header(HttpHeaders.IfNoneMatch, etag)
         }
         if (response.status == HttpStatusCode.NotModified) return FetchOutcome.NotModified
         if (!response.status.isSuccess()) {
-            Timber.tag(TAG).w("Feed fetch HTTP ${response.status.value}")
+            Timber.tag(TAG).w("Feed fetch from $url: HTTP ${response.status.value}")
             return FetchOutcome.Failure
         }
         return FetchOutcome.Success(response.bodyAsText(), response.headers[HttpHeaders.ETag])
