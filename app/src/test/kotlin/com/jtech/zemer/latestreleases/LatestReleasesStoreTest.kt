@@ -141,6 +141,14 @@ class LatestReleasesStoreTest {
         assertEquals(ok, fellBack)
         assertEquals(urls, asked)
 
+        asked.clear()
+        val httpFellBack = LatestReleasesStore.fetchFirst(urls, null) { url, _ ->
+            asked += url
+            if (url == "zemer") LatestReleasesStore.FetchOutcome.Failure else ok
+        }
+        assertEquals(ok, httpFellBack)
+        assertEquals(urls, asked)
+
         val bothDown = LatestReleasesStore.fetchFirst(urls, null) { _, _ -> LatestReleasesStore.FetchOutcome.Failure }
         assertEquals(LatestReleasesStore.FetchOutcome.Failure, bothDown)
     }
