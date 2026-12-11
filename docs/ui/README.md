@@ -131,7 +131,7 @@ Every `@Composable fun` per UI file (extension receivers dropped, so `BoxScope.X
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BackTopAppBar.kt` | 59 | zemerTopAppBarColors, BackTopAppBar |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BigSeekBar.kt` | 58 | BigSeekBar |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheet.kt` | 348 | BottomSheet, rememberBottomSheetState |
-| `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetMenu.kt` | 87 | BottomSheetMenu |
+| `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetMenu.kt` | 97 | BottomSheetMenu |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetPage.kt` | 165 | BottomSheetPage |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BrowseScreenScaffold.kt` | 608 | BrowseScreenScaffold, BrowseBackToTopButton, BrowseLetterHeader, BrowseGridShimmer |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/CarouselHeroFrame.kt` | 114 | heroCarouselFlingBehavior, CarouselHeroFrame |
@@ -359,7 +359,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BackTopAppBar.kt` | 59 | fun zemerTopAppBarColors, val container, fun BackTopAppBar |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BigSeekBar.kt` | 58 | fun BigSeekBar, var width |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheet.kt` | 348 | fun BottomSheet, val y, val velocityTracker, val velocity, class BottomSheetState, val coroutineScope, val animatable, val onAnchorChanged, val collapsedBound, val dismissedBound, val expandedBound, val value, … (+33 more) |
-| `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetMenu.kt` | 87 | val LocalMenuState, class MenuState, var isVisible, var content, fun show, fun dismiss, fun BottomSheetMenu, val focusManager |
+| `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetMenu.kt` | 97 | val LocalMenuState, class MenuState, var isVisible, var content, fun show, fun dismiss, fun menuSheetShown, fun BottomSheetMenu, val focusManager, val activity |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BottomSheetPage.kt` | 165 | val LocalBottomSheetPageState, class BottomSheetPageState, var isVisible, var content, fun show, fun dismiss, fun BottomSheetPage, val focusManager, val coroutineScope, var dragOffset |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/BrowseScreenScaffold.kt` | 608 | val BROWSE_BASE_HEADER_ITEM_COUNT, fun browseHeaderItemCount, fun browseFastScrollProgress, val maxFirst, fun browseContentIndexOf, var headers, fun browseShowBackToTop, fun browseLetterBuckets, val buckets, val bucket, fun browseLazyItemIndex, val BackToTopButtonSize, … (+34 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/component/CarouselHeroFrame.kt` | 114 | fun heroCarouselFlingBehavior, fun CarouselItemScope, var focused, val ringColor, val scrimShape |
