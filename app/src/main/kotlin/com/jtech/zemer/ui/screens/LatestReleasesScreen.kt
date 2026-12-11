@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -30,6 +31,8 @@ import com.jtech.zemer.latestreleases.shufflePlay
 import com.jtech.zemer.ui.component.AppBarTitle
 import com.jtech.zemer.ui.component.BackTopAppBar
 import com.jtech.zemer.ui.component.ChipsRow
+import com.jtech.zemer.ui.component.ChipsRowBottomPadding
+import com.jtech.zemer.ui.component.ChipsRowTopPadding
 import com.jtech.zemer.ui.component.HideOnScrollFAB
 import com.jtech.zemer.viewmodels.LatestReleasesViewModel
 
@@ -72,6 +75,7 @@ fun LatestReleasesScreen(
                     ),
                     currentValue = filter,
                     onValueUpdate = { filter = it },
+                    modifier = Modifier.padding(top = ChipsRowTopPadding, bottom = ChipsRowBottomPadding),
                 )
             }
             items(
