@@ -1,5 +1,6 @@
 package com.jtech.zemer.ui.component
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,8 +55,11 @@ fun BottomSheetMenu(
     background: Color = MaterialTheme.colorScheme.surface,
 ) {
     val focusManager = LocalFocusManager.current
+    val activity = LocalActivity.current
 
-    if (state.isVisible) {
+    // The sheet is a window of its own: adding it to an activity that is finishing or destroyed throws
+    // BadTokenException (v41, fatal). The menu state outlives the activity, so the next one shows it.
+    if (state.isVisible && activity?.isFinishing != true && activity?.isDestroyed != true) {
         ModalBottomSheet(
             onDismissRequest = {
                 focusManager.clearFocus()
