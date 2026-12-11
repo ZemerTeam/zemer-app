@@ -89,6 +89,7 @@ import com.jtech.zemer.ui.component.StatusVideoSurface
 import com.jtech.zemer.ui.component.ZemerFab
 import com.jtech.zemer.ui.utils.ForceLightStatusBarIcons
 import com.jtech.zemer.ui.utils.PauseMusicWhileActive
+import com.jtech.zemer.ui.utils.KeepScreenOn
 import com.jtech.zemer.ui.utils.cubeFace
 import com.jtech.zemer.utils.rememberPreference
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -196,6 +197,7 @@ fun StoryScreen(
 
     // Silence the music while the viewer is up; resume it on close (shared with the saved-status viewer).
     PauseMusicWhileActive()
+    KeepScreenOn()
 
     // Full-bleed media runs behind the status bar and the top overlay is now a fade, not an opaque band
     // (#394) — keep the system clock/battery icons white for the viewer's lifetime, light theme included.
