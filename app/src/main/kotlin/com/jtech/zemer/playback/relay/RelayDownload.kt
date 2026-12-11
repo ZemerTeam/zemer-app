@@ -27,6 +27,9 @@ object RelayDownload {
         /** Relay 404: the track is genuinely unavailable -> fail fast (no retry), contracted message. */
         UNAVAILABLE,
 
+        /** Relay 429: the device's daily download cap is used up -> fail fast (no retry). */
+        LIMITED,
+
         /** Relay 502/503: a transient relay/upstream error -> retry, contracted "try again" message. */
         TRANSIENT,
 
@@ -40,6 +43,7 @@ object RelayDownload {
      */
     fun classifyHttpError(isRelay: Boolean, code: Int): HttpErrorAction = when {
         isRelay && code == 404 -> HttpErrorAction.UNAVAILABLE
+        isRelay && code == 429 -> HttpErrorAction.LIMITED
         isRelay && (code == 502 || code == 503) -> HttpErrorAction.TRANSIENT
         else -> HttpErrorAction.GENERIC
     }

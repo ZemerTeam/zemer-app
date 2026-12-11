@@ -52,4 +52,14 @@ class RelayStreamTest {
     fun `health url`() {
         assertEquals("https://stream.zemer.io/health", RelayStream.healthUrl())
     }
+
+    @Test
+    fun `a relay 4xx is final, anything else keeps retrying`() {
+        // v41 re-requested a 404 UNPLAYABLE stream every 5 s for an hour.
+        assertEquals(true, RelayStream.isFinalStatus(RelayStream.playbackUrl("_WsVkUbeDxQ"), 404))
+        assertEquals(true, RelayStream.isFinalStatus(RelayStream.playbackUrl("video:_WsVkUbeDxQ"), 429))
+        assertEquals(false, RelayStream.isFinalStatus(RelayStream.playbackUrl("_WsVkUbeDxQ"), 503))
+        // DIRECT (googlevideo) keeps media3's default retries.
+        assertEquals(false, RelayStream.isFinalStatus("https://rr1---sn-x.googlevideo.com/videoplayback?id=1", 404))
+    }
 }

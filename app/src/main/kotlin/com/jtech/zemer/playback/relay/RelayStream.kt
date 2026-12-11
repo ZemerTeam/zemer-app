@@ -24,6 +24,9 @@ object RelayStream {
 
     fun healthUrl(): String = "$BASE/health"
 
+    /** A relay 4xx (404 unplayable, 429 cap) is the relay's answer for that track, so retrying it is pointless. */
+    fun isFinalStatus(url: String, code: Int): Boolean = url.startsWith("$BASE/") && code in 400..499
+
     /** The bare videoId, stripping a `video:` rendition prefix if present. */
     fun videoId(rawMediaId: String): String =
         if (VideoRendition.isVideoKey(rawMediaId)) VideoRendition.renditionId(rawMediaId) else rawMediaId
