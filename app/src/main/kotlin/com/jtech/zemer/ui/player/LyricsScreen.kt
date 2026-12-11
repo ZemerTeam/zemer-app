@@ -1,8 +1,6 @@
 package com.jtech.zemer.ui.player
 
-import android.app.Activity
 import android.content.res.Configuration
-import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -29,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -78,6 +75,7 @@ import com.jtech.zemer.ui.menu.LyricsMenu
 import com.jtech.zemer.utils.rememberEnumPreference
 import com.jtech.zemer.lyrics.LineExtrasLanguage
 import com.jtech.zemer.viewmodels.LyricsLineExtrasViewModel
+import com.jtech.zemer.ui.utils.KeepScreenOn
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.delay
@@ -98,11 +96,7 @@ fun LyricsScreen(
     backgroundAlpha: Float = 1f,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
-    DisposableEffect(Unit) {
-        activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        onDispose { activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-    }
+    KeepScreenOn()
     val playerConnection = LocalPlayerConnection.current ?: return
     val menuState = LocalMenuState.current
 
