@@ -47,6 +47,14 @@ class MenuState(
     }
 }
 
+/**
+ * The sheet is a window of its own: adding it to an activity that is finishing or destroyed throws
+ * BadTokenException (v41, fatal). The menu state outlives the activity, so the next one shows it.
+ * No activity (a preview) shows it as before.
+ */
+internal fun menuSheetShown(visible: Boolean, activityFinishing: Boolean?, activityDestroyed: Boolean?): Boolean =
+    visible && activityFinishing != true && activityDestroyed != true
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheetMenu(
@@ -57,9 +65,7 @@ fun BottomSheetMenu(
     val focusManager = LocalFocusManager.current
     val activity = LocalActivity.current
 
-    // The sheet is a window of its own: adding it to an activity that is finishing or destroyed throws
-    // BadTokenException (v41, fatal). The menu state outlives the activity, so the next one shows it.
-    if (state.isVisible && activity?.isFinishing != true && activity?.isDestroyed != true) {
+    if (menuSheetShown(state.isVisible, activity?.isFinishing, activity?.isDestroyed)) {
         ModalBottomSheet(
             onDismissRequest = {
                 focusManager.clearFocus()
