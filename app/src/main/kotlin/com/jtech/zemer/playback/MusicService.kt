@@ -526,7 +526,7 @@ class MusicService :
     val currentContentType: String?
         get() = player.currentMediaItem?.mediaId?.let { streamContentType(it) }
 
-    private var consecutivePlaybackErr = 0
+    private val errorSkipGuard = ErrorSkipGuard()
 
     // Playback's stream URL cache (DownloadUtil.sharedUrlCache); downloads never read or write it.
     private val songUrlCache get() = DownloadUtil.sharedUrlCache
@@ -960,25 +960,22 @@ class MusicService :
         waitingForNetworkConnection.value = true
     }
 
-    private fun skipOnError() {
-        /**
-         * Auto skip to the next media item on error.
-         *
-         * To prevent a "runaway diesel engine" scenario, force the user to take action after
-         * too many errors come up too quickly. Pause to show player "stopped" state
-         */
-        consecutivePlaybackErr += 2
+    /**
+     * Skips to the next item after an error, or pauses (returning false) at the end of the queue or once
+     * [errorSkipGuard] stops a run of failures, so the user has to act. [played]: the failed track played first.
+     */
+    private fun skipOnError(played: Boolean = false): Boolean {
         val nextWindowIndex = player.nextMediaItemIndex
-
-        if (consecutivePlaybackErr <= MAX_CONSECUTIVE_ERR && nextWindowIndex != C.INDEX_UNSET) {
+        if (errorSkipGuard.shouldSkip(played) && nextWindowIndex != C.INDEX_UNSET) {
             player.seekTo(nextWindowIndex, C.TIME_UNSET)
             player.prepare()
             player.play()
-            return
+            return true
         }
 
         player.pause()
-        consecutivePlaybackErr = 0
+        errorSkipGuard.reset()
+        return false
     }
 
     private fun stopOnError() {
@@ -1043,6 +1040,7 @@ class MusicService :
         }
         episodePositionTracker.onIsPlayingChanged(isPlaying)
         watchTimeReporter.onIsPlayingChanged(isPlaying)
+        errorSkipGuard.onPlaying(isPlaying)
     }
 
     private fun updateNotification() {
@@ -1638,6 +1636,13 @@ class MusicService :
         // next one — after the own-swap early-return above, so an audio↔video swap keeps its session.
         watchTimeReporter.onTransition()
         corruptMediaRetry.onItemChanged(mediaItem?.mediaId)
+        // RELAY: a track that played through (to the next, or looped by repeat-one) ends an error streak
+        // (scattered flaky-egress errors must not pause a healthy queue); an error after it played does too
+        // (skipOnError). Relay-gated: DIRECT's guard is unchanged.
+        errorSkipGuard.onTrackChanged(
+            playedThrough = relayModeNow == true &&
+                (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT),
+        )
 
         lastPlaybackSpeed = -1.0f // force update song
 
@@ -1721,13 +1726,6 @@ class MusicService :
             // The last queue item ran out: no transition fires, so the watch-time session's final
             // ping is sent from here.
             watchTimeReporter.onPlaybackEnded()
-        }
-        // RELAY: a track that reaches READY has played, which breaks any error streak — so the
-        // runaway-skip guard (skipOnError) counts only CONSECUTIVE failures, its intent. Without this
-        // the counter accumulates across scattered flaky-egress errors and would eventually pause a
-        // healthy relay queue, defeating the auto-advance fix. Relay-gated so DIRECT's guard is unchanged.
-        if (playbackState == Player.STATE_READY && relayModeNow == true) {
-            consecutivePlaybackErr = 0
         }
         // Save state when playback state changes
         if (dataStore.get(PersistentQueueKey, true)) {
@@ -2012,8 +2010,10 @@ class MusicService :
         // consecutive-error runaway guard, so a bad batch still pauses eventually) instead of pausing on
         // the AutoSkip-off default - the same "never stop for one bad slot" policy stations use above.
         // Isolated: DIRECT still honors the AutoSkip preference below.
+        // A stop is reported here: with no screen open (PlayerConnection reports relay errors) a stuck queue
+        // would otherwise stay invisible.
         if (relayModeNow == true) {
-            skipOnError()
+            if (!skipOnError(played = errorSkipGuard.playedEnough())) reportException(error)
             return
         }
 
@@ -3358,7 +3358,6 @@ class MusicService :
         /** Lyrics prefetch yields the first seconds of a track start to the stream resolution (see the collector). */
         const val LYRICS_PREFETCH_DELAY_MS = 3_000L
 
-        const val MAX_CONSECUTIVE_ERR = 5
         // Constants for audio normalization
         private const val MAX_GAIN_MB = 800 // Maximum gain in millibels (8 dB)
         private const val MIN_GAIN_MB = -800 // Minimum gain in millibels (-8 dB)
