@@ -28,4 +28,48 @@ class ErrorSkipGuardTest {
         guard.reset()
         assertEquals(listOf(true, true, false), guard.run(false, false, false))
     }
+
+    @Test
+    fun `a track that loops under repeat-one ends the streak like one that moves on`() {
+        val guard = ErrorSkipGuard()
+        guard.run(false, false)
+        guard.onTrackChanged(playedThrough = true)
+        assertEquals(listOf(true, true, false), guard.run(false, false, false))
+    }
+
+    @Test
+    fun `a track change that did not play through keeps the streak`() {
+        val guard = ErrorSkipGuard()
+        guard.run(false, false)
+        guard.onTrackChanged(playedThrough = false)
+        assertEquals(listOf(false), guard.run(false))
+    }
+
+    @Test
+    fun `played is time spent playing, so a resumed track that fails at once has not played`() {
+        var now = 0L
+        val guard = ErrorSkipGuard { now }
+        guard.onTrackChanged(playedThrough = false)
+        guard.onPlaying(true)
+        now = 500 // starts at its saved position, say 30 s in, and fails half a second later
+        assertEquals(false, guard.playedEnough())
+        now = ErrorSkipGuard.PLAYED_MS
+        assertEquals(true, guard.playedEnough())
+    }
+
+    @Test
+    fun `paused time does not count and a new track starts from zero`() {
+        var now = 0L
+        val guard = ErrorSkipGuard { now }
+        guard.onPlaying(true)
+        now = 6_000
+        guard.onPlaying(false)
+        now = 60_000
+        assertEquals(false, guard.playedEnough())
+        guard.onPlaying(true)
+        now = 64_000
+        assertEquals(true, guard.playedEnough())
+        guard.onTrackChanged(playedThrough = true)
+        assertEquals(false, guard.playedEnough())
+    }
 }

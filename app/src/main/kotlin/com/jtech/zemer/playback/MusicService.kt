@@ -1040,6 +1040,7 @@ class MusicService :
         }
         episodePositionTracker.onIsPlayingChanged(isPlaying)
         watchTimeReporter.onIsPlayingChanged(isPlaying)
+        errorSkipGuard.onPlaying(isPlaying)
     }
 
     private fun updateNotification() {
@@ -1635,10 +1636,13 @@ class MusicService :
         // next one — after the own-swap early-return above, so an audio↔video swap keeps its session.
         watchTimeReporter.onTransition()
         corruptMediaRetry.onItemChanged(mediaItem?.mediaId)
-        // RELAY: a track that played through ends an error streak (scattered flaky-egress errors must not
-        // pause a healthy queue); an error after it played does too (skipOnError). Relay-gated: DIRECT's
-        // guard is unchanged.
-        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && relayModeNow == true) errorSkipGuard.reset()
+        // RELAY: a track that played through (to the next, or looped by repeat-one) ends an error streak
+        // (scattered flaky-egress errors must not pause a healthy queue); an error after it played does too
+        // (skipOnError). Relay-gated: DIRECT's guard is unchanged.
+        errorSkipGuard.onTrackChanged(
+            playedThrough = relayModeNow == true &&
+                (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT),
+        )
 
         lastPlaybackSpeed = -1.0f // force update song
 
@@ -2009,7 +2013,7 @@ class MusicService :
         // A stop is reported here: with no screen open (PlayerConnection reports relay errors) a stuck queue
         // would otherwise stay invisible.
         if (relayModeNow == true) {
-            if (!skipOnError(played = player.currentPosition >= ErrorSkipGuard.PLAYED_MS)) reportException(error)
+            if (!skipOnError(played = errorSkipGuard.playedEnough())) reportException(error)
             return
         }
 
