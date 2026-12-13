@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.jtech.zemer.R
 import com.jtech.zemer.playback.DownloadRowKind
 import com.jtech.zemer.ui.component.Material3MenuItemData
+import com.jtech.zemer.extensions.startFirst
 import com.jtech.zemer.utils.PermissionHelper
 
 /**
@@ -96,7 +97,11 @@ fun rememberStoragePermissionGate(): (() -> Unit) -> Unit {
                 action()
             } else {
                 pending[0] = action
-                launcher.launch(PermissionHelper.getRequiredWritePermissions())
+                // a phone without the system permission screen: run the action unasked (no crash)
+                if (!startFirst(listOf(PermissionHelper.getRequiredWritePermissions())) { launcher.launch(it) }) {
+                    pending[0] = null
+                    action()
+                }
             }
         }
     }
