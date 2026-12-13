@@ -121,7 +121,8 @@ private fun RecognizeDialog(
 
     val attempt: () -> Unit = {
         if (RecognitionAudioCapture.hasRecordPermission(context)) viewModel.start()
-        else permissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
+        // a phone without the system permission screen throws here: left as a denial
+        else com.jtech.zemer.extensions.startFirst(listOf(android.Manifest.permission.RECORD_AUDIO)) { permissionLauncher.launch(it) }
     }
 
     // rememberSaveable so a config change (rotation) doesn't reset the flag and restart capture /

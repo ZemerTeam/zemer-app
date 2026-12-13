@@ -37,6 +37,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.jtech.zemer.R
 import com.jtech.zemer.extensions.openSettingsScreen
+import com.jtech.zemer.extensions.startFirst
 import com.jtech.zemer.utils.PermissionHelper
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -123,7 +124,8 @@ internal fun PermissionsScreen(
                 Manifest.permission.NEARBY_WIFI_DEVICES
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         }
-        storageGranted = PermissionHelper.hasMediaStoreWritePermission(context)
+        // only upgrades: a step passed because the phone could not show the request stays passed
+        if (PermissionHelper.hasMediaStoreWritePermission(context)) storageGranted = true
     }, lifecycleOwner = lifecycleOwner)
 
     // Required permissions that must be granted to continue
@@ -168,7 +170,11 @@ internal fun PermissionsScreen(
                     granted = storageGranted,
                     actionLabel = stringResource(R.string.onboarding_grant),
                 ) {
-                    storagePermissionLauncher.launch(PermissionHelper.getRequiredWritePermissions())
+                    // Some ROMs have no system permission screen, and the launch throws (v41, Android 8.1). Nothing on
+                    // the phone can grant it then, so the step is passed: downloads ask again and say what is missing.
+                    if (!startFirst(listOf(PermissionHelper.getRequiredWritePermissions())) { storagePermissionLauncher.launch(it) }) {
+                        storageGranted = true
+                    }
                 }
             } else if (!notificationsGranted) {
                 PermissionCard(
@@ -178,7 +184,10 @@ internal fun PermissionsScreen(
                     actionLabel = stringResource(R.string.onboarding_grant),
                 ) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        // no permission screen on the phone: passed like storage above
+                        if (!startFirst(listOf(Manifest.permission.POST_NOTIFICATIONS)) { notificationLauncher.launch(it) }) {
+                            notificationsGranted = true
+                        }
                     } else {
                         openAppSettings(context)
                     }
@@ -218,7 +227,9 @@ internal fun PermissionsScreen(
                     actionLabel = stringResource(R.string.onboarding_grant),
                 ) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        nearbyLauncher.launch(Manifest.permission.NEARBY_WIFI_DEVICES)
+                        if (!startFirst(listOf(Manifest.permission.NEARBY_WIFI_DEVICES)) { nearbyLauncher.launch(it) }) {
+                            nearbyGranted = true
+                        }
                     } else {
                         openAppSettings(context)
                     }
