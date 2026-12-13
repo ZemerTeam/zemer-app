@@ -49,6 +49,7 @@ import com.jtech.zemer.constants.SongSortDescendingKey
 import com.jtech.zemer.constants.SongSortType
 import com.jtech.zemer.constants.SongSortTypeKey
 import com.jtech.zemer.constants.YtmSyncKey
+import com.jtech.zemer.extensions.startFirst
 import com.jtech.zemer.extensions.toMediaItem
 import com.jtech.zemer.extensions.togglePlayPause
 import com.jtech.zemer.playback.queues.ListQueue
@@ -125,7 +126,8 @@ fun LibrarySongsScreen(
     ) { }
     LaunchedEffect(filter) {
         if (filter == SongFilter.DOWNLOADED && !PermissionHelper.hasMediaStoreWritePermission(context)) {
-            permissionLauncher.launch(PermissionHelper.getRequiredWritePermissions())
+            // a phone without the system permission screen throws here: the tab opens unasked
+            startFirst(listOf(PermissionHelper.getRequiredWritePermissions())) { permissionLauncher.launch(it) }
         }
     }
 

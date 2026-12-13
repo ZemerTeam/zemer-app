@@ -214,7 +214,7 @@ Every `@Composable fun` per UI file (extension receivers dropped, so `BoxScope.X
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/AlbumMenu.kt` | 372 | AlbumMenu |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/ArtistMenu.kt` | 262 | ArtistMenu |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/CustomThumbnailMenu.kt` | 63 | CustomThumbnailMenu |
-| `app/src/main/kotlin/com/jtech/zemer/ui/menu/DownloadMenuItems.kt` | 103 | rememberStoragePermissionGate |
+| `app/src/main/kotlin/com/jtech/zemer/ui/menu/DownloadMenuItems.kt` | 108 | rememberStoragePermissionGate |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/LoadingScreen.kt` | 23 | LoadingScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/LyricsMenu.kt` | 188 | LyricsMenu |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/PlayerMenu.kt` | 526 | PlayerMenu, TempoPitchDialog, ValueAdjuster |
@@ -279,14 +279,14 @@ Every `@Composable fun` per UI file (extension receivers dropped, so `BoxScope.X
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryPlaylistsScreen.kt` | 526 | LibraryPlaylistsScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryPodcastsScreen.kt` | 671 | LibraryPodcastsScreen, SectionHeader, PodcastRowThumbnail, AutoPlaylistCard, PodcastEpisodePlaylistItem, PodcastEpisodePlaylistMenu, PodcastArtistChannelItem, EpisodeSongListItem |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryScreen.kt` | 106 | LibraryScreen |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibrarySongsScreen.kt` | 306 | LibrarySongsScreen |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibrarySongsScreen.kt` | 308 | LibrarySongsScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryVideosScreen.kt` | 148 | LibraryVideosScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/BottomNavSetupScreen.kt` | 118 | BottomNavSetupScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/ContentFiltersScreen.kt` | 436 | ContentFiltersScreen, FilterOptionCard |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/DensityScreen.kt` | 274 | DensityScreen, RestartDialog, CustomDensityDialog, dialogTitle |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/OnboardingConnectivity.kt` | 44 | rememberOnboardingConnectivity |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/OnboardingSearchBackupScreen.kt` | 100 | OnboardingSearchBackupScreen |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PermissionsScreen.kt` | 341 | PermissionsScreen, PermissionCard |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PermissionsScreen.kt` | 352 | PermissionsScreen, PermissionCard |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PrivacyUpdateNotice.kt` | 57 | privacyNoticeBlocking |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/WelcomeScreen.kt` | 243 | WelcomeScreen, LegalOverlay |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/playlist/AutoPlaylistScreen.kt` | 391 | AutoPlaylistScreen |
@@ -300,7 +300,7 @@ Every `@Composable fun` per UI file (extension receivers dropped, so `BoxScope.X
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/playlist/ZemerCuratedPlaylistScreen.kt` | 459 | ZemerCuratedPlaylistScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/podcast/OnlinePodcastScreen.kt` | 481 | OnlinePodcastScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognitionHistoryScreen.kt` | 186 | RecognitionHistoryScreen, RecognitionHistoryRow |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognizeMusicDialogActivity.kt` | 340 | RecognizeDialog, ZemerBrandHeader, DialogStatus, DialogResult |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognizeMusicDialogActivity.kt` | 341 | RecognizeDialog, ZemerBrandHeader, DialogStatus, DialogResult |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/search/OnlineSearchResult.kt` | 518 | OnlineSearchResult |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/search/OnlineSearchScreen.kt` | 529 | OnlineSearchScreen, BrowseAllItem, SuggestionItem |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/AboutScreen.kt` | 454 | AboutScreen, BoxWithLogoWeave, SectionTitle, ContributorCard, aboutChipColors, LinkChip |
@@ -445,7 +445,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/AlbumMenu.kt` | 372 | fun AlbumMenu, val context, val database, val downloadUtil, val storageGate, val playerConnection, val scope, val libraryAlbum, val album, var songs, var showReportDialog, val coroutineScope, … (+10 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/ArtistMenu.kt` | 262 | fun ArtistMenu, val context, var showReportDialog, val database, val playerConnection, val artistState, val artist, val songs, val songs |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/CustomThumbnailMenu.kt` | 63 | fun CustomThumbnailMenu |
-| `app/src/main/kotlin/com/jtech/zemer/ui/menu/DownloadMenuItems.kt` | 103 | fun downloadMenuItem, val pct, fun rememberStoragePermissionGate, val context, val pending, val launcher |
+| `app/src/main/kotlin/com/jtech/zemer/ui/menu/DownloadMenuItems.kt` | 108 | fun downloadMenuItem, val pct, fun rememberStoragePermissionGate, val context, val pending, val launcher |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/LibraryMenuItems.kt` | 34 | fun libraryMenuItem |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/LoadingScreen.kt` | 23 | fun LoadingScreen |
 | `app/src/main/kotlin/com/jtech/zemer/ui/menu/LyricsMenu.kt` | 188 | fun LyricsMenu, val context, val database, var showEditDialog, val id, var showReportDialog, val lineExtrasLanguage, val onLineExtrasLanguageChange, var showLineExtrasDialog |
@@ -521,7 +521,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryPlaylistsScreen.kt` | 526 | fun LibraryPlaylistsScreen, val menuState, val coroutineScope, var viewType, val sortType, val onSortTypeChange, val sortDescending, val onSortDescendingChange, val gridItemSize, val playlists, val topSize, val autoPlaylistsState, … (+16 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryPodcastsScreen.kt` | 671 | fun LibraryPodcastsScreen, val context, val menuState, val database, val playerConnection, val isPlaying, val mediaMetadata, val downloadedEpisodesStr, var podcastFilter, val sortType, val onSortTypeChange, val sortDescending, … (+23 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryScreen.kt` | 106 | fun LibraryScreen, var filterType, val blockVideos, val _, val blockPodcasts, val _, val availableFilters, val filterContent |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibrarySongsScreen.kt` | 306 | fun LibrarySongsScreen, val context, val menuState, val haptic, val playerConnection, val isPlaying, val mediaMetadata, val sortType, val onSortTypeChange, val sortDescending, val onSortDescendingChange, val ytmSync, … (+8 more) |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibrarySongsScreen.kt` | 308 | fun LibrarySongsScreen, val context, val menuState, val haptic, val playerConnection, val isPlaying, val mediaMetadata, val sortType, val onSortTypeChange, val sortDescending, val onSortDescendingChange, val ytmSync, … (+8 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/library/LibraryVideosScreen.kt` | 148 | fun LibraryVideosScreen, val menuState, val haptic, val playerConnection, val isPlaying, val mediaMetadata, val videos, val videosTitle, val lazyListState |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/BottomNavSetupScreen.kt` | 118 | fun BottomNavSetupScreen, val context, var enableBottomNav, val prefs |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/ContentFiltersScreen.kt` | 436 | fun ContentFiltersScreen, val context, val scope, val uiState, val authState, val isConnected, val isCheckingNetwork, val enableContentFilters, val onEnableContentFiltersChange, val allowFemaleSingers, val onAllowFemaleSingersChange, val blockVideos, … (+15 more) |
@@ -529,7 +529,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/OnboardingConnectivity.kt` | 44 | class OnboardingConnectivity, val isConnected, val isChecking, fun rememberOnboardingConnectivity, val context, var isConnected, var isChecking, val now |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/OnboardingNavigation.kt` | 40 | class OnboardingStep, object OnboardingNavigation, fun firstStep, fun afterWelcome, fun backFromPermissions, fun densityChanged |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/OnboardingSearchBackupScreen.kt` | 100 | fun OnboardingSearchBackupScreen, var enableBackup |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PermissionsScreen.kt` | 341 | fun PermissionsScreen, val context, val lifecycleOwner, var storageGranted, var notificationsGranted, var nearbyGranted, var backgroundGranted, var accessibilityGranted, var systemAlertGranted, var pipGranted, val storagePermissionLauncher, val notificationLauncher, … (+13 more) |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PermissionsScreen.kt` | 352 | fun PermissionsScreen, val context, val lifecycleOwner, var storageGranted, var notificationsGranted, var nearbyGranted, var backgroundGranted, var accessibilityGranted, var systemAlertGranted, var pipGranted, val storagePermissionLauncher, val notificationLauncher, … (+13 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/PrivacyUpdateNotice.kt` | 57 | fun privacyNoticeBlocking, val context, val scope, val agreed, val docs, val pending, val current |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/onboarding/WelcomeScreen.kt` | 243 | class LegalKind, fun WelcomeScreen, var legal, var agreed, val isConnected, val isCheckingNetwork, val docs, val context, val scope, val agreeAndContinue, val shown, val composition, … (+4 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/playlist/AutoPlaylistScreen.kt` | 391 | fun AutoPlaylistScreen, val context, val coroutineScope, val menuState, val haptic, val playerConnection, val autoPlaylistTitle, val isPlaying, val mediaMetadata, val playlist, val songs, val mutableSongs, … (+19 more) |
@@ -544,7 +544,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/playlist/ZemerCuratedPlaylistScreen.kt` | 459 | fun filterCuratedTracks, fun isCuratedChipEmpty, fun curatedChipsVisible, fun ZemerCuratedPlaylistScreen, val menuState, val haptic, val playerConnection, val isPlaying, val mediaMetadata, val state, val lazyListState, val showTopBarTitle, … (+12 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/podcast/OnlinePodcastScreen.kt` | 481 | fun OnlinePodcastScreen, val context, val menuState, val playerConnection, val isPlaying, val mediaMetadata, val kidZone, val podcast, val episodes, val resumePositions, val isLoading, val error, … (+6 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognitionHistoryScreen.kt` | 186 | fun RecognitionHistoryScreen, val items, val playerConnection, var showClearDialog, fun RecognitionHistoryRow |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognizeMusicDialogActivity.kt` | 340 | class RecognizeMusicDialogActivity, fun onCreate, fun RecognizeDialog, val context, val state, val permissionLauncher, val attempt, var started, val current, fun ZemerBrandHeader, fun DialogStatus, val listening, … (+7 more) |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/recognition/RecognizeMusicDialogActivity.kt` | 341 | class RecognizeMusicDialogActivity, fun onCreate, fun RecognizeDialog, val context, val state, val permissionLauncher, val attempt, var started, val current, fun ZemerBrandHeader, fun DialogStatus, val listening, … (+7 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/search/OnlineSearchResult.kt` | 518 | fun OnlineSearchResult, val menuState, val playerConnection, val haptic, val isPlaying, val mediaMetadata, val coroutineScope, val lazyListState, val chipsFocusRequester, val firstResultFocusRequester, val dpadSession, val searchFilter, … (+24 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/search/OnlineSearchScreen.kt` | 529 | fun OnlineSearchScreen, val database, val keyboardController, val menuState, val playerConnection, val scope, val haptic, val isPlaying, val mediaMetadata, val coroutineScope, val viewState, val blockPodcasts, … (+16 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/search/SearchFilterPolicy.kt` | 26 | fun searchFilterAllowed, fun dropBlockedPodcastItems |
