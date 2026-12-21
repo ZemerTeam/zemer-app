@@ -167,7 +167,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/dpi/DensityMath.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/dpi/DensityScaler.kt` | 86 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/App.kt` | 421 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2435 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2436 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ResumePlaybackActivity.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/accessibility/ButtonMapperAccessibilityService.kt` | 45 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/auth/AuthState.kt` | 33 lines | `.kt` |
@@ -1003,8 +1003,8 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/res/resources.properties` | 1 lines | `.properties` |
 | `app/src/main/res/values-fr/metrolist_strings.xml` | 282 lines | `.xml` |
 | `app/src/main/res/values-fr/strings.xml` | 398 lines | `.xml` |
-| `app/src/main/res/values-iw/metrolist_strings.xml` | 136 lines | `.xml` |
-| `app/src/main/res/values-iw/strings.xml` | 262 lines | `.xml` |
+| `app/src/main/res/values-iw/metrolist_strings.xml` | 606 lines | `.xml` |
+| `app/src/main/res/values-iw/strings.xml` | 404 lines | `.xml` |
 | `app/src/main/res/values-ji/metrolist_strings.xml` | 3 lines | `.xml` |
 | `app/src/main/res/values-ji/strings.xml` | 3 lines | `.xml` |
 | `app/src/main/res/values-night/colors.xml` | 6 lines | `.xml` |
