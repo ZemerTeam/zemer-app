@@ -362,6 +362,32 @@ class ZemerHeadersTest {
     }
 
     @Test
+    fun `a Hebrew app tells the Zemer servers its language on both clients, unsigned, and no other host`() = runBlocking {
+        val port = server.localPort
+        try {
+            AppLanguage.chosen = java.util.Locale.forLanguageTag("iw")
+            okGet("http://search.zemer.io:$port/genres")
+            okGet("http://example.org:$port/x")
+            HttpClient(OkHttp) {
+                engine { config { dns(dns) } }
+                install(ZemerHeaders.KtorPlugin)
+            }.use { client ->
+                client.get("http://search.zemer.io:$port/stations")
+                AppLanguage.chosen = java.util.Locale.ENGLISH
+                client.get("http://search.zemer.io:$port/stations")
+            }
+        } finally {
+            AppLanguage.chosen = null
+        }
+        val (okHe, other, ktorHe, ktorEn) = seenSnapshot()
+        assertEquals("he", okHe.headers["x-zemer-lang"])
+        assertEquals("he", ktorHe.headers["x-zemer-lang"])
+        assertNull(other.headers["x-zemer-lang"])
+        assertNull(ktorEn.headers["x-zemer-lang"])
+        listOf(okHe, ktorHe, ktorEn).forEach { assertTrue(it.target, verify(it)) }
+    }
+
+    @Test
     fun `the signature time follows the server clock from Date`() {
         dateHeader = "Mon, 26 Oct 2026 19:00:00 GMT" // epoch 1793041200
         okGet("http://content.zemer.io:${server.localPort}/whitelist/version")
