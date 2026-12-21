@@ -374,8 +374,8 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDataSourceFactory.kt` | 64 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDeviceId.kt` | 72 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDownload.kt` | 50 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayLoadErrorPolicy.kt` | 20 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayStream.kt` | 33 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayLoadErrorPolicy.kt` | 27 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayStream.kt` | 50 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrBuffer.kt` | 260 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrDataSource.kt` | 281 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrMessages.kt` | 193 lines | `.kt` |
@@ -1124,7 +1124,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/playback/WatchTimeSegmentsTest.kt` | 161 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayDeviceIdTest.kt` | 82 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayDownloadTest.kt` | 74 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayStreamTest.kt` | 65 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayStreamTest.kt` | 89 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrAudioPickTest.kt` | 61 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrBufferTest.kt` | 246 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrMessagesTest.kt` | 166 lines | `.kt` |

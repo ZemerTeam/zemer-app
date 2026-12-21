@@ -54,12 +54,36 @@ class RelayStreamTest {
     }
 
     @Test
-    fun `a relay 4xx is final, anything else keeps retrying`() {
-        // v41 re-requested a 404 UNPLAYABLE stream every 5 s for an hour.
-        assertEquals(true, RelayStream.isFinalStatus(RelayStream.playbackUrl("_WsVkUbeDxQ"), 404))
-        assertEquals(true, RelayStream.isFinalStatus(RelayStream.playbackUrl("video:_WsVkUbeDxQ"), 429))
-        assertEquals(false, RelayStream.isFinalStatus(RelayStream.playbackUrl("_WsVkUbeDxQ"), 503))
+    fun `only relay urls take the relay retry rule`() {
+        assertEquals(true, RelayStream.isRelayUrl(RelayStream.playbackUrl("video:_WsVkUbeDxQ")))
+        assertEquals(true, RelayStream.isRelayUrl(RelayStream.downloadUrl("_WsVkUbeDxQ")))
         // DIRECT (googlevideo) keeps media3's default retries.
-        assertEquals(false, RelayStream.isFinalStatus("https://rr1---sn-x.googlevideo.com/videoplayback?id=1", 404))
+        assertEquals(false, RelayStream.isRelayUrl("https://rr1---sn-x.googlevideo.com/videoplayback?id=1"))
+    }
+
+    @Test
+    fun `a relay 4xx is final`() {
+        // v41 re-requested a 404 UNPLAYABLE stream every 5 s for an hour.
+        assertEquals(null, RelayStream.retryDelayMs(404, null, 1))
+        assertEquals(null, RelayStream.retryDelayMs(429, "5", 1))
+    }
+
+    @Test
+    fun `any other failure is retried four times with growing waits, then fails`() {
+        // Every 5 s without end was the default for the item preloading next.
+        for (code in listOf(503, null)) {
+            assertEquals(listOf(1000L, 2000L, 4000L, 8000L, null), (1..5).map { RelayStream.retryDelayMs(code, null, it) })
+        }
+    }
+
+    @Test
+    fun `a Retry-After is waited out, within the same tries and at most 30 s`() {
+        assertEquals(5000L, RelayStream.retryDelayMs(503, "5", 1))
+        assertEquals(8000L, RelayStream.retryDelayMs(503, " 5 ", 4))
+        assertEquals(30_000L, RelayStream.retryDelayMs(503, "3600", 1))
+        assertEquals(null, RelayStream.retryDelayMs(503, "5", 5))
+        // An HTTP-date or junk value falls back to the backoff.
+        assertEquals(2000L, RelayStream.retryDelayMs(503, "Wed, 21 Oct 2026 07:28:00 GMT", 2))
+        assertEquals(1000L, RelayStream.retryDelayMs(503, "-7", 1))
     }
 }
