@@ -12,7 +12,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `.github/workflows/ui-audit.yml` | 55 lines | text `.yml` |
 | `.gitignore` | 117 lines | text `[none]` |
 | `.gitmodules` | 3 lines | text `[none]` |
-| `AGENTS.md` | 1250 lines | text `.md` |
+| `AGENTS.md` | 1269 lines | text `.md` |
 | `LICENSE` | 674 lines | text `[none]` |
 | `README.md` | 9 lines | text `.md` |
 | `app/.gitignore` | 1 lines | text `[none]` |
@@ -78,7 +78,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/drawable/arrow_back.xml` | 16 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/arrow_downward.xml` | 9 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/arrow_forward.xml` | 10 lines | text `.xml`; XML root `vector` |
-| `app/src/main/res/drawable/arrow_top_left.xml` | 9 lines | text `.xml`; XML root `vector` |
+| `app/src/main/res/drawable/arrow_top_left.xml` | 10 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/arrow_upward.xml` | 9 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/artist.xml` | 9 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/backup.xml` | 9 lines | text `.xml`; XML root `vector` |
@@ -266,7 +266,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/values-fr/metrolist_strings.xml` | 282 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-fr/strings.xml` | 398 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-iw/metrolist_strings.xml` | 606 lines | text `.xml`; XML root `resources` |
-| `app/src/main/res/values-iw/strings.xml` | 404 lines | text `.xml`; XML root `resources` |
+| `app/src/main/res/values-iw/strings.xml` | 414 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-ji/metrolist_strings.xml` | 3 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-ji/strings.xml` | 3 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-night/colors.xml` | 6 lines | text `.xml`; XML root `resources` |
@@ -274,7 +274,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/values/app_name.xml` | 4 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/colors.xml` | 9 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/metrolist_strings.xml` | 700 lines | text `.xml`; XML root `resources` |
-| `app/src/main/res/values/strings.xml` | 469 lines | text `.xml`; XML root `resources` |
+| `app/src/main/res/values/strings.xml` | 481 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/styles.xml` | 26 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/values.xml` | 8 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/xml-v25/shortcuts.xml` | 33 lines | text `.xml`; XML root `shortcuts` |
