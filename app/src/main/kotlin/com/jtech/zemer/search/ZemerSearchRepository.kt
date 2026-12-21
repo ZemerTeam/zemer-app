@@ -2,6 +2,7 @@ package com.jtech.zemer.search
 
 import android.content.Context
 import com.jtech.zemer.R
+import com.jtech.zemer.net.AppLanguage
 import com.jtech.zemer.offline.OfflineReadProvider
 import com.jtech.zemer.offline.OfflineRadioToken
 import com.jtech.zemer.search.ZemerResultMapper.toAlbumFacetPage
@@ -287,7 +288,7 @@ class ZemerSearchRepository @Inject constructor(
      * adjacent catalog is opened repeatedly, and the data changes on curation timescales.
      */
     suspend fun podcastGenres(options: ZemerSearchOptions): PodcastGenreCatalog {
-        val key = "${options.allowFemale}|${options.blockVideos}"
+        val key = "${options.allowFemale}|${options.blockVideos}|${AppLanguage.serverTag()}"
         val now = System.currentTimeMillis()
         podcastGenresCache?.let { (cachedKey, at, value) ->
             if (cachedKey == key && now - at < GENRES_CACHE_TTL_MS) return value
@@ -428,7 +429,7 @@ class ZemerSearchRepository @Inject constructor(
      * ([musicGenres]) — the raw kinds are needed to group the catalog.
      */
     suspend fun genres(options: ZemerSearchOptions): List<ZemerGenreSummary> {
-        val key = "${options.allowFemale}|${options.blockVideos}"
+        val key = "${options.allowFemale}|${options.blockVideos}|${AppLanguage.serverTag()}"
         val now = System.currentTimeMillis()
         genresCache?.let { (cachedKey, at, value) ->
             if (cachedKey == key && now - at < GENRES_CACHE_TTL_MS) return value
@@ -478,7 +479,7 @@ class ZemerSearchRepository @Inject constructor(
 
     private suspend fun fetch(query: String, options: ZemerSearchOptions, k: Int): ZemerSearchResponse {
         val trimmed = query.trim()
-        val key = "$k|${options.allowFemale}|${options.blockVideos}|$trimmed"
+        val key = "$k|${options.allowFemale}|${options.blockVideos}|${AppLanguage.serverTag()}|$trimmed"
         cacheMutex.withLock { cache[key] }?.let { return it }
         // Only a SERVER response is memoized. Caching an offline-fallback response would keep serving
         // the reduced snapshot result for the rest of the process after the server recovers: the

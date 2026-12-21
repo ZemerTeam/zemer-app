@@ -246,6 +246,11 @@ must not regress:
   redirect behavior); the telemetry and crash uploaders both do.
 - **The same hook sends `X-Zemer-Build: <versionCode>`** (`ZemerHeaders.BUILD_HEADER`) on every Zemer-host hop,
   with or without a signing key, and never to another host. The servers treat it as optional.
+- **It also sends `X-Zemer-Lang: he` when the app is shown in Hebrew** (`ZemerHeaders.LANG_HEADER`,
+  `net/AppLanguage`: the in-app language before Android 13, else the process locale; not signed). The search server
+  then names playlists, stations and genres and draws their covers in Hebrew, so every cache over those names keys on
+  `AppLanguage.serverTag()` (the genre memos, the search LRU), and the offline curated cover adds `&lang=he`.
+  Offline names stay English.
 ### Content-filter sync and reports (content.zemer.io, never Firestore)
 
 `sync/ContentServerApi` is the one client: `POST /reports` (`ContentReportRepository`), `GET`/`PUT /prefs`

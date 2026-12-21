@@ -1,5 +1,6 @@
 package com.jtech.zemer.offline
 
+import com.jtech.zemer.net.AppLanguage
 import com.jtech.zemer.search.ZemerAlbum
 import com.jtech.zemer.search.ZemerAlbumHeader
 import com.jtech.zemer.search.ZemerAlbumResponse
@@ -89,8 +90,10 @@ internal fun contentGatePasses(
 // are slugs (alnum + hyphen), so `encodeURIComponent` is a no-op. Emitted ABSOLUTE (resolveZemerUrl):
 // the server path absolutizes relative covers inside ZemerSearchClient, which the offline path
 // bypasses — a relative URL reaches Coil unloadable, and the absolute form also matches the cache
-// keys of covers Coil already has on disk from online sessions.
-private fun zemerCoverUrl(id: String): String = resolveZemerUrl("/zemer-playlists/cover?id=$id")!!
+// keys of covers Coil already has on disk from online sessions. A Hebrew app gets the Hebrew cover, as the
+// server links it for a request in Hebrew (`&lang=he`).
+internal fun zemerCoverUrl(id: String, lang: String? = AppLanguage.serverTag()): String =
+    resolveZemerUrl("/zemer-playlists/cover?id=$id" + lang?.let { "&lang=$it" }.orEmpty())!!
 
 /**
  * `_female` for the read filters — the female-involved videoId set (primary OR credited female, over the

@@ -30,10 +30,13 @@ import okio.Buffer
  */
 object ZemerHeaders {
     const val BUILD_HEADER = "X-Zemer-Build"
+
+    /** The app's language when the servers have names in it ([AppLanguage.serverTag]); not signed. */
+    const val LANG_HEADER = "X-Zemer-Lang"
     private val build = BuildConfig.VERSION_CODE.toString()
 
     /** Everything this hook adds, all removed on a hop to any other host. */
-    private val OWN_HEADERS = listOf(ZemerSig.HEADER, BUILD_HEADER, EnvSignals.HEADER)
+    private val OWN_HEADERS = listOf(ZemerSig.HEADER, BUILD_HEADER, EnvSignals.HEADER, LANG_HEADER)
 
     /** Enough of a refusal body for its message; never the whole of a large one. */
     private const val PEEK_BYTES = 4_096L
@@ -52,6 +55,7 @@ object ZemerHeaders {
             if (UnofficialCopy.refused) throw UnofficialCopy.Refused()
             request.headers[BUILD_HEADER] = build
             EnvSignals.mask.takeIf { it != 0 }?.let { request.headers[EnvSignals.HEADER] = it.toString() }
+            AppLanguage.serverTag()?.let { request.headers[LANG_HEADER] = it }
             val body = when (content) {
                 is OutgoingContent.ByteArrayContent -> content.bytes()
                 is OutgoingContent.NoContent -> ByteArray(0)
@@ -134,6 +138,7 @@ object ZemerHeaders {
             if (UnofficialCopy.refused) throw UnofficialCopy.Refused()
             val builder = request.newBuilder().header(BUILD_HEADER, build)
             EnvSignals.mask.takeIf { it != 0 }?.let { builder.header(EnvSignals.HEADER, it.toString()) }
+            AppLanguage.serverTag()?.let { builder.header(LANG_HEADER, it) }
             ZemerSig.headerFor(request.method, request.url.encodedPath, request.url.encodedQuery, bodyBytes(request.body))
                 ?.let { builder.header(ZemerSig.HEADER, it) }
             return chain.proceed(builder.build()).also { response ->
