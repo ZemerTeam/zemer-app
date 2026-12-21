@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,6 +37,7 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.jtech.zemer.statuses.formatPostedAt
 import com.jtech.zemer.ui.theme.HeaderFontFamily
 
 // The legibility belt over bright media where the fade has already thinned: a soft dark drop shadow
@@ -45,6 +47,10 @@ private val statusTextShadow = Shadow(
     offset = Offset(0f, 1f),
     blurRadius = 10f,
 )
+
+/** When a status was posted, in the language the app is shown in. */
+@Composable
+fun postedAtLabel(postedAt: String): String = formatPostedAt(postedAt, LocalConfiguration.current.locales[0])
 
 /**
  * The shared WhatsApp/Stories top overlay: segment progress bars at the very top, then a compact creator

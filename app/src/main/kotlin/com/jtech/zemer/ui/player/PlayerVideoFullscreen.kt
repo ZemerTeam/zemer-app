@@ -55,6 +55,7 @@ import com.jtech.zemer.LocalPlayerConnection
 import com.jtech.zemer.R
 import com.jtech.zemer.ui.component.focusBorder
 import com.jtech.zemer.ui.menu.VideoQualityMenu
+import com.jtech.zemer.ui.utils.LtrLayout
 import com.jtech.zemer.utils.makeTimeString
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -180,88 +181,90 @@ fun PlayerVideoFullscreen(onExit: () -> Unit) {
                         .padding(8.dp),
                 )
 
-                Row(
-                    modifier = Modifier.align(Alignment.Center),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(
-                        onClick = playerConnection::seekToPrevious,
-                        enabled = canSkipPrevious,
-                        modifier = Modifier.focusBorder(CircleShape),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.skip_previous),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(36.dp),
-                        )
-                    }
-                    IconButton(
-                        onClick = { playerConnection.playPauseOrReplay(playbackState == STATE_ENDED) },
-                        modifier = Modifier
-                            .size(72.dp)
-                            .focusBorder(CircleShape),
-                    ) {
-                        Icon(
-                            painter = painterResource(
-                                when {
-                                    playbackState == STATE_ENDED -> R.drawable.replay
-                                    isPlaying -> R.drawable.pause
-                                    else -> R.drawable.play
-                                }
-                            ),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(48.dp),
-                        )
-                    }
-                    IconButton(
-                        onClick = playerConnection::seekToNext,
-                        enabled = canSkipNext,
-                        modifier = Modifier.focusBorder(CircleShape),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.skip_next),
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(36.dp),
-                        )
-                    }
-                }
-
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                ) {
-                    Slider(
-                        value = (sliderPosition ?: position).toFloat(),
-                        valueRange = 0f..(if (duration == C.TIME_UNSET) 0f else duration.toFloat()),
-                        onValueChange = { sliderPosition = it.toLong() },
-                        onValueChangeFinished = {
-                            sliderPosition?.let {
-                                playerConnection.seekTo(it)
-                                position = it
-                            }
-                            sliderPosition = null
-                        },
-                    )
+                LtrLayout {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = makeTimeString(sliderPosition ?: position),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color.White,
+                        IconButton(
+                            onClick = playerConnection::seekToPrevious,
+                            enabled = canSkipPrevious,
+                            modifier = Modifier.focusBorder(CircleShape),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.skip_previous),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(36.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = { playerConnection.playPauseOrReplay(playbackState == STATE_ENDED) },
+                            modifier = Modifier
+                                .size(72.dp)
+                                .focusBorder(CircleShape),
+                        ) {
+                            Icon(
+                                painter = painterResource(
+                                    when {
+                                        playbackState == STATE_ENDED -> R.drawable.replay
+                                        isPlaying -> R.drawable.pause
+                                        else -> R.drawable.play
+                                    }
+                                ),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(48.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = playerConnection::seekToNext,
+                            enabled = canSkipNext,
+                            modifier = Modifier.focusBorder(CircleShape),
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.skip_next),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(36.dp),
+                            )
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                    ) {
+                        Slider(
+                            value = (sliderPosition ?: position).toFloat(),
+                            valueRange = 0f..(if (duration == C.TIME_UNSET) 0f else duration.toFloat()),
+                            onValueChange = { sliderPosition = it.toLong() },
+                            onValueChangeFinished = {
+                                sliderPosition?.let {
+                                    playerConnection.seekTo(it)
+                                    position = it
+                                }
+                                sliderPosition = null
+                            },
                         )
-                        Text(
-                            text = if (duration != C.TIME_UNSET) makeTimeString(duration) else "",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color.White,
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = makeTimeString(sliderPosition ?: position),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White,
+                            )
+                            Text(
+                                text = if (duration != C.TIME_UNSET) makeTimeString(duration) else "",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White,
+                            )
+                        }
                     }
                 }
             }

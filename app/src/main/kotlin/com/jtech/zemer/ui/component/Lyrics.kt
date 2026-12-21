@@ -56,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -577,9 +578,9 @@ fun Lyrics(
                     Column(
                         modifier = itemModifier,
                         horizontalAlignment = when (lyricsTextPosition) {
-                            LyricsPosition.LEFT -> Alignment.Start
+                            LyricsPosition.LEFT -> AbsoluteAlignment.Left
                             LyricsPosition.CENTER -> Alignment.CenterHorizontally
-                            LyricsPosition.RIGHT -> Alignment.End
+                            LyricsPosition.RIGHT -> AbsoluteAlignment.Right
                         }
                     ) {
                         val isActiveLine = index == displayedCurrentLineIndex && isSynced

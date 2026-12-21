@@ -13,7 +13,6 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
-import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -122,6 +121,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -267,6 +267,7 @@ import com.jtech.zemer.ui.utils.easterEggTapCount
 import com.jtech.zemer.ui.utils.playHomeEasterEgg
 import com.jtech.zemer.ui.utils.backToMain
 import com.jtech.zemer.ui.utils.resetHeightOffset
+import com.jtech.zemer.ui.utils.sign
 import com.jtech.zemer.utils.ButtonInputCapture
 import com.jtech.zemer.utils.DisplayModeInfo
 import com.jtech.zemer.utils.migrateRefreshRateMode
@@ -289,6 +290,7 @@ import com.jtech.zemer.utils.updater.InstallResult
 import com.jtech.zemer.utils.updater.InstallerType
 import com.jtech.zemer.utils.updater.rememberApkInstallController
 import com.jtech.zemer.utils.reportException
+import com.jtech.zemer.utils.healAppLocale
 import com.jtech.zemer.utils.setAppLocale
 import com.jtech.zemer.utils.tryStartForegroundService
 import com.jtech.zemer.viewmodels.HomeViewModel
@@ -417,7 +419,11 @@ class MainActivity : ComponentActivity() {
 
     // The cipher / PoToken / sign-in WebView's first load drops the density override (#654); a dialog
     // window reads its density from here, so it is healed on read (a cheap no-op when correct).
-    override fun getResources(): Resources = super.getResources().also { DensityScaler.heal(it) }
+    // The same load drops the app's own language before Android 13.
+    override fun getResources(): Resources = super.getResources().also {
+        healAppLocale(it)
+        DensityScaler.heal(it)
+    }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         // This Activity opts into configChanges (orientation|screenSize|...), so a rotation — incl.
@@ -523,7 +529,9 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
+        // Explicit, not inherited: before Android 13 the window would follow the phone's language, not the app's
+        // own (setAppLocale updates it).
+        window.decorView.layoutDirection = resources.configuration.layoutDirection
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         lifecycleScope.launch {
@@ -786,6 +794,8 @@ class MainActivity : ComponentActivity() {
                         }
 
                         val navController = rememberNavController()
+                        // Screens slide the way the layout reads (slide offsets never mirror themselves).
+                        val slideSign = LocalLayoutDirection.current.sign
                         val navBackStackEntry by navController.currentBackStackEntryAsState()
                         val (previousTab, setPreviousTab) = rememberSaveable { mutableStateOf("home") }
                         val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -1546,11 +1556,11 @@ class MainActivity : ComponentActivity() {
                                 AnimatedVisibility(
                                     visible = shouldShowTopBar,
                                     enter = slideInHorizontally(
-                                        initialOffsetX = { -it / 4 },
+                                        initialOffsetX = { slideSign * -it / 4 },
                                         animationSpec = tween(durationMillis = 100)
                                     ) + fadeIn(animationSpec = tween(durationMillis = 100)),
                                     exit = slideOutHorizontally(
-                                        targetOffsetX = { -it / 4 },
+                                        targetOffsetX = { slideSign * -it / 4 },
                                         animationSpec = tween(durationMillis = 100)
                                     ) + fadeOut(animationSpec = tween(durationMillis = 100))
                                 ) {
@@ -1720,8 +1730,8 @@ class MainActivity : ComponentActivity() {
                                 }
                                 AnimatedVisibility(
                                     visible = active || inSearchScreen,
-                                    enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(tween(150)),
-                                    exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(tween(100))
+                                    enter = slideInHorizontally(initialOffsetX = { slideSign * it }) + fadeIn(tween(150)),
+                                    exit = slideOutHorizontally(targetOffsetX = { slideSign * it }) + fadeOut(tween(100))
                                 ) {
                                     TopSearch(
                                         query = query,
@@ -1954,9 +1964,9 @@ class MainActivity : ComponentActivity() {
                                             }
 
                                             if (currentRouteIndex == -1 || currentRouteIndex > previousRouteIndex)
-                                                slideInHorizontally { it / 4 } + fadeIn(tween(150))
+                                                slideInHorizontally { slideSign * it / 4 } + fadeIn(tween(150))
                                             else
-                                                slideInHorizontally { -it / 4 } + fadeIn(tween(150))
+                                                slideInHorizontally { slideSign * -it / 4 } + fadeIn(tween(150))
                                         },
                                         // Exit Transition
                                         exitTransition = {
@@ -1968,9 +1978,9 @@ class MainActivity : ComponentActivity() {
                                             }
 
                                             if (targetRouteIndex == -1 || targetRouteIndex > currentRouteIndex)
-                                                slideOutHorizontally { -it / 4 } + fadeOut(tween(100))
+                                                slideOutHorizontally { slideSign * -it / 4 } + fadeOut(tween(100))
                                             else
-                                                slideOutHorizontally { it / 4 } + fadeOut(tween(100))
+                                                slideOutHorizontally { slideSign * it / 4 } + fadeOut(tween(100))
                                         },
                                         // Pop Enter Transition
                                         popEnterTransition = {
@@ -1982,9 +1992,9 @@ class MainActivity : ComponentActivity() {
                                             }
 
                                             if (previousRouteIndex != -1 && previousRouteIndex < currentRouteIndex)
-                                                slideInHorizontally { it / 4 } + fadeIn(tween(150))
+                                                slideInHorizontally { slideSign * it / 4 } + fadeIn(tween(150))
                                             else
-                                                slideInHorizontally { -it / 4 } + fadeIn(tween(150))
+                                                slideInHorizontally { slideSign * -it / 4 } + fadeIn(tween(150))
                                         },
                                         // Pop Exit Transition
                                         popExitTransition = {
@@ -1996,9 +2006,9 @@ class MainActivity : ComponentActivity() {
                                             }
 
                                             if (currentRouteIndex != -1 && currentRouteIndex < targetRouteIndex)
-                                                slideOutHorizontally { -it / 4 } + fadeOut(tween(100))
+                                                slideOutHorizontally { slideSign * -it / 4 } + fadeOut(tween(100))
                                             else
-                                                slideOutHorizontally { it / 4 } + fadeOut(tween(100))
+                                                slideOutHorizontally { slideSign * it / 4 } + fadeOut(tween(100))
                                         },
                                         // The browse screens (Artists/Podcasts/KidZone) pin the
                                         // top bar: no collapsing connection there.
@@ -2020,7 +2030,8 @@ class MainActivity : ComponentActivity() {
                                             navController,
                                             topAppBarScrollBehavior,
                                             searchBarScrollBehavior,
-                                            homeViewModel
+                                            homeViewModel,
+                                            slideSign,
                                         )
                                     }
                                 }

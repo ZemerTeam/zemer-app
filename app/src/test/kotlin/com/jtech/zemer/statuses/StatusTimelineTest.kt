@@ -5,6 +5,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.ZoneId
+import java.util.Locale
 
 /**
  * JVM coverage of the story viewer's pure timeline math ([resumePos] / [statusDateGroups] plus the
@@ -99,7 +100,15 @@ class StatusTimelineTest {
     @Test
     fun `formatPostedAt renders in the given zone and empties on garbage`() {
         // 13:05 UTC formatted in UTC.
-        assertEquals("Aug 1 · 1:05 PM", formatPostedAt("2026-08-01T13:05:00+00:00", utc))
-        assertEquals("", formatPostedAt("nonsense", utc))
+        assertEquals("Aug 1 · 1:05 PM", formatPostedAt("2026-08-01T13:05:00+00:00", Locale.US, utc))
+        assertEquals("", formatPostedAt("nonsense", Locale.US, utc))
+    }
+
+    @Test
+    fun `formatPostedAt has a Hebrew form, and every other language keeps the English one`() {
+        listOf("he", "iw").forEach {
+            assertEquals("1 באוג׳ · 13:05", formatPostedAt("2026-08-01T13:05:00+00:00", Locale.forLanguageTag(it), utc))
+        }
+        assertEquals("Aug 1 · 1:05 PM", formatPostedAt("2026-08-01T13:05:00+00:00", Locale.FRANCE, utc))
     }
 }

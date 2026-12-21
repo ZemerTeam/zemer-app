@@ -139,6 +139,8 @@ import com.jtech.zemer.ui.component.rememberBottomSheetState
 import com.jtech.zemer.ui.menu.PlayerMenu
 import com.jtech.zemer.ui.screens.settings.DarkMode
 import com.jtech.zemer.ui.theme.PlayerSliderColors
+import com.jtech.zemer.ui.utils.LtrLayout
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import com.jtech.zemer.ui.utils.ShowMediaInfo
 import com.jtech.zemer.ui.utils.navigateToArtist
 import com.jtech.zemer.ui.menu.viewCollectionRoute
@@ -529,35 +531,37 @@ fun BottomSheetPlayer(
                             transitionSpec = { fadeIn() togetherWith fadeOut() },
                             label = "",
                         ) { title ->
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                color = TextBackgroundColor,
-                                modifier =
-                                Modifier
-                                    .gentleMarquee()
-                                    .combinedClickable(
-                                        enabled = true,
-                                        indication = null,
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        onClick = {
-                                            // An episode's `album` is its owning podcast SHOW (an MPSP id),
-                                            // which the music album route can't open — route through the
-                                            // shared episode-aware decision (same as the menus' view row).
-                                            viewCollectionRoute(mediaMetadata.isEpisode, mediaMetadata.album?.id)?.let {
-                                                navController.navigate(it)
-                                                state.collapseSoft()
+                            MarqueeDirection(title) {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = TextBackgroundColor,
+                                    modifier =
+                                    Modifier
+                                        .gentleMarquee()
+                                        .combinedClickable(
+                                            enabled = true,
+                                            indication = null,
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            onClick = {
+                                                // An episode's `album` is its owning podcast SHOW (an MPSP id),
+                                                // which the music album route can't open — route through the
+                                                // shared episode-aware decision (same as the menus' view row).
+                                                viewCollectionRoute(mediaMetadata.isEpisode, mediaMetadata.album?.id)?.let {
+                                                    navController.navigate(it)
+                                                    state.collapseSoft()
+                                                }
+                                            },
+                                            onLongClick = {
+                                                context.copyToClipboard(context.getString(R.string.clip_label_title), title)
                                             }
-                                        },
-                                        onLongClick = {
-                                            context.copyToClipboard(context.getString(R.string.clip_label_title), title)
-                                        }
-                                    )
-                                ,
-                            )
+                                        )
+                                    ,
+                                )
+                            }
                         }
                     }
 
@@ -587,59 +591,61 @@ fun BottomSheetPlayer(
                                 .fillMaxWidth()
                                 .border(2.dp, artistBorderColor.value, RoundedCornerShape(4.dp))
                                 .padding(4.dp)
-                                .gentleMarquee()
                                 .focusable()
                                 .onFocusChanged { artistFocused.value = it.isFocused }
                         ) {
                             var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
                             var clickOffset by remember { mutableStateOf<Offset?>(null) }
-                            Text(
-                                text = annotatedString,
-                                style = MaterialTheme.typography.titleMedium.copy(color = TextBackgroundColor),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                onTextLayout = { layoutResult = it },
-                                modifier = Modifier
-                                    .pointerInput(Unit) {
-                                        awaitPointerEventScope {
-                                            while (true) {
-                                                val event = awaitPointerEvent()
-                                                val tapPosition = event.changes.firstOrNull()?.position
-                                                if (tapPosition != null) {
-                                                    clickOffset = tapPosition
+                            MarqueeDirection(annotatedString.text) {
+                                Text(
+                                    text = annotatedString,
+                                    style = MaterialTheme.typography.titleMedium.copy(color = TextBackgroundColor),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    onTextLayout = { layoutResult = it },
+                                    modifier = Modifier
+                                        .gentleMarquee()
+                                        .pointerInput(Unit) {
+                                            awaitPointerEventScope {
+                                                while (true) {
+                                                    val event = awaitPointerEvent()
+                                                    val tapPosition = event.changes.firstOrNull()?.position
+                                                    if (tapPosition != null) {
+                                                        clickOffset = tapPosition
+                                                    }
                                                 }
                                             }
                                         }
-                                    }
-                                    .combinedClickable(
-                                        enabled = true,
-                                        indication = null,
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        onClick = {
-                                            val tapPosition = clickOffset
-                                            val layout = layoutResult
-                                            if (tapPosition != null && layout != null) {
-                                                val offset = layout.getOffsetForPosition(tapPosition)
-                                                annotatedString
-                                                    .getStringAnnotations(offset, offset)
-                                                    .firstOrNull()
-                                                    ?.let { ann ->
-                                                        val artistId = ann.item
-                                                        if (artistId.isNotBlank()) {
-                                                            // An episode's author is a podcast HOST channel:
-                                                            // the flag routes it to the podcast channel page
-                                                            // (/podcast-channel), not the music artist page.
-                                                            navController.navigateToArtist(artistId, isPodcastChannel = mediaMetadata.isEpisode)
-                                                            state.collapseSoft()
+                                        .combinedClickable(
+                                            enabled = true,
+                                            indication = null,
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            onClick = {
+                                                val tapPosition = clickOffset
+                                                val layout = layoutResult
+                                                if (tapPosition != null && layout != null) {
+                                                    val offset = layout.getOffsetForPosition(tapPosition)
+                                                    annotatedString
+                                                        .getStringAnnotations(offset, offset)
+                                                        .firstOrNull()
+                                                        ?.let { ann ->
+                                                            val artistId = ann.item
+                                                            if (artistId.isNotBlank()) {
+                                                                // An episode's author is a podcast HOST channel:
+                                                                // the flag routes it to the podcast channel page
+                                                                // (/podcast-channel), not the music artist page.
+                                                                navController.navigateToArtist(artistId, isPodcastChannel = mediaMetadata.isEpisode)
+                                                                state.collapseSoft()
+                                                            }
                                                         }
-                                                    }
+                                                }
+                                            },
+                                            onLongClick = {
+                                                context.copyToClipboard(context.getString(R.string.clip_label_artist), annotatedString)
                                             }
-                                        },
-                                        onLongClick = {
-                                            context.copyToClipboard(context.getString(R.string.clip_label_artist), annotatedString)
-                                        }
-                                    )
-                            )
+                                        )
+                                )
+                            }
                         }
                     }
                 }
@@ -912,7 +918,7 @@ private fun EpisodePlaybackControls(
     contentColor: Color,
     onSeekTo: (Long) -> Unit,
     modifier: Modifier = Modifier,
-) {
+) = LtrLayout {
     // Live speed, not a one-shot snapshot: the Tempo & Pitch dialog writes playbackParameters too,
     // and a stale cached value made the pill label lie and the next tap override the user's choice.
     val playbackParameters by playerConnection.playbackParameters.collectAsState()

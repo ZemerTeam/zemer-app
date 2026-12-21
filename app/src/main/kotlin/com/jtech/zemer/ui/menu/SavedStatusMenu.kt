@@ -28,7 +28,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.jtech.zemer.R
 import com.jtech.zemer.statuses.StatusDownload
-import com.jtech.zemer.statuses.formatPostedAt
+import com.jtech.zemer.ui.component.postedAtLabel
 import com.jtech.zemer.statuses.statusAvatarUrl
 import com.jtech.zemer.ui.component.Material3MenuGroup
 import com.jtech.zemer.ui.component.Material3MenuItemData
@@ -80,7 +80,7 @@ fun SavedStatusMenu(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = formatPostedAt(download.postedAt),
+                    text = postedAtLabel(download.postedAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

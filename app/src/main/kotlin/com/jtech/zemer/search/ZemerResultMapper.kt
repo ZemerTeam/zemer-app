@@ -1,5 +1,7 @@
 package com.jtech.zemer.search
 
+import androidx.annotation.StringRes
+import com.jtech.zemer.R
 import com.metrolist.innertube.YouTube.SearchFilter
 import com.metrolist.innertube.models.Album
 import com.metrolist.innertube.models.AlbumItem
@@ -696,4 +698,18 @@ object ZemerResultMapper {
 
     /** The channel page's episodes-section title — public so the see-all screen can key its paging on it. */
     const val TITLE_EPISODES = "Episodes"
+
+    /** The translated heading for a section title. The titles themselves stay English: they are keys (filters, routes). */
+    @StringRes
+    fun sectionTitleRes(title: String): Int? = when (title) {
+        TITLE_ALBUMS -> R.string.albums
+        TITLE_SINGLES -> R.string.singles
+        TITLE_SONGS -> R.string.songs
+        TITLE_VIDEOS -> R.string.videos
+        TITLE_ARTISTS -> R.string.artists
+        TITLE_PLAYLISTS -> R.string.playlists
+        TITLE_PODCASTS -> R.string.podcasts
+        TITLE_EPISODES -> R.string.filter_episodes
+        else -> null
+    }
 }

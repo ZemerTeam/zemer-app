@@ -1,5 +1,6 @@
 package com.jtech.zemer.ui.screens.settings
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -85,6 +86,7 @@ import com.jtech.zemer.ui.component.SettingsScreenTopSpacing
 import com.jtech.zemer.ui.component.SwitchPreference
 import com.jtech.zemer.ui.utils.backToMain
 import com.jtech.zemer.utils.ContentFilterState
+import com.jtech.zemer.utils.isHebrew
 import com.jtech.zemer.utils.rememberEnumPreference
 import com.jtech.zemer.utils.rememberPreference
 import com.jtech.zemer.utils.setAppLocale
@@ -273,7 +275,7 @@ fun ContentSettings(
                                     ?: Locale.getDefault()
 
                                 onAppLanguageChange(langTag)
-                                setAppLocale(context, newLocale)
+                                (context as? Activity)?.let { setAppLocale(it, newLocale) }
 
                             }
                         )
@@ -586,11 +588,13 @@ private fun SyncStatusCard(
                     // User is signed in
                     val statusText = when (syncStatus) {
                         is SyncStatus.SYNCED -> {
-                            "Last synced: ${SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault()).format(Date(syncStatus.lastSyncTime))}"
+                            val pattern = if (Locale.getDefault().isHebrew()) "d בMMM, HH:mm" else "MMM dd, HH:mm"
+                            val lastSync = SimpleDateFormat(pattern, Locale.getDefault()).format(Date(syncStatus.lastSyncTime))
+                            stringResource(R.string.sync_last_synced, lastSync)
                         }
-                        SyncStatus.NEVER_SYNCED -> "Never synced"
-                        SyncStatus.DISABLED -> "Sync disabled"
-                        else -> "Ready to sync"
+                        SyncStatus.NEVER_SYNCED -> stringResource(R.string.sync_never_synced)
+                        SyncStatus.DISABLED -> stringResource(R.string.sync_disabled)
+                        else -> stringResource(R.string.sync_ready)
                     }
 
                     Text(

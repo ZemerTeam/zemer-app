@@ -142,7 +142,7 @@ class BackupRestoreViewModel @Inject constructor(
         }
 
         if (songs.isEmpty()) {
-            context.toast("No songs found. Invalid file, or perhaps no song matches were found.")
+            context.toast(R.string.import_no_songs)
         }
         return songs
     }
@@ -179,7 +179,7 @@ class BackupRestoreViewModel @Inject constructor(
         }
 
         if (songs.isEmpty()) {
-            context.toast("No songs found. Invalid file, or perhaps no song matches were found.")
+            context.toast(R.string.import_no_songs)
         }
         return songs
     }

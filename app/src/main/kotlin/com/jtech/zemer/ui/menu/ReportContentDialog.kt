@@ -26,7 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.material3.LocalTextStyle
 import com.jtech.zemer.R
+import com.jtech.zemer.ui.utils.typed
 import com.jtech.zemer.ui.component.DefaultDialog
 import com.jtech.zemer.viewmodels.ReportContentViewModel
 import com.jtech.zemer.extensions.toast
@@ -83,6 +85,7 @@ fun ReportContentDialog(
                 value = comment,
                 onValueChange = { comment = it },
                 label = { Text(stringResource(R.string.report_optional_comment)) },
+                textStyle = LocalTextStyle.current.typed(),
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = false,
                 maxLines = 3,

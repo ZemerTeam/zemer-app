@@ -72,6 +72,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
@@ -79,6 +80,7 @@ import com.jtech.zemer.constants.AppBarHeight
 import kotlin.math.max
 import androidx.compose.ui.res.stringResource
 import com.jtech.zemer.R
+import com.jtech.zemer.ui.utils.typed
 
 @ExperimentalMaterial3Api
 @Composable
@@ -261,6 +263,8 @@ private fun SearchBarInputField(
     val textColor = LocalTextStyle.current.color.takeOrElse {
         if (focused) colors.focusedTextColor else colors.unfocusedTextColor
     }
+    val towardsTrailingIcon =
+        if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -285,7 +289,7 @@ private fun SearchBarInputField(
                     }
                     if (trailingFocusRequester != null) {
                         next = trailingFocusRequester
-                        right = trailingFocusRequester
+                        end = trailingFocusRequester
                     }
                 }
                 .onKeyEvent { event ->
@@ -302,7 +306,7 @@ private fun SearchBarInputField(
                                 false
                             }
                         }
-                        Key.DirectionRight -> {
+                        towardsTrailingIcon -> {
                             if (trailingFocusRequester != null) {
                                 trailingFocusRequester.requestFocus()
                                 true
@@ -330,7 +334,7 @@ private fun SearchBarInputField(
                 },
             enabled = enabled,
             singleLine = true,
-            textStyle = LocalTextStyle.current.merge(TextStyle(color = textColor)),
+            textStyle = LocalTextStyle.current.merge(TextStyle(color = textColor)).typed(),
             cursorBrush = SolidColor(colors.cursorColor),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSearch(query.text) }),

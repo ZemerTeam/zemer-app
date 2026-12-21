@@ -66,6 +66,7 @@ import com.jtech.zemer.ui.component.ChipsRow
 import com.jtech.zemer.ui.component.LocalMenuState
 import com.jtech.zemer.ui.component.MoreVertMenuButton
 import com.jtech.zemer.ui.component.NavigationTitle
+import com.jtech.zemer.ui.component.sectionHeading
 import com.jtech.zemer.ui.component.OfflineBackupPromoCard
 import com.jtech.zemer.ui.component.YouTubeListItem
 import com.jtech.zemer.ui.component.shimmer.LoadingListPlaceholder
@@ -397,7 +398,7 @@ fun OnlineSearchResult(
                                 val isVideoSection = (summary.items.firstOrNull() as? SongItem)?.isVideo == true
                                 NavigationTitle(
                                     title = if (isVideoSection && blockVideos)
-                                        stringResource(R.string.video_songs) else summary.title,
+                                        stringResource(R.string.video_songs) else sectionHeading(summary.title),
                                     // Summary rows are capped PREVIEWS; the see-all switches to the full
                                     // filtered view, so show it whenever that view exists (a resolvable
                                     // filter) rather than gating on the preview size.

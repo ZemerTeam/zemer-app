@@ -32,6 +32,7 @@ import com.jtech.zemer.tracking.PlaySource
 import com.jtech.zemer.ui.component.AppBarTitle
 import com.jtech.zemer.ui.component.ZemerLoadingIndicator
 import com.jtech.zemer.ui.component.BackTopAppBar
+import com.jtech.zemer.ui.component.sectionHeading
 import com.jtech.zemer.ui.component.EmptyPlaceholder
 import com.jtech.zemer.ui.component.LocalMenuState
 import com.jtech.zemer.ui.component.MoreVertMenuButton
@@ -195,7 +196,7 @@ fun ArtistSectionScreen(
     }
 
     BackTopAppBar(
-        title = { AppBarTitle(sectionTitle) },
+        title = { AppBarTitle(sectionHeading(sectionTitle)) },
         navController = navController,
         scrollBehavior = scrollBehavior,
     )

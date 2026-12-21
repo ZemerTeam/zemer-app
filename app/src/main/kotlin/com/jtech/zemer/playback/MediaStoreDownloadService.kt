@@ -257,8 +257,8 @@ class MediaStoreDownloadService : Service() {
         )
 
         val statusText = when (state.status) {
-            MediaStoreDownloadManager.DownloadState.Status.QUEUED -> "Queued"
-            MediaStoreDownloadManager.DownloadState.Status.DOWNLOADING -> "Downloading"
+            MediaStoreDownloadManager.DownloadState.Status.QUEUED -> getString(R.string.download_queued)
+            MediaStoreDownloadManager.DownloadState.Status.DOWNLOADING -> getString(R.string.downloading_to_device)
             else -> ""
         }
 
@@ -271,7 +271,7 @@ class MediaStoreDownloadService : Service() {
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .addAction(
                 R.drawable.close,
-                "Cancel",
+                getString(android.R.string.cancel),
                 cancelPendingIntent
             )
             .build()
@@ -285,11 +285,11 @@ class MediaStoreDownloadService : Service() {
 
         val title = when {
             downloadingCount > 0 && queuedCount > 0 ->
-                "Downloading $downloadingCount, $queuedCount queued"
+                getString(R.string.downloading_and_queued, downloadingCount, queuedCount)
             downloadingCount > 0 ->
-                "Downloading $downloadingCount ${if (downloadingCount == 1) "song" else "songs"}"
+                getString(R.string.downloading_songs, resources.getQuantityString(R.plurals.n_song, downloadingCount, downloadingCount))
             else ->
-                "$queuedCount ${if (queuedCount == 1) "song" else "songs"} queued"
+                getString(R.string.songs_queued, resources.getQuantityString(R.plurals.n_song, queuedCount, queuedCount))
         }
 
         val avgProgress = downloads

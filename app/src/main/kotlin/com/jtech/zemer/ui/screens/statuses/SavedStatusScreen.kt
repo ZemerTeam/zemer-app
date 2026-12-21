@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -49,7 +50,7 @@ import coil3.request.crossfade
 import com.jtech.zemer.R
 import com.jtech.zemer.extensions.copyToClipboard
 import com.jtech.zemer.statuses.StatusDownload
-import com.jtech.zemer.statuses.formatPostedAt
+import com.jtech.zemer.ui.component.postedAtLabel
 import com.jtech.zemer.statuses.statusAvatarUrl
 import com.jtech.zemer.ui.component.ExpandableStatusCaption
 import com.jtech.zemer.ui.component.StatusCopyButton
@@ -60,6 +61,7 @@ import com.jtech.zemer.ui.utils.ForceLightStatusBarIcons
 import com.jtech.zemer.ui.utils.PauseMusicWhileActive
 import com.jtech.zemer.ui.utils.KeepScreenOn
 import com.jtech.zemer.ui.utils.cubeFace
+import com.jtech.zemer.ui.utils.isStatusBackTap
 import com.jtech.zemer.viewmodels.SavedCreatorStatuses
 import com.jtech.zemer.viewmodels.SavedStatusViewModel
 import kotlinx.coroutines.launch
@@ -71,11 +73,11 @@ private const val SAVED_IMAGE_HOLD_MS = 7000f
 /**
  * Full-screen viewer for SAVED (local) statuses, at FULL PARITY with the live [StoryScreen]: creators are
  * cube-pager pages you swipe between, each status auto-advances (video to its end, image/text hold), tap
- * left-35% = back / right = forward, press-and-hold pauses, and the shared overlays render the segment
- * bars + header and the caption panel (Read more / links / copy) - only the media comes from the
- * downloaded files instead of the network. A text status keeps its own copy affordance since its body has
- * no caption band. Reuses [StatusStoryTopOverlay], [ExpandableStatusCaption], [StatusVideoSurface],
- * [StatusCopyButton] and the shared [cubeFace] transform.
+ * left-35% = back / right = forward (mirrored on a right-to-left phone), press-and-hold
+ * pauses, and the shared overlays render the segment bars + header and the caption panel (Read more /
+ * links / copy) - only the media comes from the downloaded files instead of the network. A text
+ * status keeps its own copy affordance since its body has no caption band. Reuses [StatusStoryTopOverlay],
+ * [ExpandableStatusCaption], [StatusVideoSurface], [StatusCopyButton] and the shared [cubeFace] transform.
  */
 @Composable
 fun SavedStatusScreen(
@@ -85,6 +87,7 @@ fun SavedStatusScreen(
     viewModel: SavedStatusViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val layoutDirection = LocalLayoutDirection.current
     val creators by viewModel.creators.collectAsState()
     val scope = rememberCoroutineScope()
 
@@ -240,7 +243,7 @@ fun SavedStatusScreen(
         Box(
             Modifier
                 .fillMaxSize()
-                .cubeFace((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction),
+                .cubeFace((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction, layoutDirection),
         ) {
             // Live face only for the SETTLED creator once the driver has caught up; otherwise a static
             // preview (the creator's first saved status), so a swipe never flashes stale content.
@@ -257,7 +260,9 @@ fun SavedStatusScreen(
                         detectTapGestures(
                             onPress = { paused = true; tryAwaitRelease(); paused = false },
                             onLongPress = {},
-                            onTap = { offset -> if (offset.x < size.width * 0.35f) goBack() else advance() },
+                            onTap = { offset ->
+                                if (isStatusBackTap(offset.x, size.width, layoutDirection)) goBack() else advance()
+                            },
                         )
                     },
             ) {
@@ -295,7 +300,7 @@ fun SavedStatusScreen(
                 navController = navController,
                 avatarUrl = statusAvatarUrl(current?.creatorAvatar),
                 creatorName = current?.creatorName ?: "",
-                subtitle = current?.postedAt?.let { formatPostedAt(it) },
+                subtitle = current?.postedAt?.let { postedAtLabel(it) },
                 segmentCount = statuses.size,
                 currentSegment = postIdx,
                 progress = progress,

@@ -54,13 +54,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import androidx.media3.common.C
@@ -78,6 +76,8 @@ import com.jtech.zemer.constants.SeekExtraSeconds
 import com.jtech.zemer.constants.SwipeThumbnailKey
 import com.jtech.zemer.constants.ThumbnailCornerRadius
 import com.jtech.zemer.ui.component.focusBorder
+import com.jtech.zemer.ui.utils.LtrLayout
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import com.jtech.zemer.utils.rememberEnumPreference
 import com.jtech.zemer.utils.rememberPreference
 import kotlinx.coroutines.delay
@@ -94,8 +94,8 @@ fun Thumbnail(
     showVideoToggle: Boolean = false, // overlay the Song/Video pill on the current item's art slot (= videoModeAvailable)
     isVideoMode: Boolean = false,
     onToggleVideoMode: (Boolean) -> Unit = {},
-) {
-    val playerConnection = LocalPlayerConnection.current ?: return
+) = LtrLayout {
+    val playerConnection = LocalPlayerConnection.current ?: return@LtrLayout
     val context = LocalContext.current
     LocalView.current
     rememberCoroutineScope()
@@ -233,7 +233,6 @@ fun Thumbnail(
     // Seek on double tap
     var showSeekEffect by remember { mutableStateOf(false) }
     var seekDirection by remember { mutableStateOf("") }
-    val layoutDirection = LocalLayoutDirection.current
 
     Box(
         modifier = modifier
@@ -274,15 +273,17 @@ fun Thumbnail(
             ) {
                 val playingFrom = queueTitle ?: mediaMetadata?.album?.title
                 if (!playingFrom.isNullOrBlank()) {
-                    Text(
-                        text = playingFrom,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = textBackgroundColor,
-                        maxLines = 1,
-                        modifier = Modifier
-                            .basicMarquee()
-                            .padding(horizontal = 32.dp, vertical = 16.dp)
-                    )
+                    MarqueeDirection(playingFrom) {
+                        Text(
+                            text = playingFrom,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = textBackgroundColor,
+                            maxLines = 1,
+                            modifier = Modifier
+                                .basicMarquee()
+                                .padding(horizontal = 32.dp, vertical = 16.dp)
+                        )
+                    }
                 }
                 
                 // Thumbnail content
@@ -332,9 +333,7 @@ fun Thumbnail(
 
                                                 val skipAmount = 5000 * skipMultiplier
 
-                                                if ((layoutDirection == LayoutDirection.Ltr && offset.x < size.width / 2) ||
-                                                    (layoutDirection == LayoutDirection.Rtl && offset.x > size.width / 2)
-                                                ) {
+                                                if (offset.x < size.width / 2) {
                                                     playerConnection.seekTo(
                                                         (currentPosition - skipAmount).coerceAtLeast(0)
                                                     )

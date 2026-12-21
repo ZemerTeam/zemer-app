@@ -1036,6 +1036,25 @@ PiP transition can recreate the Activity, whose onStop revert leaves an empty wi
 casting or broadcasting. **Don't reintroduce a `!blockVideos` visibility gate** on a video row/section:
 the design is "always shown, relabeled + audio-gated, never hidden".
 
+### Right-to-left layout (Hebrew) - `docs/ui/standards.md` §13
+
+`supportsRtl` is on: a Hebrew phone, or the app language set to Hebrew, mirrors the UI. **A left-to-right phone must
+look exactly as before**; every RTL rule is a no-op there (proven by screenshot-diffing an English tour). Rules:
+
+- **Time runs left to right:** transport, seek bar, episode skips, artwork swipe and fullscreen video sit in
+  `LtrLayout` (`ui/utils/RtlLayout.kt`); the widget keeps its transport and seek row left to right
+  (`MusicWidget.LtrRow`, keyed on the launcher's direction, `Resources.getSystem()`).
+- **Text reads in its own direction:** the RTL type scale (`Type.kt` `rightToLeft()`) is `ContentOrRtl` + right edge;
+  typed fields use `TextStyle.typed()`; every marquee text is wrapped in `MarqueeDirection(text)` (an English title
+  would otherwise open on its last words). `joinByBullet` isolates its parts only on an RTL phone.
+- **Physical offsets** (slides, the status cube, swipe thresholds) multiply by `LayoutDirection.sign`; the status
+  viewer's back-tap side is `isStatusBackTap`.
+- **App language before Android 13** (`utils/Utils.kt`): `setAppLocale` stores the choice and dispatches the new
+  configuration to the window; `MainActivity.getResources` re-applies it with `healAppLocale` (a WebView's first load
+  drops it, like the density override), and the window's direction follows `resources.configuration`.
+- **No hardcoded English on screen:** server section titles via `sectionHeading`, status dates via `postedAtLabel`;
+  a number beside Hebrew in a string resource goes inside `\u2066…\u2069` isolates.
+
 ### The theme system (palette picker, cohesive Material You, pure-black)
 
 One materialKolor scheme generated from a **single seed accent**, picked in Settings → Appearance →

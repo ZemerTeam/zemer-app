@@ -104,6 +104,7 @@ import com.jtech.zemer.ui.component.IconButton
 import com.jtech.zemer.ui.component.LocalMenuState
 import com.jtech.zemer.ui.component.MoreVertMenuButton
 import com.jtech.zemer.ui.component.NavigationTitle
+import com.jtech.zemer.ui.component.sectionHeading
 import com.jtech.zemer.ui.component.SongListItem
 import com.jtech.zemer.ui.component.EmptyPlaceholder
 import com.jtech.zemer.ui.component.YouTubeGridItem
@@ -668,7 +669,7 @@ fun ArtistScreen(
                             item(key = "section_${section.title}") {
                                 NavigationTitle(
                                     title = if (isVideoSection && videosAsAudio)
-                                        stringResource(R.string.video_songs) else section.title,
+                                        stringResource(R.string.video_songs) else sectionHeading(section.title),
                                     modifier = Modifier.animateItem(),
                                     // /artist returns each section's whole catalog, so a row gets the "See all"
                                     // arrow → a per-section view-all page (a Zemer-native list/grid, not the

@@ -82,6 +82,7 @@ fun NavGraphBuilder.navigationBuilder(
     scrollBehavior: TopAppBarScrollBehavior,
     searchBarScrollBehavior: TopAppBarScrollBehavior,
     homeViewModel: HomeViewModel? = null,
+    slideSign: Int = 1,
 ) {
     composable(Screens.Home.route) {
         HomeScreen(navController, viewModel = homeViewModel)
@@ -243,14 +244,14 @@ fun NavGraphBuilder.navigationBuilder(
             if (targetState.destination.route?.startsWith("search/") == true) {
                 fadeOut(tween(200))
             } else {
-                fadeOut(tween(200)) + slideOutHorizontally { -it / 2 }
+                fadeOut(tween(200)) + slideOutHorizontally { slideSign * -it / 2 }
             }
         },
         popEnterTransition = {
             if (initialState.destination.route?.startsWith("search/") == true) {
                 fadeIn(tween(250))
             } else {
-                fadeIn(tween(250)) + slideInHorizontally { -it / 2 }
+                fadeIn(tween(250)) + slideInHorizontally { slideSign * -it / 2 }
             }
         },
         popExitTransition = {

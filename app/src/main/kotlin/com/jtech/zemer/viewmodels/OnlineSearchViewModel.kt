@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.metrolist.innertube.YouTube.SearchFilter
 import com.metrolist.innertube.pages.SearchSummaryPage
 import com.metrolist.innertube.pages.SearchSummary
+import com.jtech.zemer.R
 import com.jtech.zemer.constants.BlockVideosKey
 import com.jtech.zemer.db.MusicDatabase
 import com.jtech.zemer.db.entities.Song
@@ -139,11 +140,11 @@ constructor(
             trackSearchOnce(results = summaries.sumOf { it.items.size })
 
             if (summaries.isEmpty()) {
-                summaryError.value = "No results found for \"$query\""
+                summaryError.value = context.getString(R.string.search_no_results_for, query)
             }
         }.onFailure { error ->
             if (error is CancellationException) throw error // a superseded load, not a search failure
-            summaryError.value = "Search error: ${error.message ?: "Unknown error"}"
+            summaryError.value = context.getString(R.string.search_error_message, error.message ?: context.getString(R.string.error_unknown))
             reportException(error)
         }
         isSummaryLoading.value = false
@@ -220,11 +221,11 @@ constructor(
             viewStateMap[key] = itemsPage
             trackSearchOnce(results = itemsPage.items.size)
             if (itemsPage.items.isEmpty()) {
-                filterError[key] = "No results found for \"$query\""
+                filterError[key] = context.getString(R.string.search_no_results_for, query)
             }
         }.onFailure { error ->
             if (error is CancellationException) throw error // a superseded load, not a search failure
-            filterError[key] = "Search error: ${error.message ?: "Unknown error"}"
+            filterError[key] = context.getString(R.string.search_error_message, error.message ?: context.getString(R.string.error_unknown))
             reportException(error)
         }
         filterLoading[key] = false
