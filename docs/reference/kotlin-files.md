@@ -223,8 +223,8 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDataSourceFactory.kt` | 64 | `com.jtech.zemer.playback.relay` | no | 12 | 7 | android.content, androidx.core, androidx.media3, java.util, okhttp3.OkHttpClient |
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDeviceId.kt` | 72 | `com.jtech.zemer.playback.relay` | no | 10 | 10 | android.content, androidx.datastore, java.util, kotlinx.coroutines |
 | `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayDownload.kt` | 50 | `com.jtech.zemer.playback.relay` | no | 0 | 5 |  |
-| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayLoadErrorPolicy.kt` | 20 | `com.jtech.zemer.playback.relay` | no | 4 | 3 | androidx.media3 |
-| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayStream.kt` | 33 | `com.jtech.zemer.playback.relay` | no | 1 | 10 |  |
+| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayLoadErrorPolicy.kt` | 27 | `com.jtech.zemer.playback.relay` | no | 4 | 5 | androidx.media3 |
+| `app/src/main/kotlin/com/jtech/zemer/playback/relay/RelayStream.kt` | 50 | `com.jtech.zemer.playback.relay` | no | 1 | 15 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrBuffer.kt` | 260 | `com.jtech.zemer.playback.sabr` | no | 4 | 55 | java.io, java.util |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrDataSource.kt` | 281 | `com.jtech.zemer.playback.sabr` | no | 11 | 68 | android.net, androidx.media3, java.io, java.util, okhttp3.OkHttpClient, timber.log |
 | `app/src/main/kotlin/com/jtech/zemer/playback/sabr/SabrMessages.kt` | 193 | `com.jtech.zemer.playback.sabr` | no | 4 | 54 |  |
@@ -755,7 +755,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/test/kotlin/com/jtech/zemer/playback/WatchTimeSegmentsTest.kt` | 161 | `com.jtech.zemer.playback` | no | 5 | 18 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayDeviceIdTest.kt` | 82 | `com.jtech.zemer.playback.relay` | no | 6 | 4 | java.util, org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayDownloadTest.kt` | 74 | `com.jtech.zemer.playback.relay` | no | 2 | 11 | org.junit |
-| `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayStreamTest.kt` | 65 | `com.jtech.zemer.playback.relay` | no | 2 | 1 | org.junit |
+| `app/src/test/kotlin/com/jtech/zemer/playback/relay/RelayStreamTest.kt` | 89 | `com.jtech.zemer.playback.relay` | no | 2 | 1 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrAudioPickTest.kt` | 61 | `com.jtech.zemer.playback.sabr` | no | 3 | 9 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrBufferTest.kt` | 246 | `com.jtech.zemer.playback.sabr` | no | 6 | 42 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/sabr/SabrMessagesTest.kt` | 166 | `com.jtech.zemer.playback.sabr` | no | 4 | 36 | org.junit |
