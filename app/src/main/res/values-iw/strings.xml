@@ -133,7 +133,7 @@
         <item quantity="two">שנתיים</item>
         <item quantity="other">%d שנים</item>
     </plurals>
-    <string name="removed_song_from_playlist">\"%s\" הוסר מהפלייליסט</string>
+    <string name="removed_song_from_playlist">\u200F\"%s\" הוסר מהפלייליסט</string>
     <string name="playlist_synced">הפלייליסט סונכרן</string>
     <string name="undo">ביטול הפעולה</string>
     <string name="lyrics_not_found">מילות השיר לא נמצאו</string>
@@ -197,7 +197,7 @@
     <string name="clear_all_downloads">מחיקת כל ההורדות</string>
     <string name="clear_image_cache">ניקוי מטמון התמונות</string>
     <string name="clear_song_cache">ניקוי מטמון השירים</string>
-    <string name="size_used">%s בשימוש</string>
+    <string name="size_used">\u200F\u2066%s\u2069 בשימוש</string>
     <string name="privacy">פרטיות</string>
     <string name="listen_history">היסטוריית האזנה</string>
     <string name="pause_listen_history">השהיית היסטוריית ההאזנה</string>
@@ -382,8 +382,8 @@
     <string name="update_new_version">גרסה חדשה</string>
     <string name="update_nightly_build">גרסה יומית</string>
     <string name="update_stable_release">גרסה יציבה</string>
-    <string name="update_download_progress">%1$s מתוך %2$s</string>
-    <string name="update_download_progress_unsized">הורדו %1$s</string>
+    <string name="update_download_progress">\u200F\u2066%1$s\u2069 מתוך \u2066%2$s\u2069</string>
+    <string name="update_download_progress_unsized">הורדו \u2066%1$s\u2069</string>
     <string name="update_error_timeout">ההורדה נמשכה זמן רב מדי. כדאי לבדוק את החיבור ולנסות שוב.</string>
     <string name="update_error_network">לא ניתן להתחבר לשרת העדכונים. כדאי לבדוק את החיבור ולנסות שוב.</string>
     <string name="update_error_storage">אין מספיק מקום פנוי לשמירת העדכון.</string>
@@ -401,4 +401,14 @@
     <string name="donate_stripe_note">תשלומים בכרטיס מטופלים באופן מאובטח על ידי Stripe, בתוך האפליקציה. מספר הכרטיס שלך אף פעם לא מגיע ל-Zemer.</string>
     <string name="unofficial_copy_message">העותק הזה של Zemer אינו רשמי. אפשר להוריד את Zemer מהאתר zemer.io.</string>
     <string name="unofficial_copy_open">פתיחת zemer.io</string>
+    <string name="download_queued">ממתין בתור</string>
+    <string name="downloading_and_queued">בהורדה: %1$d, בתור: %2$d</string>
+    <string name="downloading_songs">בהורדה: %1$s</string>
+    <string name="songs_queued">בתור: %1$s</string>
+    <string name="search_no_results_for">לא נמצאו תוצאות עבור \"\u2068%1$s\u2069\"</string>
+    <string name="search_error_message">שגיאה בחיפוש: \u2068%1$s\u2069</string>
+    <string name="import_no_songs">לא נמצאו שירים. ייתכן שהקובץ אינו תקין או שלא נמצאו שירים תואמים.</string>
+    <string name="sync_last_synced">סנכרון אחרון: %1$s</string>
+    <string name="sync_never_synced">עדיין לא סונכרן</string>
+    <string name="sync_ready">מוכן לסנכרון</string>
 </resources>

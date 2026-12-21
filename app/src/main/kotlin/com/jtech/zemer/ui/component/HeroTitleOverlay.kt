@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import com.jtech.zemer.ui.utils.MarqueeDirection
 
 /**
  * The bottom title / subtitle overlay shared by the full-bleed carousel HEROES (Latest Releases +
@@ -44,14 +45,16 @@ fun BoxScope.HeroTitleOverlay(
             )
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        Text(
-            text = title,
-            color = Color.White,
-            style = titleStyle,
-            maxLines = 1,
-            modifier = Modifier.basicMarquee(),
-        )
-        if (!subtitle.isNullOrEmpty()) {
+        MarqueeDirection(title) {
+            Text(
+                text = title,
+                color = Color.White,
+                style = titleStyle,
+                maxLines = 1,
+                modifier = Modifier.basicMarquee(),
+            )
+        }
+        if (!subtitle.isNullOrEmpty()) MarqueeDirection(subtitle) {
             Text(
                 text = subtitle,
                 color = Color.White.copy(alpha = 0.75f),

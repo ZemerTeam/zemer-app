@@ -10,11 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
 import com.jtech.zemer.constants.ThumbnailCornerRadius
 import com.jtech.zemer.search.ZemerStation
+import com.jtech.zemer.ui.utils.MarqueeDirection
 
 /**
  * One "Zemer Radio" station card - a [GridItem] (the SAME geometry, typography and D-pad focus
@@ -33,16 +33,18 @@ fun ZemerStationCard(
 ) {
     GridItem(
         title = {
-            Text(
-                text = station.nowPlaying?.title ?: station.title,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                textAlign = TextAlign.Start,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .basicMarquee(),
-            )
+            val title = station.nowPlaying?.title ?: station.title
+            MarqueeDirection(title) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .basicMarquee(),
+                )
+            }
         },
         subtitle = {
             station.nowPlaying?.artist?.takeIf { it.isNotBlank() }?.let { artist ->

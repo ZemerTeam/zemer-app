@@ -66,7 +66,7 @@ import com.jtech.zemer.statuses.StatusDownload
 import com.jtech.zemer.statuses.StatusDownloadSort
 import com.jtech.zemer.statuses.StatusKindFilter
 import com.jtech.zemer.statuses.filterByKind
-import com.jtech.zemer.statuses.formatPostedAt
+import com.jtech.zemer.ui.component.postedAtLabel
 import com.jtech.zemer.statuses.sortedFlat
 import com.jtech.zemer.statuses.statusAvatarUrl
 import com.jtech.zemer.ui.component.AppBarTitle
@@ -429,7 +429,7 @@ private fun SavedStatusTile(
             modifier = Modifier.padding(top = 4.dp),
         )
         Text(
-            text = formatPostedAt(download.postedAt),
+            text = postedAtLabel(download.postedAt),
             color = colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelSmall,
             maxLines = 1,

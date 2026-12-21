@@ -2,6 +2,8 @@ package com.jtech.zemer.widget
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
+import android.view.View
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.ui.unit.dp
@@ -39,6 +41,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
+import androidx.glance.layout.RowScope
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
@@ -165,29 +168,32 @@ class MusicWidget : GlanceAppWidget() {
 
                     Spacer(GlanceModifier.width(6.dp))
 
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        ControlButton(context, R.drawable.skip_previous, ACTION_PREV, 30)
-                        Spacer(GlanceModifier.width(2.dp))
-                        Box(
-                            modifier = GlanceModifier
-                                .size(38.dp)
-                                .cornerRadius(19.dp)
-                                .background(ColorProvider(R.color.widget_accent))
-                                .clickable(getServiceAction(context, ACTION_PLAY_PAUSE)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Image(
-                                provider = ImageProvider(if (isPlaying) R.drawable.pause else R.drawable.play),
-                                contentDescription = context.getString(R.string.play),
-                                modifier = GlanceModifier.size(20.dp),
-                                colorFilter = ColorFilter.tint(ColorProvider(R.color.widget_text_primary)),
-                            )
-                        }
-                        Spacer(GlanceModifier.width(2.dp))
-                        ControlButton(context, R.drawable.skip_next, ACTION_NEXT, 30)
-                        Spacer(GlanceModifier.width(2.dp))
-                        RecognizeButton(context, 30)
-                    }
+                    LtrRow(
+                        GlanceModifier,
+                        { ControlButton(context, R.drawable.skip_previous, ACTION_PREV, 30) },
+                        { Spacer(GlanceModifier.width(2.dp)) },
+                        {
+                            Box(
+                                modifier = GlanceModifier
+                                    .size(38.dp)
+                                    .cornerRadius(19.dp)
+                                    .background(ColorProvider(R.color.widget_accent))
+                                    .clickable(getServiceAction(context, ACTION_PLAY_PAUSE)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Image(
+                                    provider = ImageProvider(if (isPlaying) R.drawable.pause else R.drawable.play),
+                                    contentDescription = context.getString(R.string.play),
+                                    modifier = GlanceModifier.size(20.dp),
+                                    colorFilter = ColorFilter.tint(ColorProvider(R.color.widget_text_primary)),
+                                )
+                            }
+                        },
+                        { Spacer(GlanceModifier.width(2.dp)) },
+                        { ControlButton(context, R.drawable.skip_next, ACTION_NEXT, 30) },
+                        { Spacer(GlanceModifier.width(2.dp)) },
+                        { RecognizeButton(context, 30) },
+                    )
                 }
 
                 if (showSeek) {
@@ -205,28 +211,50 @@ class MusicWidget : GlanceAppWidget() {
         val duration = prefs[PREF_DURATION] ?: 0L
         val progress = if (duration > 0L) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
 
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = formatTime(position),
-                style = TextStyle(color = ColorProvider(R.color.widget_text_secondary), fontSize = 10.sp),
-                maxLines = 1,
-            )
-            Spacer(GlanceModifier.width(8.dp))
-            LinearProgressIndicator(
-                progress = progress,
-                modifier = GlanceModifier.defaultWeight().height(4.dp),
-                color = ColorProvider(R.color.widget_accent),
-                backgroundColor = ColorProvider(R.color.widget_text_secondary),
-            )
-            Spacer(GlanceModifier.width(8.dp))
-            Text(
-                text = formatTime(duration),
-                style = TextStyle(color = ColorProvider(R.color.widget_text_secondary), fontSize = 10.sp),
-                maxLines = 1,
-            )
+        val played = ColorProvider(R.color.widget_accent)
+        val ahead = ColorProvider(R.color.widget_text_secondary)
+        LtrRow(
+            GlanceModifier.fillMaxWidth(),
+            {
+                Text(
+                    text = formatTime(position),
+                    style = TextStyle(color = ColorProvider(R.color.widget_text_secondary), fontSize = 10.sp),
+                    maxLines = 1,
+                )
+            },
+            { Spacer(GlanceModifier.width(8.dp)) },
+            {
+                // A right-to-left launcher fills the bar from the right, so there the part still ahead is drawn
+                // as the progress.
+                val rtl = launcherIsRtl()
+                LinearProgressIndicator(
+                    progress = if (rtl) 1f - progress else progress,
+                    modifier = GlanceModifier.defaultWeight().height(4.dp),
+                    color = if (rtl) ahead else played,
+                    backgroundColor = if (rtl) played else ahead,
+                )
+            },
+            { Spacer(GlanceModifier.width(8.dp)) },
+            {
+                Text(
+                    text = formatTime(duration),
+                    style = TextStyle(color = ColorProvider(R.color.widget_text_secondary), fontSize = 10.sp),
+                    maxLines = 1,
+                )
+            },
+        )
+    }
+
+    /**
+     * The launcher lays the widget out right to left on a right-to-left phone (the phone's language, not the app's),
+     * which would swap previous and next; the transport and seek row stay left to right there, like the player's.
+     */
+    private fun launcherIsRtl() = Resources.getSystem().configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+
+    @androidx.compose.runtime.Composable
+    private fun LtrRow(modifier: GlanceModifier, vararg items: @androidx.compose.runtime.Composable RowScope.() -> Unit) {
+        Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+            (if (launcherIsRtl()) items.reversed() else items.asList()).forEach { it() }
         }
     }
 

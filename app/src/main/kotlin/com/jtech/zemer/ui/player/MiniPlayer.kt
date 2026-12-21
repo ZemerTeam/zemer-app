@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -68,13 +68,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -95,6 +93,7 @@ import androidx.compose.ui.graphics.toArgb
 import kotlinx.coroutines.launch
 import com.jtech.zemer.ui.component.focusBorder
 import com.jtech.zemer.ui.component.gentleMarquee
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import kotlin.math.absoluteValue
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
@@ -150,7 +149,6 @@ private fun NewMiniPlayer(
     val canSkipPrevious by playerConnection.canSkipPrevious.collectAsState()
 
     LocalView.current
-    val layoutDirection = LocalLayoutDirection.current
     val coroutineScope = rememberCoroutineScope()
     val swipeSensitivity by rememberPreference(SwipeSensitivityKey, 0.73f)
     val swipeThumbnail by rememberPreference(com.jtech.zemer.constants.SwipeThumbnailKey, true)
@@ -251,19 +249,18 @@ private fun NewMiniPlayer(
                                     )
                                 }
                             },
+                            // Physical in both layout directions, like the full player's artwork: left = next.
                             onHorizontalDrag = { _, dragAmount ->
-                                val adjustedDragAmount =
-                                    if (layoutDirection == LayoutDirection.Rtl) -dragAmount else dragAmount
                                 // A broadcast has no transport: the swipe gesture acts on the raw
                                 // player and would bypass the session command mask.
                                 val canSkipPrevious = !isStationBroadcast && playerConnection.player.previousMediaItemIndex != -1
                                 val canSkipNext = !isStationBroadcast && playerConnection.player.nextMediaItemIndex != -1
-                                val allowLeft = adjustedDragAmount < 0 && canSkipNext
-                                val allowRight = adjustedDragAmount > 0 && canSkipPrevious
+                                val allowLeft = dragAmount < 0 && canSkipNext
+                                val allowRight = dragAmount > 0 && canSkipPrevious
                                 if (allowLeft || allowRight) {
-                                    totalDragDistance += kotlin.math.abs(adjustedDragAmount)
+                                    totalDragDistance += kotlin.math.abs(dragAmount)
                                     coroutineScope.launch {
-                                        offsetXAnimatable.snapTo(offsetXAnimatable.value + adjustedDragAmount)
+                                        offsetXAnimatable.snapTo(offsetXAnimatable.value + dragAmount)
                                     }
                                 }
                             },
@@ -317,7 +314,7 @@ private fun NewMiniPlayer(
                     }
                 )
                 .height(64.dp) // Circular height
-                .offset { IntOffset(offsetXAnimatable.value.roundToInt(), 0) }
+                .absoluteOffset { IntOffset(offsetXAnimatable.value.roundToInt(), 0) }
                 .clip(RoundedCornerShape(32.dp)) // Clip first for perfect rounded corners
                 .background(
                     // Transparent only once the blur/gradient backdrop below is actually painted;
@@ -507,15 +504,17 @@ private fun NewMiniPlayer(
                             transitionSpec = { fadeIn() togetherWith fadeOut() },
                             label = "",
                         ) { title ->
-                            Text(
-                                text = title,
-                                color = titleColor,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Medium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.gentleMarquee(),
-                            )
+                            MarqueeDirection(title) {
+                                Text(
+                                    text = title,
+                                    color = titleColor,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Medium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.gentleMarquee(),
+                                )
+                            }
                         }
 
                         if (metadata.artists.any { it.name.isNotBlank() }) {
@@ -532,14 +531,16 @@ private fun NewMiniPlayer(
                                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                                     label = "",
                                 ) { artists ->
-                                    Text(
-                                        text = artists,
-                                        color = subtitleColor,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.gentleMarquee(),
-                                    )
+                                    MarqueeDirection(artists) {
+                                        Text(
+                                            text = artists,
+                                            color = subtitleColor,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.gentleMarquee(),
+                                        )
+                                    }
                                 }
                             }
                         }

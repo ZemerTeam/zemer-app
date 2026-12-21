@@ -238,8 +238,8 @@
     <string name="installer_root_title">Root</string>
     <string name="installer_shizuku_title">Shizuku</string>
     <string name="installer_root_unavailable">אין גישת Root</string>
-    <string name="installer_shizuku_not_installed">Shizuku לא מותקן במכשיר הזה</string>
-    <string name="shizuku_not_running">Shizuku לא פועל</string>
+    <string name="installer_shizuku_not_installed">\u200FShizuku לא מותקן במכשיר הזה</string>
+    <string name="shizuku_not_running">\u200FShizuku לא פועל</string>
     <string name="shizuku_permission_required">נדרשת הרשאת Shizuku</string>
     <string name="shizuku_not_supported_version">ההתקנה דרך Shizuku לא נתמכת בגרסת Android הזו</string>
     <string name="installer_launch_failed">לא ניתן לפתוח את המתקין</string>
@@ -468,7 +468,7 @@
     <string name="offline_search_enable_desc">הורדת הקטלוג, כדי שהחיפוש והדפדוף ימשיכו לעבוד גם בתקלה קצרה בשרת של Zemer. מתעדכן אוטומטית בכל יום.</string>
     <string name="offline_search_download_now">הורדה עכשיו</string>
     <string name="offline_search_updating">מתבצע עדכון…</string>
-    <string name="offline_search_size">הורדו %1$s</string>
+    <string name="offline_search_size">הורדו \u2066%1$s\u2069</string>
     <string name="offline_search_last_updated">עדכון אחרון: %1$s</string>
     <string name="offline_search_never">אף פעם</string>
     <string name="offline_search_last_error">השגיאה האחרונה: %1$s</string>

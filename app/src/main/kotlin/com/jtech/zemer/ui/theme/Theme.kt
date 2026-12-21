@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.palette.graphics.Palette
 import com.jtech.zemer.constants.DarkModeKey
 import com.jtech.zemer.constants.PureBlackKey
@@ -121,10 +123,15 @@ fun ZemerTheme(
         if (darkTheme && pureBlack) brandedColorScheme.pureBlack(true) else brandedColorScheme
     }
 
+    val layoutDirection = LocalLayoutDirection.current
+    val typography = remember(layoutDirection) {
+        if (layoutDirection == LayoutDirection.Rtl) AppTypography.rightToLeft() else AppTypography
+    }
+
     // Use standard MaterialTheme instead of MaterialExpressiveTheme
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = AppTypography,
+        typography = typography,
         content = content
     )
 }

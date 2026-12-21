@@ -5,6 +5,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.sp
 import com.jtech.zemer.R
 
@@ -19,6 +21,32 @@ val HeaderFontFamily = FontFamily(
     Font(R.font.heebo_bold, FontWeight.Medium),
     Font(R.font.heebo_extrabold, FontWeight.Bold),
 )
+
+/**
+ * The type scale on a right-to-left phone. Each text reads in the direction of its own first letter, so an English
+ * title keeps its order and its end punctuation, and lines up on the right like the rest of the screen: Compose
+ * would otherwise lay every text out right to left. The left-to-right scale is never touched.
+ */
+internal fun Typography.rightToLeft(): Typography {
+    fun TextStyle.rtl() = copy(textDirection = TextDirection.ContentOrRtl, textAlign = TextAlign.Right)
+    return copy(
+        displayLarge = displayLarge.rtl(),
+        displayMedium = displayMedium.rtl(),
+        displaySmall = displaySmall.rtl(),
+        headlineLarge = headlineLarge.rtl(),
+        headlineMedium = headlineMedium.rtl(),
+        headlineSmall = headlineSmall.rtl(),
+        titleLarge = titleLarge.rtl(),
+        titleMedium = titleMedium.rtl(),
+        titleSmall = titleSmall.rtl(),
+        bodyLarge = bodyLarge.rtl(),
+        bodyMedium = bodyMedium.rtl(),
+        bodySmall = bodySmall.rtl(),
+        labelLarge = labelLarge.rtl(),
+        labelMedium = labelMedium.rtl(),
+        labelSmall = labelSmall.rtl(),
+    )
+}
 
 // M3 type scale (https://m3.material.io/styles/typography/type-scale-tokens), platform default
 // families throughout (see the scope note above).

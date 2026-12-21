@@ -56,6 +56,7 @@ import com.jtech.zemer.constants.SliderStyle
 import com.jtech.zemer.ui.component.PlayerSliderTrack
 import com.jtech.zemer.ui.theme.PlayerSliderColors
 import com.jtech.zemer.ui.component.focusVisualsEnabled
+import com.jtech.zemer.ui.utils.LtrLayout
 import com.jtech.zemer.utils.makeTimeString
 import me.saket.squiggles.SquigglySlider
 
@@ -81,7 +82,7 @@ fun PlayerSeekBar(
     onSliderPositionChange: (Long?) -> Unit,
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier,
-) {
+) = LtrLayout {
     val value = (sliderPosition ?: position).toFloat()
     val valueRange = 0f..(if (duration == C.TIME_UNSET) 0f else duration.toFloat())
     // A TAP fires onValueChange and onValueChangeFinished inside one frame, before recomposition delivers the new
@@ -144,7 +145,7 @@ fun PlayerTransportRow(
     onNext: () -> Unit,
     isStationBroadcast: Boolean = false, // Zemer Station: play/stop only — skips are shown disabled and no-op (docs/stations)
     modifier: Modifier = Modifier,
-) {
+) = LtrLayout {
     val skipPrevInteraction = remember { MutableInteractionSource() }
     val playPauseInteraction = remember { MutableInteractionSource() }
     val skipNextInteraction = remember { MutableInteractionSource() }

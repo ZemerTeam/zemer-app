@@ -65,7 +65,9 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -91,6 +93,7 @@ import com.jtech.zemer.ui.utils.ForceLightStatusBarIcons
 import com.jtech.zemer.ui.utils.PauseMusicWhileActive
 import com.jtech.zemer.ui.utils.KeepScreenOn
 import com.jtech.zemer.ui.utils.cubeFace
+import com.jtech.zemer.ui.utils.isStatusBackTap
 import com.jtech.zemer.utils.rememberPreference
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -112,7 +115,7 @@ import com.jtech.zemer.ui.component.BackNavigationIcon
 import com.jtech.zemer.statuses.StatusCreator
 import com.jtech.zemer.statuses.StatusDateGroup
 import com.jtech.zemer.statuses.StatusPost
-import com.jtech.zemer.statuses.formatPostedAt
+import com.jtech.zemer.ui.component.postedAtLabel
 import com.jtech.zemer.statuses.resumePos
 import com.jtech.zemer.statuses.statusAvatarUrl
 import com.jtech.zemer.statuses.statusDateGroups
@@ -121,6 +124,7 @@ import com.jtech.zemer.statuses.statusMediaUrl
 import com.jtech.zemer.ui.theme.HeaderFontFamily
 import com.jtech.zemer.viewmodels.StoryViewModel
 import kotlinx.coroutines.launch
+import com.jtech.zemer.utils.isHebrew
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -131,6 +135,7 @@ import kotlin.math.abs
 private const val VIDEO_STALL_TIMEOUT_MS = 12_000L
 
 private val dowFmt = DateTimeFormatter.ofPattern("EEE", Locale.US)
+private val dowHebrewFmt = DateTimeFormatter.ofPattern("EEE", Locale.forLanguageTag("he"))
 private val dayFmt = DateTimeFormatter.ofPattern("d", Locale.US)
 
 /**
@@ -158,8 +163,8 @@ private fun prefetchStatusImage(
  * Full-screen WhatsApp/Stories-style viewer for status creators. Reached from the Home "Music Status"
  * row and its See-all grid; [initialCreatorId] is the tapped creator's STABLE id (not an index, which
  * would remap to the wrong creator after a process-death re-fetch under the recency sort). Advances across
- * creators, tap-left-35% = back / tap-right = forward, auto-advance (video plays to its end, image/text
- * hold [StatusPost.durationSeconds] or 7s).
+ * creators, tap-left-35% = back / tap-right = forward (mirrored on a right-to-left phone), auto-advance
+ * (video plays to its end, image/text hold [StatusPost.durationSeconds] or 7s).
  *
  * App-themed (colors from `colorScheme`, text from `typography`). White is used ONLY for chrome that
  * overlays the media (progress bars, header, caption over the scrim), where a fixed light-on-scrim is
@@ -174,6 +179,7 @@ fun StoryScreen(
     initialCreatorId: String,
 ) {
     val context = LocalContext.current
+    val layoutDirection = LocalLayoutDirection.current
     val colorScheme = MaterialTheme.colorScheme
     val viewModel: StoryViewModel = hiltViewModel()
     val creators by viewModel.creators.collectAsState()
@@ -466,7 +472,7 @@ fun StoryScreen(
       Box(
           Modifier
               .fillMaxSize()
-              .cubeFace((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction),
+              .cubeFace((pagerState.currentPage - page) + pagerState.currentPageOffsetFraction, layoutDirection),
       ) {
         // Show the live face only when the loaded posts belong to THIS creator; until the driver catches
         // up after a settle (and for every non-active page) show the correct static preview, which loads
@@ -490,7 +496,7 @@ fun StoryScreen(
                         },
                         onLongPress = {},
                         onTap = { offset ->
-                            if (offset.x < size.width * 0.35f) goBack() else advance()
+                            if (isStatusBackTap(offset.x, size.width, layoutDirection)) goBack() else advance()
                         },
                     )
                 },
@@ -570,7 +576,7 @@ fun StoryScreen(
             navController = navController,
             avatarUrl = statusAvatarUrl(creator?.avatarPath),
             creatorName = creator?.displayName ?: "",
-            subtitle = currentPost?.postedAt?.let { formatPostedAt(it) },
+            subtitle = currentPost?.postedAt?.let { postedAtLabel(it) },
             segmentCount = if (posts == null) 0 else windowEnd - windowStart + 1,
             currentSegment = postIdx - windowStart,
             progress = if (posts == null) 0f else progress,
@@ -910,7 +916,7 @@ private fun StatusDateCard(group: StatusDateGroup, selected: Boolean, onClick: (
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         Text(
-            text = date?.format(dowFmt)?.uppercase(Locale.US) ?: "",
+            text = date?.format(if (LocalConfiguration.current.locales[0].isHebrew()) dowHebrewFmt else dowFmt)?.uppercase(Locale.US) ?: "",
             color = if (selected) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelMedium,
             fontFamily = HeaderFontFamily,

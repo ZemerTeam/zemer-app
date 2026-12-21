@@ -1,5 +1,6 @@
 package com.jtech.zemer.statuses
 
+import com.jtech.zemer.utils.isHebrew
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -19,13 +20,15 @@ data class StatusDateGroup(val iso: String, val startIndex: Int, val count: Int)
 data class ResumePos(val floor: Int, val index: Int)
 
 private val postedAtFmt = DateTimeFormatter.ofPattern("MMM d · h:mm a", Locale.US)
+private val postedAtHebrewFmt by lazy { DateTimeFormatter.ofPattern("d בMMM · H:mm", Locale.forLanguageTag("he")) }
 
 /**
  * Format a post's UTC/offset timestamp for display in [zone] (the DEVICE's zone by default), or "" if
  * unparseable. Converting to the device zone first avoids showing times off by the user's UTC offset.
+ * [locale] is the app's language: Hebrew has its own form, every other language the English one.
  */
-fun formatPostedAt(postedAt: String, zone: ZoneId = ZoneId.systemDefault()): String = try {
-    postedAtFmt.format(ZonedDateTime.parse(postedAt).withZoneSameInstant(zone))
+fun formatPostedAt(postedAt: String, locale: Locale, zone: ZoneId = ZoneId.systemDefault()): String = try {
+    (if (locale.isHebrew()) postedAtHebrewFmt else postedAtFmt).format(ZonedDateTime.parse(postedAt).withZoneSameInstant(zone))
 } catch (_: Exception) { "" }
 
 /** The post's calendar date ("YYYY-MM-DD") in [zone] (device zone by default), or null if unparseable. */

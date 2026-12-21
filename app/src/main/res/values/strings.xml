@@ -466,4 +466,16 @@
     <string name="donate_stripe_note">Card payments are handled securely by Stripe, inside the app. Zemer never sees your card number.</string>
     <string name="unofficial_copy_message">This copy of Zemer isn\'t official. Download Zemer from zemer.io.</string>
     <string name="unofficial_copy_open">Open zemer.io</string>
+    <string name="download_queued">Queued</string>
+    <!-- Several downloads at once: the number running, the number waiting. -->
+    <string name="downloading_and_queued">Downloading %1$d, %2$d queued</string>
+    <!-- %1$s is a song count, "3 songs". -->
+    <string name="downloading_songs">Downloading %1$s</string>
+    <string name="songs_queued">%1$s queued</string>
+    <string name="search_no_results_for">No results found for \"%1$s\"</string>
+    <string name="search_error_message">Search error: %1$s</string>
+    <string name="import_no_songs">No songs found. Invalid file, or perhaps no song matches were found.</string>
+    <string name="sync_last_synced">Last synced: %1$s</string>
+    <string name="sync_never_synced">Never synced</string>
+    <string name="sync_ready">Ready to sync</string>
 </resources>

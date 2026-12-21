@@ -18,10 +18,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.jtech.zemer.R
+import com.jtech.zemer.search.ZemerResultMapper
+
+/** An artist or search section's title in the user's language; a title the app does not know shows as it came. */
+@Composable
+fun sectionHeading(title: String): String =
+    ZemerResultMapper.sectionTitleRes(title)?.let { stringResource(it) } ?: title
 
 @Composable
 fun NavigationTitle(

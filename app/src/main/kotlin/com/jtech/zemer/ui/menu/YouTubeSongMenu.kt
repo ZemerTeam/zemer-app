@@ -68,6 +68,7 @@ import com.jtech.zemer.ui.component.Material3MenuItemData
 import com.jtech.zemer.ui.component.NewAction
 import com.jtech.zemer.ui.component.NewActionGrid
 import com.jtech.zemer.ui.component.SelectArtistDialog
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import com.jtech.zemer.ui.utils.ShowMediaInfo
 import com.jtech.zemer.ui.utils.resize
 import com.jtech.zemer.ui.utils.navigateToArtist
@@ -160,12 +161,14 @@ fun YouTubeSongMenu(
 
     ListItem(  
         headlineContent = {
-            Text(
-                text = song.title,
-                modifier = Modifier.basicMarquee(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            MarqueeDirection(song.title) {
+                Text(
+                    text = song.title,
+                    modifier = Modifier.basicMarquee(),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         },  
         supportingContent = {  
             Text(  

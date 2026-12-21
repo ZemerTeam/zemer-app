@@ -403,3 +403,26 @@ surface, so every row, menu and header agrees.
   it, and do not hand-roll an `Icon.Download(`.** Enforcement:
   `scripts/ui-audit.sh` rule `R13-download` (baselined at zero) fails CI on any new
   `downloadUtil.downloads`, `.getDownload(` or `Icon.Download(` under `ui/`.
+
+## 13. Right-to-left (Hebrew)
+
+The manifest sets `supportsRtl`, so a Hebrew phone (or the app language set to Hebrew) mirrors the whole UI. A
+left-to-right phone must look exactly as before: every rule below is a no-op there.
+
+- **Mirror by default, with start/end, never left/right.** Padding, alignment and arrangement in start/end terms
+  mirror themselves; arrow icons that point "forward" or "back" carry `android:autoMirrored="true"`.
+- **Time stays left to right.** The transport row, the seek bar, the episode skip controls, the artwork swipe and
+  fullscreen video run in `LtrLayout` (`ui/utils/RtlLayout.kt`), as every player does. So does the home-screen
+  widget's transport and seek row (`MusicWidget.LtrRow`; the launcher's direction is the phone's, read from
+  `Resources.getSystem()`, not the app's).
+- **Each text reads in its own direction.** The right-to-left type scale (`ui/theme/Type.kt` `rightToLeft()`) sets
+  `TextDirection.ContentOrRtl` and a right edge, so an English title keeps its order and lines up with the rest. A
+  field the user types in uses `TextStyle.typed()` instead, so typed English starts on the left.
+- **A scrolling text** (`basicMarquee`, `gentleMarquee`) is wrapped in `MarqueeDirection(text)`, or an English title
+  opens on its last words.
+- **Mixed lines:** `joinByBullet` isolates each part on a right-to-left phone; a number or size beside Hebrew in a
+  string resource goes inside `\u2066…\u2069` isolates.
+- **Raw horizontal offsets** (slide transitions, the status cube, swipe thresholds) are physical: multiply by
+  `LayoutDirection.sign`, and decide a swipe or tap side with the layout direction (`isStatusBackTap`).
+- **No hardcoded English** reaches the screen: server section titles go through `sectionHeading`, status dates
+  through `postedAtLabel`.

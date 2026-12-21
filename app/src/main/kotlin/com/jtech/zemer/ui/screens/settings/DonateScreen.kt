@@ -36,7 +36,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.jtech.zemer.LocalPlayerAwareWindowInsets
+import androidx.compose.material3.LocalTextStyle
 import com.jtech.zemer.R
+import com.jtech.zemer.ui.utils.typed
 import com.jtech.zemer.payments.DonationClient
 import com.jtech.zemer.ui.component.AppBarTitle
 import com.jtech.zemer.ui.component.AppStateView
@@ -149,6 +151,7 @@ fun DonateScreen(
                 value = email,
                 onValueChange = { email = it },
                 label = { Text(stringResource(R.string.donate_email)) },
+                textStyle = LocalTextStyle.current.typed(),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Done),
                 modifier = Modifier.fillMaxWidth(),

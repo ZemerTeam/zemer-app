@@ -82,8 +82,10 @@ import com.jtech.zemer.ui.component.SongListItem
 import com.jtech.zemer.ui.component.SortHeader
 import com.jtech.zemer.ui.component.songSortTypeLabel
 import com.jtech.zemer.ui.menu.SongMenu
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import com.jtech.zemer.ui.utils.navigateToArtist
 import com.jtech.zemer.ui.utils.navigateToPodcast
+import com.jtech.zemer.utils.joinByBullet
 import com.jtech.zemer.utils.rememberEnumPreference
 import com.jtech.zemer.utils.rememberPreference
 import com.jtech.zemer.viewmodels.LibraryPodcastsViewModel
@@ -516,15 +518,11 @@ private fun AutoPlaylistCard(
         }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.gentleMarquee(focused = focused))
+            MarqueeDirection(title) {
+                Text(text = title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.gentleMarquee(focused = focused))
+            }
             Text(
-                text = buildString {
-                    append(stringResource(R.string.auto_playlist))
-                    if (!subtitleCount.isNullOrBlank()) {
-                        append(" • ")
-                        append(subtitleCount)
-                    }
-                },
+                text = joinByBullet(stringResource(R.string.auto_playlist), subtitleCount),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -551,7 +549,9 @@ private fun PodcastEpisodePlaylistItem(
         PodcastRowThumbnail(podcast.thumbnailUrl)
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = podcast.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.gentleMarquee(focused = focused))
+            MarqueeDirection(podcast.title) {
+                Text(text = podcast.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.gentleMarquee(focused = focused))
+            }
             if (!podcast.author.isNullOrBlank()) {
                 Text(
                     text = podcast.author,
@@ -626,13 +626,15 @@ private fun PodcastArtistChannelItem(
             modifier = Modifier.size(56.dp).clip(CircleShape),
         )
         Spacer(Modifier.width(12.dp))
-        Text(
-            text = channelName,
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).gentleMarquee(focused = focused),
-        )
+        MarqueeDirection(channelName) {
+            Text(
+                text = channelName,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).gentleMarquee(focused = focused),
+            )
+        }
     }
 }
 

@@ -1,5 +1,13 @@
 package com.jtech.zemer.utils
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import java.util.Locale
+
+/** Hebrew under its current code or the old one Android still uses. */
+fun Locale.isHebrew(): Boolean = language == "he" || language == "iw"
+
 fun makeTimeString(duration: Long?): String {
     if (duration == null || duration < 0) return ""
     var sec = duration / 1000
@@ -16,11 +24,19 @@ fun makeTimeString(duration: Long?): String {
     }
 }
 
-fun joinByBullet(vararg str: String?) =
-    str
+/**
+ * "Artist • 4:12". On a right-to-left phone each part is isolated, so the line runs right to left whatever language
+ * a part is in; without it "Artist • 12 שירים" reads out of order. Left to right the text is only joined.
+ */
+@Composable
+fun joinByBullet(vararg str: String?): String =
+    joinByBullet(str.asList(), isolateParts = LocalLayoutDirection.current == LayoutDirection.Rtl)
+
+fun joinByBullet(parts: List<String?>, isolateParts: Boolean): String =
+    parts
         .filterNot {
             it.isNullOrEmpty()
-        }.joinToString(separator = " • ")
+        }.joinToString(separator = " • ") { if (isolateParts) bidiIsolate(it!!) else it!! }
 
 /**
  * Wraps [text] in Unicode first-strong isolates (FSI ... PDI) so its direction never reorders the

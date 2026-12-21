@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.navigation.NavController
 import com.jtech.zemer.R
 import com.jtech.zemer.ui.utils.backToMain
+import com.jtech.zemer.ui.utils.typed
 
 /**
  * The shared "list detail" top app bar whose title cycles between an idle screen title, a transparent
@@ -94,7 +95,7 @@ fun SearchableSelectableTopAppBar(
                             )
                         },
                         singleLine = true,
-                        textStyle = MaterialTheme.typography.titleLarge,
+                        textStyle = MaterialTheme.typography.titleLarge.typed(),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Color.Transparent,

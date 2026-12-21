@@ -1,7 +1,8 @@
 package com.jtech.zemer.utils
 
-import android.content.Context
+import android.app.Activity
 import android.content.res.Configuration
+import android.content.res.Resources
 import timber.log.Timber
 import java.util.Locale
 
@@ -27,9 +28,26 @@ fun reportException(throwable: Throwable, context: String? = null) {
 
 private const val REPORT_TAG = "Zemer_Report"
 
+/** The language [setAppLocale] chose, null until then and always from Android 13. */
+private var appLocale: Locale? = null
+
+/**
+ * The app's own language before Android 13. The window also turns to the language's reading direction and hears of the
+ * change, or whatever is already on screen (a start reads the setting late) keeps the phone's language.
+ */
+fun setAppLocale(activity: Activity, locale: Locale) {
+    appLocale = locale
+    val config = activity.resources.also(::healAppLocale).configuration
+    activity.window.decorView.layoutDirection = config.layoutDirection
+    activity.window.decorView.dispatchConfigurationChanged(config)
+}
+
+/** Puts the app's own language back when the first WebView or a rotation dropped it; a no-op when it is there. */
 @Suppress("DEPRECATION", "AppBundleLocaleChanges")
-fun setAppLocale(context: Context, locale: Locale) {
-    val config = Configuration(context.resources.configuration)
+fun healAppLocale(resources: Resources) {
+    val locale = appLocale ?: return
+    if (resources.configuration.locales[0] == locale) return
+    val config = Configuration(resources.configuration)
     config.setLocale(locale)
-    context.resources.updateConfiguration(config, context.resources.displayMetrics)
+    resources.updateConfiguration(config, resources.displayMetrics)
 }

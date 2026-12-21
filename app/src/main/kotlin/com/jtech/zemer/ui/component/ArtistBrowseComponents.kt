@@ -43,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.jtech.zemer.R
+import com.jtech.zemer.ui.utils.typed
 import com.jtech.zemer.constants.LibraryViewType
 
 /**
@@ -95,7 +96,7 @@ fun ArtistSearchField(
                 }
             ),
         singleLine = true,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface).typed(),
         cursorBrush = SolidColor(accent),
         interactionSource = interactionSource,
         decorationBox = { innerTextField ->

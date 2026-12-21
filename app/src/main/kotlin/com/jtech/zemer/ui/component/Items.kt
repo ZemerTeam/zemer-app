@@ -32,7 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -56,6 +56,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -98,6 +99,7 @@ import com.jtech.zemer.extensions.toMediaItem
 import com.jtech.zemer.extensions.toast
 import com.jtech.zemer.models.MediaMetadata
 import com.jtech.zemer.playback.queues.LocalAlbumRadio
+import com.jtech.zemer.ui.utils.MarqueeDirection
 import com.jtech.zemer.ui.utils.resize
 import com.jtech.zemer.utils.joinByBullet
 import com.jtech.zemer.utils.makeTimeString
@@ -165,13 +167,15 @@ inline fun ListItem(
     ) {
         Box(Modifier.padding(ListThumbnailPadding), contentAlignment = Alignment.Center) { thumbnailContent() }
         Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-                // The row's own focus re-arms the one-shot glide for D-pad/TV users.
-                modifier = if (titleMarquee) Modifier.gentleMarquee(focused = isFocused) else Modifier
-            )
+            MarqueeDirection(title) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    // The row's own focus re-arms the one-shot glide for D-pad/TV users.
+                    modifier = if (titleMarquee) Modifier.gentleMarquee(focused = isFocused) else Modifier
+                )
+            }
             if (subtitle != null) Row(verticalAlignment = Alignment.CenterVertically) { subtitle() }
         }
         trailingContent()
@@ -212,10 +216,10 @@ fun GridItem(
     thumbnailContent: @Composable BoxWithConstraintsScope.() -> Unit,
     thumbnailRatio: Float = 1f,
     fillMaxWidth: Boolean = false,
-    // Gently scroll an overflowing title once instead of ellipsizing, re-armed on D-pad focus. The
-    // card applies gentleMarquee AROUND the opaque title slot, so the slot content itself must not
-    // carry its own marquee when this is set.
-    titleMarquee: Boolean = false,
+    // The title's text, set to gently scroll an overflowing title once instead of ellipsizing, re-armed
+    // on D-pad focus. The card applies gentleMarquee AROUND the opaque title slot, so the slot content
+    // itself must not carry its own marquee when this is set.
+    titleMarquee: String? = null,
     // Center the text block under the artwork (the whitelist browse tiles). Column alignment, not
     // just textAlign, so the marquee-wrapped title Box and the badge/subtitle row center too.
     centerContent: Boolean = false,
@@ -261,11 +265,11 @@ fun GridItem(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        if (titleMarquee) {
+        if (titleMarquee != null) {
             // The title slot is opaque here, so the marquee wraps it (basicMarquee animates any
             // overflowing child); the card's own focus re-arms the glide for D-pad/TV users. The
             // slot content must NOT carry its own marquee - two nested marquees fight.
-            Box(Modifier.gentleMarquee(focused = isFocused)) { title() }
+            MarqueeDirection(titleMarquee) { Box(Modifier.gentleMarquee(focused = isFocused)) { title() } }
         } else {
             title()
         }
@@ -294,7 +298,7 @@ fun GridItem(
     centerContent: Boolean = false,
 ) = GridItem(
     modifier = modifier,
-    titleMarquee = titleMarquee,
+    titleMarquee = title.takeIf { titleMarquee },
     centerContent = centerContent,
     badges = badges,
     title = {
@@ -304,7 +308,7 @@ fun GridItem(
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            textAlign = if (centerContent) TextAlign.Center else TextAlign.Start,
+            textAlign = if (centerContent) TextAlign.Center else TextAlign.Unspecified,
             // The marquee (when titleMarquee) is applied by GridItem around the title slot; under it
             // this fillMaxWidth is inert (a marquee measures its child unbounded), and without it
             // fillMaxWidth is what lets the text fill the card.
@@ -423,14 +427,16 @@ fun SongGridItem(
     fillMaxWidth: Boolean = false,
 ) = GridItem(
     title = {
-        Text(
-            text = song.song.title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.basicMarquee().fillMaxWidth()
-        )
+        MarqueeDirection(song.song.title) {
+            Text(
+                text = song.song.title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee().fillMaxWidth()
+            )
+        }
     },
     subtitle = {
         Text(
@@ -627,14 +633,16 @@ fun AlbumGridItem(
     fillMaxWidth: Boolean = false,
 ) = GridItem(
     title = {
-        Text(
-            text = album.album.title,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.basicMarquee().fillMaxWidth()
-        )
+        MarqueeDirection(album.album.title) {
+            Text(
+                text = album.album.title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee().fillMaxWidth()
+            )
+        }
     },
     subtitle = {
         Text(
@@ -739,14 +747,16 @@ fun PlaylistGridItem(
     fillMaxWidth: Boolean = false,
 ) = GridItem(
     title = {
-        Text(
-            text = playlist.playlist.name,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.basicMarquee().fillMaxWidth()
-        )
+        MarqueeDirection(playlist.playlist.name) {
+            Text(
+                text = playlist.playlist.name,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee().fillMaxWidth()
+            )
+        }
     },
     subtitle = {
         val subtitle = if (autoPlaylist) {
@@ -1038,16 +1048,16 @@ fun YouTubeGridItem(
     // Podcast shows/episodes carry long titles; give their cards the same calm one-shot glide
     // (re-armed on D-pad focus) as their list rows, instead of the looping music-card marquee -
     // otherwise the Podcasts Home shelves/see-alls/genre grids loop forever while the rows below glide.
-    titleMarquee = showTitle && (item is PodcastItem || item is EpisodeItem),
+    titleMarquee = item.title.takeIf { showTitle && (item is PodcastItem || item is EpisodeItem) },
     title = {
-        if (showTitle) {
+        if (showTitle) MarqueeDirection(item.title) {
             Text(
                 text = item.title,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                textAlign = if (item is ArtistItem) TextAlign.Center else TextAlign.Start,
+                textAlign = if (item is ArtistItem) TextAlign.Center else TextAlign.Unspecified,
                 // Podcast/episode cards marquee via GridItem's titleMarquee wrapper (never doubled);
                 // every other card keeps its pre-existing looping marquee.
                 modifier = if (item is PodcastItem || item is EpisodeItem) Modifier.fillMaxWidth()
@@ -1694,13 +1704,13 @@ fun SwipeToSongBox(
                     R.drawable.playlist_play,
                     MaterialTheme.colorScheme.secondary,
                     MaterialTheme.colorScheme.onSecondary,
-                    Alignment.CenterStart
+                    AbsoluteAlignment.CenterLeft
                 ) else
                 Quadruple(
                     R.drawable.queue_music,
                     MaterialTheme.colorScheme.primary,
                     MaterialTheme.colorScheme.onPrimary,
-                    Alignment.CenterEnd
+                    AbsoluteAlignment.CenterRight
                 )
 
             Box(
@@ -1725,7 +1735,8 @@ fun SwipeToSongBox(
 
         Box(
             modifier = Modifier
-                .offset { IntOffset(offset.floatValue.roundToInt(), 0) }
+                // Absolute: the row follows the finger, and right / left keep meaning play next / add to queue.
+                .absoluteOffset { IntOffset(offset.floatValue.roundToInt(), 0) }
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surface),
             content = content
