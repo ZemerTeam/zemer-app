@@ -337,7 +337,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodePositionTracker.kt` | 157 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodeResume.kt` | 39 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ErrorSkipGuard.kt` | 57 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 400 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 402 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ForegroundSafeNotificationProvider.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ListenAccumulator.kt` | 69 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaLibrarySessionCallback.kt` | 812 lines | `.kt` |
@@ -810,7 +810,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/widget/MusicWidget.kt` | 429 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/widget/WidgetLayout.kt` | 14 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 255 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 130 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 131 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 116 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 107 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 51 lines | `.kt` |
@@ -1270,7 +1270,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/widget/WidgetLayoutTest.kt` | 26 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenPairingTest.kt` | 74 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocolTest.kt` | 149 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 282 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 297 lines | `.kt` |
 | `app/src/test/resources/contentsig/content-sig-vectors.json` | 36 lines | `.json` |
 | `app/src/test/resources/lyrics/apple-1571752969.expected.lrc` | 51 lines | `.lrc` |
 | `app/src/test/resources/lyrics/apple-1571752969.json` | 1 lines | `.json` |

@@ -57,8 +57,10 @@ class DevEventHandler(
             val isReconnect = wasConnected
             wasConnected = true
             handler.connectedDeviceFlow.value = device
-            if (CastPlayback.arrowKeysSkip(device.name()) && device.supportsFeature(DeviceFeature.KEY_EVENT_SUBSCRIPTION)) {
-                castCall { device.subscribeEvent(EventSubscription.KeyDown(listOf(KeyName.ARROW_LEFT, KeyName.ARROW_RIGHT))) }
+            castCall {
+                if (CastPlayback.arrowKeysSkip(device.name()) && device.supportsFeature(DeviceFeature.KEY_EVENT_SUBSCRIPTION)) {
+                    device.subscribeEvent(EventSubscription.KeyDown(listOf(KeyName.ARROW_LEFT, KeyName.ARROW_RIGHT)))
+                }
             }
 
             val url = handler.currentStreamUrl

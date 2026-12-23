@@ -71,16 +71,20 @@ class YidScreenSessionTest {
                 val socket = runCatching { server.accept() }.getOrNull() ?: break
                 thread(isDaemon = true) {
                     runCatching {
+                        // Connections are kept open, as a real hub's are: OkHttp only repeats a request on a reused one.
                         socket.use {
-                            val request = read(it.getInputStream()) ?: return@use
-                            seen += request
-                            val (status, body) = answer(request)
-                            if (status == DROPPED) return@use
-                            val bytes = body.toByteArray()
-                            it.getOutputStream().write(
-                                ("HTTP/1.1 $status X\r\nContent-Length: ${bytes.size}\r\nLocation: http://127.0.0.1:${server.localPort}/elsewhere\r\n" +
-                                    "Connection: close\r\n\r\n").toByteArray() + bytes,
-                            )
+                            while (true) {
+                                val request = read(it.getInputStream()) ?: return@use
+                                seen += request
+                                val (status, body) = answer(request)
+                                if (status == DROPPED) return@use
+                                val bytes = body.toByteArray()
+                                it.getOutputStream().write(
+                                    ("HTTP/1.1 $status X\r\nContent-Length: ${bytes.size}\r\n" +
+                                        "Location: http://127.0.0.1:${server.localPort}/elsewhere\r\n\r\n").toByteArray() + bytes,
+                                )
+                                if ("sleepSeconds" in body) return@use
+                            }
                         }
                     }
                 }
@@ -234,6 +238,17 @@ class YidScreenSessionTest {
             player.changes.value++
             delay(500)
             assertEquals(1, seen.size)
+        }
+    }
+
+    @Test
+    fun `it wakes from a rest without an error, though the home closed the idle connection`() {
+        first = 200 to """{"epoch":"e1","sleepSeconds":1}"""
+        during(session()) {
+            until("rest") { statuses.lastOrNull() == YidScreenStatus.RESTING }
+            first = 200 to """{"epoch":"e1"}"""
+            until("connected") { statuses.last() == YidScreenStatus.CONNECTED }
+            assertFalse(YidScreenStatus.UNREACHABLE in statuses)
         }
     }
 

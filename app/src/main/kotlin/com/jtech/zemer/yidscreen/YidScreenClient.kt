@@ -36,7 +36,8 @@ internal class YidScreenClient {
 
     /**
      * For held requests. OkHttp silently repeats a GET whose connection dropped, and the repeat is held too, so a
-     * restarted hub would go unnoticed, showing nothing, for the length of the hold.
+     * restarted hub would go unnoticed, showing nothing, for the length of the hold. An unheld request keeps the
+     * repeat: after a rest its connection is usually one the hub has closed.
      */
     private val heldHttp by lazy { http.newBuilder().retryOnConnectionFailure(false).build() }
 
@@ -57,7 +58,7 @@ internal class YidScreenClient {
 
     /** Held by the hub until a button is pressed or [waitSeconds] pass. */
     suspend fun commands(pairing: YidScreenPairing, waitSeconds: Int): HubAnswer =
-        send(request(pairing, "commands?wait=$waitSeconds").get(), heldHttp, HELD_TIMEOUT_S)
+        send(request(pairing, "commands?wait=$waitSeconds").get(), if (waitSeconds > 0) heldHttp else http, HELD_TIMEOUT_S)
 
     suspend fun state(pairing: YidScreenPairing, state: YidScreenState): HubAnswer =
         send(request(pairing, "state").post(body(json.encodeToString(YidScreenState.serializer(), state))))
