@@ -167,7 +167,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/dpi/DensityMath.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/dpi/DensityScaler.kt` | 86 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/App.kt` | 421 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2457 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2459 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ResumePlaybackActivity.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/accessibility/ButtonMapperAccessibilityService.kt` | 45 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/auth/AuthState.kt` | 33 lines | `.kt` |
@@ -809,13 +809,13 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerStatusesViewModel.kt` | 63 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/widget/MusicWidget.kt` | 429 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/widget/WidgetLayout.kt` | 14 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 255 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 256 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 131 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 116 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 107 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 117 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 117 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 51 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocol.kt` | 172 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 156 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 165 lines | `.kt` |
 | `app/src/main/res/drawable-night/widget_background.xml` | 6 lines | `.xml` |
 | `app/src/main/res/drawable/account.xml` | 9 lines | `.xml` |
 | `app/src/main/res/drawable/add.xml` | 9 lines | `.xml` |
@@ -1121,7 +1121,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/playback/PlayerVideoUiLogicTest.kt` | 128 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueueContinuationTest.kt` | 42 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueuePersistTest.kt` | 116 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 57 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 67 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/ResumeShortcutTest.kt` | 26 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/SeekMathTest.kt` | 35 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/VideoAvailabilityCacheTest.kt` | 75 lines | `.kt` |
@@ -1270,7 +1270,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/widget/WidgetLayoutTest.kt` | 26 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenPairingTest.kt` | 74 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocolTest.kt` | 149 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 297 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 331 lines | `.kt` |
 | `app/src/test/resources/contentsig/content-sig-vectors.json` | 36 lines | `.json` |
 | `app/src/test/resources/lyrics/apple-1571752969.expected.lrc` | 51 lines | `.lrc` |
 | `app/src/test/resources/lyrics/apple-1571752969.json` | 1 lines | `.json` |
@@ -1357,7 +1357,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/video_quality/README.md` | 128 lines | `.md` |
 | `docs/watchtime/README.md` | 180 lines | `.md` |
 | `docs/whitelist/README.md` | 238 lines | `.md` |
-| `docs/yidscreen/README.md` | 58 lines | `.md` |
+| `docs/yidscreen/README.md` | 59 lines | `.md` |
 | `docs/zemer_playlists/README.md` | 94 lines | `.md` |
 | `gradle.properties` | 26 lines | `.properties` |
 | `gradle/libs.versions.toml` | 149 lines | `.toml` |

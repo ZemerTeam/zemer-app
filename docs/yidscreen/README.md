@@ -41,7 +41,8 @@ Android Keystore key by `utils/KeystoreFile.kt`, in `noBackupFilesDir`.
 - **Commands run through the seams every other control uses** (`sessionPlayer`, `resumePlayback`, `skipNext`,
   `skipPrevious`, `toggleLike`), so casting and stations behave the same. A command not in the last `can` list is
   refused, but still confirmed in `lastCommand`.
-- **An answer older than 40 s starts nothing.** A phone that slept must not start music hours later.
+- **An answer older than 40 s starts nothing**, and its presses are used up. A phone that slept must not start music
+  hours later. A press the hub repeats runs once.
 - **A new `epoch` means the hub restarted:** everything is sent again. The held request is the one call OkHttp must
   not repeat by itself (`heldHttp`), or a restart goes unnoticed for the length of the hold.
 - **The hub decides when to rest** (`sleepSeconds`, Shabbos and Yom Tov). The phone then sends nothing.

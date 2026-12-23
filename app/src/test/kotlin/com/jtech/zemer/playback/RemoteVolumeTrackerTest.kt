@@ -31,6 +31,16 @@ class RemoteVolumeTrackerTest {
     }
 
     @Test
+    fun `a report of the placeholder's own level still makes it known`() {
+        val tracker = RemoteVolumeTracker()
+        assertEquals(false, tracker.known.value)
+        tracker.onReceiverReport(1.0)
+        assertEquals(true, tracker.known.value)
+        tracker.reset()
+        assertEquals(false, tracker.known.value)
+    }
+
+    @Test
     fun `an absolute slider set unlocks stepping from the set level`() {
         val tracker = RemoteVolumeTracker()
         assertEquals(0.5, tracker.setAbsolute(0.5), 1e-9)

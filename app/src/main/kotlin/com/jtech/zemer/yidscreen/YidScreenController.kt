@@ -61,14 +61,15 @@ class YidScreenController(private val service: MusicService, private val link: Y
 
     private suspend fun connect(setup: Setup) {
         val wasConnected = link.status.value == YidScreenStatus.CONNECTED
+        val allowedNet = setup.net.wifi || !setup.preferences.wifiOnly
         link.status.value = when {
             setup.preferences.paused -> {
                 // Off the wall now, not when the home notices the phone went quiet.
-                if (wasConnected) service.scope.launch { link.client.state(setup.pairing, YidScreenState.NOTHING) }
+                if (wasConnected && allowedNet) service.scope.launch { link.client.state(setup.pairing, YidScreenState.NOTHING) }
                 YidScreenStatus.PAUSED
             }
             setup.net.id == null -> YidScreenStatus.OFFLINE
-            setup.preferences.wifiOnly && !setup.net.wifi -> YidScreenStatus.WAITING_FOR_WIFI
+            !allowedNet -> YidScreenStatus.WAITING_FOR_WIFI
             else -> {
                 YidScreenSession(
                     client = link.client,

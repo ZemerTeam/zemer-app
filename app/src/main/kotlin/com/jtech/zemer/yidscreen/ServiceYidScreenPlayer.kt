@@ -61,6 +61,7 @@ internal class ServiceYidScreenPlayer(private val service: MusicService) : YidSc
         receiver.remoteTime,
         receiver.remoteDuration,
         receiver.remoteVolume,
+        receiver.volumeTracker.known,
     )
 
     override fun state(allowControl: Boolean): YidScreenState {
@@ -189,7 +190,7 @@ internal class ServiceYidScreenPlayer(private val service: MusicService) : YidSc
     }
 
     private fun volume(casting: Boolean): Int? {
-        if (casting) return (receiver.remoteVolume.value * 100).roundToInt().takeIf { receiver.volumeTracker.known }
+        if (casting) return (receiver.remoteVolume.value * 100).roundToInt().takeIf { receiver.volumeTracker.known.value }
         val audio = audio?.takeUnless { it.isVolumeFixed } ?: return null
         val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).takeIf { it > 0 } ?: return null
         return (audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100f / max).roundToInt()

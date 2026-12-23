@@ -48,7 +48,12 @@ class YidScreenSessionTest {
             ran += command.type
         }
 
-        override suspend fun cover() = byteArrayOf(1, 2, 3)
+        var coverDelayMs = 0L
+
+        override suspend fun cover(): ByteArray {
+            delay(coverDelayMs)
+            return byteArrayOf(1, 2, 3)
+        }
     }
 
     private lateinit var server: ServerSocket
@@ -187,9 +192,21 @@ class YidScreenSessionTest {
             held += 200 to """{"epoch":"e1","commands":[{"id":"c1","type":"play"}]}"""
             until("the next request") { seen.count { it.path.endsWith("wait=25") } >= 2 }
             assertTrue(player.ran.isEmpty())
-            held += 200 to """{"epoch":"e1","commands":[{"id":"c2","type":"play"}]}"""
+            // The same old press again, then a new one.
+            held += 200 to """{"epoch":"e1","commands":[{"id":"c1","type":"play"},{"id":"c2","type":"pause"}]}"""
             until("a fresh press") { player.ran.isNotEmpty() }
+            assertEquals(listOf("pause"), player.ran.toList())
         }
+    }
+
+    @Test
+    fun `presses the home repeats run once`() = during(session()) {
+        val presses = """{"epoch":"e1","commands":[{"id":"c1","type":"next"},{"id":"c2","type":"pause"}]}"""
+        held += 200 to presses
+        held += 200 to presses
+        held += 200 to """{"epoch":"e1","commands":[{"id":"c3","type":"play"}]}"""
+        until("the last press") { "play" in player.ran }
+        assertEquals(listOf("next", "pause", "play"), player.ran.toList())
     }
 
     @Test
@@ -227,6 +244,23 @@ class YidScreenSessionTest {
             until("state") { states().isNotEmpty() }
             delay(300)
             assertTrue(covers().isEmpty())
+            held += 200 to """{"epoch":"e1","covers":true}"""
+            until("the cover once they are on, though nothing else changed") { covers().size == 1 }
+        }
+    }
+
+    @Test
+    fun `a cover still loading when the home goes to rest waits for it to wake`() {
+        player.coverDelayMs = 1_500
+        during(session()) {
+            until("state") { states().isNotEmpty() }
+            first = 200 to """{"epoch":"e1"}"""
+            held += 200 to """{"epoch":"e1","sleepSeconds":3}"""
+            until("rest") { statuses.lastOrNull() == YidScreenStatus.RESTING }
+            delay(2_000)
+            assertEquals(YidScreenStatus.RESTING, statuses.last())
+            assertTrue(covers().isEmpty())
+            until("the cover after the rest") { covers().size == 1 }
         }
     }
 

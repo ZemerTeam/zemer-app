@@ -16,7 +16,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/dpi/DensityMath.kt` | 25 | `com.dpi` | no | 1 | 3 | kotlin.math |
 | `app/src/main/kotlin/com/dpi/DensityScaler.kt` | 86 | `com.dpi` | no | 5 | 14 | android.app, android.content, timber.log |
 | `app/src/main/kotlin/com/jtech/zemer/App.kt` | 421 | `com.jtech.zemer` | no | 65 | 29 | android.app, android.content, android.os, android.util, android.webkit, androidx.datastore, coil3.ImageLoader, coil3.PlatformContext, coil3.SingletonImageLoader, coil3.disk, coil3.network, coil3.request, coil3.svg, com.zemer, dagger.hilt, java.util, javax.inject, kotlinx.coroutines, okhttp3.Dispatcher, okhttp3.OkHttpClient, timber.log |
-| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2457 | `com.jtech.zemer` | no | 319 | 249 | android.annotation, android.content, android.os, android.view, androidx.activity, androidx.compose, androidx.core, androidx.datastore, androidx.hilt, androidx.lifecycle, androidx.media3, androidx.navigation, coil3.compose, coil3.imageLoader, coil3.request, coil3.toBitmap, com.google, com.valentinilk, dagger.hilt, java.net, java.util, javax.inject, kotlinx.coroutines, timber.log |
+| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2459 | `com.jtech.zemer` | no | 319 | 249 | android.annotation, android.content, android.os, android.view, androidx.activity, androidx.compose, androidx.core, androidx.datastore, androidx.hilt, androidx.lifecycle, androidx.media3, androidx.navigation, coil3.compose, coil3.imageLoader, coil3.request, coil3.toBitmap, com.google, com.valentinilk, dagger.hilt, java.net, java.util, javax.inject, kotlinx.coroutines, timber.log |
 | `app/src/main/kotlin/com/jtech/zemer/ResumePlaybackActivity.kt` | 25 | `com.jtech.zemer` | no | 5 | 3 | android.app, android.content, android.os |
 | `app/src/main/kotlin/com/jtech/zemer/accessibility/ButtonMapperAccessibilityService.kt` | 45 | `com.jtech.zemer.accessibility` | no | 7 | 6 | android.accessibilityservice, android.annotation, android.view |
 | `app/src/main/kotlin/com/jtech/zemer/auth/AuthState.kt` | 33 | `com.jtech.zemer.auth` | no | 0 | 13 |  |
@@ -200,7 +200,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlayerConnection.kt` | 421 | `com.jtech.zemer.playback` | no | 30 | 72 | android.content, androidx.media3, kotlinx.coroutines, org.fcast |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlayerVideoUiLogic.kt` | 81 | `com.jtech.zemer.playback` | no | 0 | 8 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/QueuePersist.kt` | 46 | `com.jtech.zemer.playback` | no | 1 | 4 |  |
-| `app/src/main/kotlin/com/jtech/zemer/playback/RemoteVolumeTracker.kt` | 56 | `com.jtech.zemer.playback` | no | 3 | 9 | kotlinx.coroutines |
+| `app/src/main/kotlin/com/jtech/zemer/playback/RemoteVolumeTracker.kt` | 56 | `com.jtech.zemer.playback` | no | 3 | 10 | kotlinx.coroutines |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ResumeShortcut.kt` | 19 | `com.jtech.zemer.playback` | no | 0 | 3 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SeekMath.kt` | 15 | `com.jtech.zemer.playback` | no | 0 | 3 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SleepTimer.kt` | 81 | `com.jtech.zemer.playback` | no | 11 | 12 | androidx.compose, androidx.media3, kotlin.time, kotlinx.coroutines |
@@ -658,13 +658,13 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerStatusesViewModel.kt` | 63 | `com.jtech.zemer.viewmodels` | no | 18 | 6 | android.content, androidx.lifecycle, dagger.hilt, javax.inject, kotlinx.coroutines |
 | `app/src/main/kotlin/com/jtech/zemer/widget/MusicWidget.kt` | 429 | `com.jtech.zemer.widget` | no | 66 | 54 | android.content, android.graphics, android.view, androidx.compose, androidx.datastore, androidx.glance, coil3.SingletonImageLoader, coil3.request, coil3.toBitmap, java.io, kotlinx.coroutines, timber.log |
 | `app/src/main/kotlin/com/jtech/zemer/widget/WidgetLayout.kt` | 14 | `com.jtech.zemer.widget` | no | 0 | 3 |  |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 255 | `com.jtech.zemer.yidscreen` | no | 36 | 51 | android.content, android.graphics, android.media, androidx.core, androidx.media3, coil3.imageLoader, coil3.request, coil3.toBitmap, java.io, kotlin.math, kotlin.random, kotlinx.coroutines, kotlinx.serialization |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 256 | `com.jtech.zemer.yidscreen` | no | 36 | 51 | android.content, android.graphics, android.media, androidx.core, androidx.media3, coil3.imageLoader, coil3.request, coil3.toBitmap, java.io, kotlin.math, kotlin.random, kotlinx.coroutines, kotlinx.serialization |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 131 | `com.jtech.zemer.yidscreen` | no | 19 | 25 | java.io, java.util, kotlin.coroutines, kotlinx.coroutines, kotlinx.serialization, okhttp3.Call, okhttp3.Callback, okhttp3.MediaType, okhttp3.OkHttpClient, okhttp3.Request, okhttp3.RequestBody, okhttp3.Response, okio.Buffer, timber.log |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 116 | `com.jtech.zemer.yidscreen` | no | 26 | 28 | android.net, android.os, androidx.core, kotlinx.coroutines |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 107 | `com.jtech.zemer.yidscreen` | no | 15 | 27 | android.content, android.os, android.provider, dagger.hilt, javax.inject, kotlinx.coroutines |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 117 | `com.jtech.zemer.yidscreen` | no | 26 | 29 | android.net, android.os, androidx.core, kotlinx.coroutines |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 117 | `com.jtech.zemer.yidscreen` | no | 18 | 28 | android.content, android.os, android.provider, dagger.hilt, javax.inject, kotlinx.coroutines |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 51 | `com.jtech.zemer.yidscreen` | no | 5 | 18 | java.net, kotlinx.serialization, okhttp3.HttpUrl |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocol.kt` | 172 | `com.jtech.zemer.yidscreen` | no | 10 | 70 | kotlin.math, kotlinx.serialization |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 156 | `com.jtech.zemer.yidscreen` | no | 10 | 45 | kotlin.random, kotlinx.coroutines |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 165 | `com.jtech.zemer.yidscreen` | no | 10 | 47 | kotlin.random, kotlinx.coroutines |
 | `app/src/test/kotlin/com/dpi/DensityMathTest.kt` | 69 | `com.dpi` | no | 3 | 1 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/constants/PreferenceKeysTest.kt` | 37 | `com.jtech.zemer.constants` | no | 4 | 3 | androidx.datastore, java.lang, org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/crash/CrashReportTest.kt` | 191 | `com.jtech.zemer.crash` | no | 13 | 25 | java.io, kotlinx.serialization, org.junit |
@@ -751,7 +751,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/test/kotlin/com/jtech/zemer/playback/PlayerVideoUiLogicTest.kt` | 128 | `com.jtech.zemer.playback` | no | 3 | 3 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueueContinuationTest.kt` | 42 | `com.jtech.zemer.playback` | no | 4 | 7 | androidx.media3, org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueuePersistTest.kt` | 116 | `com.jtech.zemer.playback` | no | 3 | 3 | org.junit |
-| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 57 | `com.jtech.zemer.playback` | no | 3 | 6 | org.junit |
+| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 67 | `com.jtech.zemer.playback` | no | 3 | 7 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/ResumeShortcutTest.kt` | 26 | `com.jtech.zemer.playback` | no | 2 | 1 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/SeekMathTest.kt` | 35 | `com.jtech.zemer.playback` | no | 2 | 1 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/playback/VideoAvailabilityCacheTest.kt` | 75 | `com.jtech.zemer.playback` | no | 4 | 11 | org.junit |
@@ -900,7 +900,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/test/kotlin/com/jtech/zemer/widget/WidgetLayoutTest.kt` | 26 | `com.jtech.zemer.widget` | no | 3 | 1 | org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenPairingTest.kt` | 74 | `com.jtech.zemer.yidscreen` | no | 6 | 4 | kotlinx.serialization, org.junit |
 | `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocolTest.kt` | 149 | `com.jtech.zemer.yidscreen` | no | 16 | 7 | kotlinx.serialization, org.junit |
-| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 297 | `com.jtech.zemer.yidscreen` | no | 24 | 50 | java.io, java.net, java.util, kotlin.concurrent, kotlinx.coroutines, kotlinx.serialization, org.junit |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 331 | `com.jtech.zemer.yidscreen` | no | 24 | 52 | java.io, java.net, java.util, kotlin.concurrent, kotlinx.coroutines, kotlinx.serialization, org.junit |
 
 ## `innertube` Kotlin files (89)
 

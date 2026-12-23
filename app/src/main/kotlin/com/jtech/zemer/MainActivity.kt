@@ -2179,6 +2179,8 @@ class MainActivity : ComponentActivity() {
                 val route = YidScreenAddress.route(uri.getQueryParameter("url"), uri.getQueryParameter("code"))
                 // Replaces an open pairing screen: launchSingleTop would keep showing the previous link's code.
                 navController.navigate(route) { popUpTo(YID_SCREEN_ROUTE_PATTERN) { inclusive = true } }
+                // Used up: a recreated activity would open it again over what the user has typed.
+                intent.data = null
             }
             return
         }

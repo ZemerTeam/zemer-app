@@ -44,6 +44,7 @@ internal class YidScreenSession(
     private var epoch: String? = null
     private var covers = true
     private var lastCommand: String? = null
+    private var handled = emptyList<String>()
 
     private var sent: YidScreenState? = null
     private var sentAtMs = 0L
@@ -95,18 +96,20 @@ internal class YidScreenSession(
             ready.value = true
             onStatus(YidScreenStatus.CONNECTED)
             // An answer that sat unread while the phone slept is an old press: music must not start hours later.
-            if (tookMs <= MAX_ANSWER_AGE_MS) batch.commands.forEach(::obey)
+            batch.commands.forEach { obey(it, fresh = tookMs <= MAX_ANSWER_AGE_MS) }
             wake.trySend(Unit)
             // A server that doesn't hold the request must not be asked in a tight loop.
             if (wait > 0 && tookMs < MIN_POLL_MS) delay(MIN_POLL_MS - tookMs)
         }
     }
 
-    private fun obey(command: YidScreenCommand) {
-        if (command.id == lastCommand) return
-        // Confirmed even when refused: it did arrive.
+    private fun obey(command: YidScreenCommand, fresh: Boolean) {
+        // A hub may repeat a press until it sees it confirmed.
+        if (command.id in handled) return
+        handled = (handled + command.id).takeLast(HANDLED_KEPT)
+        // Confirmed even when refused or too old: it did arrive.
         lastCommand = command.id
-        if (command.type in player.state(allowControl).can) player.run(command)
+        if (fresh && command.type in player.state(allowControl).can) player.run(command)
     }
 
     private suspend fun report() = coroutineScope {
@@ -115,7 +118,11 @@ internal class YidScreenSession(
             wake.receive()
             ready.first { it }
             val state = player.state(allowControl).copy(lastCommand = lastCommand)
-            if (!YidScreenProtocol.needsSending(sent, sentAtMs, state, elapsedMs())) continue
+            if (!YidScreenProtocol.needsSending(sent, sentAtMs, state, elapsedMs())) {
+                // The home may have asked for covers, or woken, since the last report.
+                sendCover(state.track?.id)
+                continue
+            }
             val sentEpoch = epoch
             val atMs = elapsedMs()
             val answer = client.state(pairing, state)
@@ -138,17 +145,19 @@ internal class YidScreenSession(
 
     /** Best effort, once per song: a cover that fails is not worth a retry. */
     private fun CoroutineScope.sendCover(trackId: String?) {
-        if (!covers || trackId == null || trackId == coveredTrack) return
+        if (!ready.value || !covers || trackId == null || trackId == coveredTrack) return
         coveredTrack = trackId
         coverJob?.cancel()
         coverJob = launch {
             val jpeg = player.cover() ?: return@launch
-            if (player.state(allowControl).track?.id == trackId) client.cover(pairing, trackId, jpeg)
+            // The home went to rest while the cover loaded: it goes out when the home is back.
+            if (!ready.value) coveredTrack = null else if (player.state(allowControl).track?.id == trackId) client.cover(pairing, trackId, jpeg)
         }
     }
 
     private companion object {
         const val HOLD_SECONDS = 25
+        const val HANDLED_KEPT = 50
         const val MAX_ANSWER_AGE_MS = 40_000L
         const val MIN_POLL_MS = 1_000L
         const val MIN_REPORT_MS = 1_000L

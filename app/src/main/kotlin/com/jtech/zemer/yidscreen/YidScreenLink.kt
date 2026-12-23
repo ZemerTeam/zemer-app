@@ -8,10 +8,13 @@ import com.jtech.zemer.utils.KeystoreFile
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -36,6 +39,8 @@ class YidScreenLink @Inject constructor(
     @ApplicationScope private val scope: CoroutineScope,
 ) {
     private val file = KeystoreFile(context, "yidscreen_pairing.bin", "zemer_yidscreen_pairing")
+    /** Held while the file and [pairing] change together. */
+    private val stored = Mutex()
     internal val client = YidScreenClient()
 
     private val _pairing = MutableStateFlow<YidScreenPairingState>(YidScreenPairingState.Loading)
@@ -46,10 +51,10 @@ class YidScreenLink @Inject constructor(
 
     init {
         scope.launch(Dispatchers.IO) {
-            val stored = file.read()?.let(YidScreenPairing::decode)
+            val saved = file.read()?.let(YidScreenPairing::decode)
             _pairing.compareAndSet(
                 YidScreenPairingState.Loading,
-                stored?.let { YidScreenPairingState.Paired(it) } ?: YidScreenPairingState.None(),
+                saved?.let { YidScreenPairingState.Paired(it) } ?: YidScreenPairingState.None(),
             )
         }
     }
@@ -59,11 +64,16 @@ class YidScreenLink @Inject constructor(
         val answer = client.pair(address, code, phoneName())
         if (answer !is HubAnswer.Ok) return pairFailure(answer)
         val pairing = YidScreenProtocol.pairing(address, answer.body) ?: return YidScreenPairResult.NOT_YID_SCREEN
-        val previous = (_pairing.value as? YidScreenPairingState.Paired)?.pairing
-        // Kept in memory even if the file can't be written: it then works until the app restarts.
-        withContext(Dispatchers.IO) { file.write(YidScreenPairing.encode(pairing)) }
-        _pairing.value = YidScreenPairingState.Paired(pairing)
-        previous?.let { scope.launch { client.unpair(it) } }
+        // The home has accepted this phone: leaving the screen now must not leave the pairing half stored.
+        withContext(NonCancellable + Dispatchers.IO) {
+            stored.withLock {
+                val previous = (_pairing.value as? YidScreenPairingState.Paired)?.pairing
+                // Kept in memory even if the file can't be written: it then works until the app restarts.
+                file.write(YidScreenPairing.encode(pairing))
+                _pairing.value = YidScreenPairingState.Paired(pairing)
+                previous?.let { scope.launch { client.unpair(it) } }
+            }
+        }
         return YidScreenPairResult.PAIRED
     }
 
@@ -83,7 +93,7 @@ class YidScreenLink @Inject constructor(
         _pairing.value = YidScreenPairingState.None(removed)
         scope.launch(Dispatchers.IO) {
             // A pairing made in the meantime has already written its own file.
-            if (_pairing.value is YidScreenPairingState.None) file.delete()
+            stored.withLock { if (_pairing.value is YidScreenPairingState.None) file.delete() }
         }
     }
 
