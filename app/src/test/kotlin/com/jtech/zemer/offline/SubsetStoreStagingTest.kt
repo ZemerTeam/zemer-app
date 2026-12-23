@@ -1,7 +1,6 @@
 package com.jtech.zemer.offline
 
 import org.junit.Assert.assertArrayEquals
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -45,12 +44,11 @@ class SubsetStoreStagingTest {
     }
 
     @Test
-    fun `staged files are invisible to sizeOnDisk and pruneOrphans`() {
+    fun `staged files are invisible to pruneOrphans`() {
         val s = store()
         s.writeShard("tracks-0", byteArrayOf(1, 2, 3))
         s.stageShard("albums-0", ByteArray(100))
 
-        assertEquals(3L, s.sizeOnDisk())
         s.pruneOrphans(keep = setOf("tracks-0"))
         s.promoteStagedShard("albums-0")
         assertArrayEquals("prune must not delete a pending staged file", ByteArray(100), s.shardBytes("albums-0"))
@@ -70,5 +68,13 @@ class SubsetStoreStagingTest {
         )
 
         assertNull("mixed/corrupt shard must read as no-snapshot", SubsetDecoder.loadCorpus(s))
+    }
+
+    @Test
+    fun `loadCorpus reads the server's empty manifest as no snapshot`() {
+        val s = store()
+        s.commitManifest(SubsetManifest(v = 2, builtAt = "2026-11-03T00:00:00.000Z", shards = emptyList()))
+
+        assertNull("an empty snapshot must not answer an outage with no results", SubsetDecoder.loadCorpus(s))
     }
 }

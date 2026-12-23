@@ -96,15 +96,6 @@ class SubsetStore(private val root: File) {
         }
     }
 
-    /** Total gzipped bytes currently on disk (for a "downloaded size" readout). */
-    fun sizeOnDisk(): Long =
-        root.listFiles { f -> f.isFile && f.name.endsWith(SHARD_EXT) }?.sumOf { it.length() } ?: 0L
-
-    /** Wipes the whole store (used when the user turns offline search off). */
-    fun clear() {
-        root.deleteRecursively()
-    }
-
     companion object {
         const val DIR_NAME = "subset"
         private const val MANIFEST_FILE = "manifest.json"

@@ -3,7 +3,7 @@ package com.jtech.zemer.ui.screens.onboarding
 import kotlin.math.abs
 
 /** The ordered onboarding steps. Public so the pure transition logic below is unit-testable. */
-enum class OnboardingStep { Density, Welcome, ContentFilters, Permissions, BottomNavSetup, SearchBackup, Loading }
+enum class OnboardingStep { Density, Welcome, ContentFilters, Permissions, BottomNavSetup, Loading }
 
 /**
  * Pure step-transition logic for [com.jtech.zemer.ui.screens.OnboardingFlow], lifted out of the

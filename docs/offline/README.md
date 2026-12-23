@@ -108,18 +108,15 @@ mid-station. A malformed token (`parse` → null, incl. a negative offset) ends 
     every offline surface; never hand-inline the predicate per site.
 - **Enabled = daily auto-update on ANY connection** (no metered gate — a product decision): `App.kt`
   runs `OfflineSubsetSyncer.maybeSync()` shortly after start, gated on `AUTO_UPDATE_INTERVAL_MS` (24 h).
-  UI-triggered downloads go through `requestSync`, on the syncer's OWN scope, so leaving a screen never
-  cancels a download. `WhitelistCache` swaps an immutable map whole (a `StateFlow`) so a concurrent refresh never
+  `WhitelistCache` swaps an immutable map whole (a `StateFlow`) so a concurrent refresh never
   exposes an empty/partial map to the overlay.
 
 ## Surfaces
 
-- **Settings → Search backup** (`OfflineSearchSettings` + `OfflineSearchSettingsViewModel`): opt-in
-  toggle, size / last-updated / last-error status, Download now.
-- **Onboarding step** (`ui/screens/onboarding/OnboardingSearchBackupScreen`): enable (pre-selected,
-  downloads immediately) or "Not now" — declining also silences the promo.
-- **One-time promo** (`ui/component/OfflineBackupPromo.kt`): a self-gating dismissible card above
-  Zemer search results for existing installs; hides once enabled or dismissed.
+None since v42. The server supplies only an empty manifest (since 2026-11-03), so the Settings screen, the
+onboarding step and the search promo were removed. Installs that enabled the backup before still sync the
+empty manifest, which deletes their old shards; `SubsetDecoder.loadCorpus` reads a manifest with no shards
+as no snapshot, so an outage shows its error with Retry instead of "no results".
 
 ## Testing
 
