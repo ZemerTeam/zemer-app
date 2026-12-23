@@ -34,7 +34,9 @@ object SubsetDecoder {
 
     /** Loads the committed snapshot from [store] into a corpus, or null if none / incomplete / corrupt. */
     fun loadCorpus(store: SubsetStore): SubsetCorpus? {
-        val manifest = store.localManifest() ?: return null
+        // No shards = the server stopped supplying the snapshot: "no snapshot", so an outage shows its error
+        // with Retry, never an empty corpus' "no results".
+        val manifest = store.localManifest()?.takeIf { it.shards.isNotEmpty() } ?: return null
         return try {
             val artists = ArrayList<SubArtist>()
             val tracks = ArrayList<SubTrack>()

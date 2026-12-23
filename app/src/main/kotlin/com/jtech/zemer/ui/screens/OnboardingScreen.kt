@@ -12,7 +12,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.jtech.zemer.viewmodels.OnboardingViewModel
-import com.jtech.zemer.ui.screens.onboarding.OnboardingSearchBackupScreen
 import com.jtech.zemer.constants.EnableContentFiltersKey
 import com.jtech.zemer.constants.AllowFemaleSingersKey
 import com.jtech.zemer.constants.BlockVideosKey
@@ -74,11 +73,6 @@ fun OnboardingFlow(
 
         OnboardingStep.BottomNavSetup -> BottomNavSetupScreen(
             onBack = { step = OnboardingStep.Permissions },
-            onComplete = { step = OnboardingStep.SearchBackup }
-        )
-
-        OnboardingStep.SearchBackup -> OnboardingSearchBackupScreen(
-            onBack = { step = OnboardingStep.BottomNavSetup },
             onComplete = { step = OnboardingStep.Loading }
         )
 

@@ -11,8 +11,7 @@ baselines those gaps (`scripts/ui-audit-baseline.tsv`) and ratchets them down.
   menu / detail rows (`Material3MenuItem.kt`), dialogs (`Dialog.kt`, `*Dialog.kt`), bottom sheets
   (`BottomSheet*.kt`), menus (`NewMenuComponents.kt`), list items (`Items.kt`),
   icon buttons (`IconButton.kt`), chips (`ChipsRow.kt`), placeholders (`EmptyPlaceholder.kt`,
-  `AppStateViews.kt`), one-time feature promos (`OfflineBackupPromo.kt` — a self-gating dismissible
-  banner backed by DataStore keys; copy its pattern for the next discovery banner), and more.
+  `AppStateViews.kt`), and more.
 - The onboarding radio-choice card is `ui/component/OnboardingChoiceCard.kt` — onboarding steps must
   use it, never a bespoke per-screen card (it carries the mandatory §11 focus treatment a copy forgets).
 - Do not introduce a second component that duplicates one of these (settings rows use the
@@ -78,7 +77,7 @@ baselines those gaps (`scripts/ui-audit-baseline.tsv`) and ratchets them down.
 Every settings screen is a `@Composable fun XxxSettings(navController: NavController,
 scrollBehavior: TopAppBarScrollBehavior)` annotated `@OptIn(ExperimentalMaterial3Api::class)`;
 stateful screens add a third `viewModel: XxxViewModel = hiltViewModel()` parameter (the pattern of
-`OfflineSearchSettings`, `BackupAndRestore`, `ContentSettings`).
+`BackupAndRestore`, `ContentSettings`).
 
 Every row run renders through `SettingsCardGroup` (`ui/component/SettingsCardGroup.kt`) — the
 per-item CARD stack (position-shaped corners via the unit-tested `settingsCardCorners`, one shared
@@ -135,7 +134,7 @@ fun ExampleSettings(
 ```
 
 A screen that needs extra actions or custom focus wiring on the back button uses a plain
-`TopAppBar` with the shared pieces instead (the pattern of `OfflineSearchSettings`):
+`TopAppBar` with the shared pieces instead (the pattern of `AppearanceSettings`):
 
 ```kotlin
     TopAppBar(

@@ -769,12 +769,13 @@ Full detail (shards, layers, tests): `docs/offline/README.md`. Invariants:
   hashes at read time; an unknown manifest `schema` is rejected wholesale. The manifest's content signature is
   checked like the content lists (§Content-filter sync; `firstSync` = no local manifest), and a shard hash
   mismatch also reports `fetch_fail` `bad_sig`. Enabled = **daily auto-update
-  on ANY connection** (no metered gate - a product decision), on the syncer's OWN scope so leaving a
-  screen never cancels a download.
+  on ANY connection** (no metered gate - a product decision), run from `App.kt` after start.
 - **Parity with the live server is the correctness bar** (id-set + order); thumbnails deliberately use
   the server's `mqdefault` variant - do not "fix" them to `thumbnailFor`'s `hqdefault`.
-- **Discovery:** an onboarding step (`OnboardingSearchBackupScreen`) and a one-time promo
-  (`OfflineBackupPromoCard`) above Zemer search results; declining in onboarding also silences the promo.
+- **Not offered anywhere since v42:** the server supplies only an empty manifest (since 2026-11-03), so the
+  onboarding step, the search promo and the Settings screen are gone. Installs that enabled it before still
+  sync that manifest; `loadCorpus` reads a manifest with no shards as NO snapshot, so an outage shows its
+  error with Retry, never "no results". Don't offer the backup again unless the server supplies it.
 
 ### Tracking (usage telemetry; owner rule: maximum collection)
 

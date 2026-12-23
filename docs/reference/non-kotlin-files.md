@@ -12,7 +12,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `.github/workflows/ui-audit.yml` | 55 lines | text `.yml` |
 | `.gitignore` | 117 lines | text `[none]` |
 | `.gitmodules` | 3 lines | text `[none]` |
-| `AGENTS.md` | 1274 lines | text `.md` |
+| `AGENTS.md` | 1275 lines | text `.md` |
 | `LICENSE` | 674 lines | text `[none]` |
 | `README.md` | 9 lines | text `.md` |
 | `app/.gitignore` | 1 lines | text `[none]` |
@@ -265,7 +265,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/resources.properties` | 1 lines | text `.properties` |
 | `app/src/main/res/values-fr/metrolist_strings.xml` | 282 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-fr/strings.xml` | 398 lines | text `.xml`; XML root `resources` |
-| `app/src/main/res/values-iw/metrolist_strings.xml` | 606 lines | text `.xml`; XML root `resources` |
+| `app/src/main/res/values-iw/metrolist_strings.xml` | 586 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-iw/strings.xml` | 414 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-ji/metrolist_strings.xml` | 3 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values-ji/strings.xml` | 3 lines | text `.xml`; XML root `resources` |
@@ -273,7 +273,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/values-v31/styles.xml` | 22 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/app_name.xml` | 4 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/colors.xml` | 9 lines | text `.xml`; XML root `resources` |
-| `app/src/main/res/values/metrolist_strings.xml` | 700 lines | text `.xml`; XML root `resources` |
+| `app/src/main/res/values/metrolist_strings.xml` | 680 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/strings.xml` | 481 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/styles.xml` | 26 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/values.xml` | 8 lines | text `.xml`; XML root `resources` |

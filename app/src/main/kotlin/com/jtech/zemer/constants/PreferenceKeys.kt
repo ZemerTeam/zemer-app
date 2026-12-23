@@ -245,13 +245,11 @@ val EnableContentFiltersKey = booleanPreferencesKey("enableContentFilters")
 val DeveloperModeEnabledKey = booleanPreferencesKey("developerModeEnabled")
 val DebugLoggingEnabledKey = booleanPreferencesKey("debugLoggingEnabled")
 
-// On-device outage-fallback subset: user opt-in to download the corpus snapshot for offline
-// search/browse (default off; enabled = auto-updates on ANY connection — a product decision, the
-// diffs are small), the epoch-millis of the last successful sync (0 = never), and whether the user
-// dismissed the one-time search-screen promo (also set by declining the onboarding step).
+// On-device outage-fallback subset: the opt-in to the corpus snapshot (default off; the server stopped
+// supplying it, so no screen offers it any more and only installs that enabled it before v42 have it on)
+// and the epoch-millis of the last successful sync (0 = never).
 val OfflineSubsetEnabledKey = booleanPreferencesKey("offlineSubsetEnabled")
 val OfflineSubsetLastSyncedAtKey = longPreferencesKey("offlineSubsetLastSyncedAt")
-val OfflineSubsetPromoDismissedKey = booleanPreferencesKey("offlineSubsetPromoDismissed")
 
 val ContentFiltersAutoRestoredKey = booleanPreferencesKey("content_filters_auto_restored")
 val ContentFiltersRestoredEmailKey = stringPreferencesKey("content_filters_restored_email")
