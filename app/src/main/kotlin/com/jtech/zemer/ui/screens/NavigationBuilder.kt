@@ -48,7 +48,7 @@ import com.jtech.zemer.ui.screens.settings.ThemeScreen
 import com.jtech.zemer.ui.screens.settings.StreamSourceSettings
 import com.jtech.zemer.ui.screens.settings.UpdaterScreen
 import com.jtech.zemer.ui.screens.settings.YidScreenSettings
-import com.jtech.zemer.yidscreen.YID_SCREEN_ROUTE
+import com.jtech.zemer.yidscreen.YID_SCREEN_ROUTE_PATTERN
 import androidx.compose.runtime.LaunchedEffect
 import com.jtech.zemer.viewmodels.HomeSeeAllRow
 import com.jtech.zemer.viewmodels.HomeViewModel
@@ -463,7 +463,7 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable(
         // url and code come from a pairing link; opened from Settings they are empty.
-        route = "$YID_SCREEN_ROUTE?url={url}&code={code}",
+        route = YID_SCREEN_ROUTE_PATTERN,
         arguments = listOf("url", "code").map {
             navArgument(it) {
                 type = NavType.StringType

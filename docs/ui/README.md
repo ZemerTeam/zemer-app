@@ -78,7 +78,7 @@
 | `settings/player` | `PlayerSettings` |
 | `settings/stream_sources` | `StreamSourceSettings` |
 | `settings/general` | `GeneralSettings` |
-| `$YID_SCREEN_ROUTE?url={url}&code={code}` | `YidScreenSettings` |
+| `?` | `YidScreenSettings` |
 | `settings/dpad` | `ButtonSetupScreen` |
 | `settings/storage` | `StorageSettings` |
 | `settings/privacy` | `PrivacySettings` |
@@ -319,7 +319,7 @@ Every `@Composable fun` per UI file (extension receivers dropped, so `BoxScope.X
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/StreamSourceSettings.kt` | 297 | StreamSourceSettings |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/ThemeScreen.kt` | 590 | ThemeScreen, ThemeControls, ModeCircle, PaletteItem, ThemeMockup |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/UpdaterSettings.kt` | 408 | UpdaterScreen |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 241 | YidScreenSettings, PairForm, PairedHome |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 242 | YidScreenSettings, PairForm, PairedHome |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/SavedStatusScreen.kt` | 360 | SavedStatusScreen, SavedPreviewFace |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusDownloadsScreen.kt` | 439 | StatusDownloadsScreen, SavedCreatorFilterRow, SavedStatusTile |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusesScreen.kt` | 141 | StatusesScreen |
@@ -563,7 +563,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/StreamSourceSettings.kt` | 297 | fun StreamSourceSettings, val webRemixEnabled, val onWebRemixChange, val tvhtml5Enabled, val onTVHTML5Change, val visionosEnabled, val onVisionOSChange, val webCreatorEnabled, val onWebCreatorChange, val sabrEnabled, val onSabrChange, val sabrWebRemix, … (+12 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/ThemeScreen.kt` | 590 | fun ThemeScreen, val systemDynamicSupported, val darkMode, val onDarkModeChange, val pureBlack, val onPureBlackChange, val selectedThemeColorInt, val onSelectedThemeColorChange, val dynamicEnabled, val onDynamicThemeChange, val selectedThemeColor, val onPalettePicked, … (+30 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/UpdaterSettings.kt` | 408 | fun UpdaterScreen, val context, val scope, val checkForUpdates, val onCheckForUpdatesChange, val nightlyUpdates, val onNightlyUpdatesChange, var showNightlyNotice, val installerTypeOrdinal, val onInstallerTypeChange, val installerType, var isChecking, … (+17 more) |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 241 | fun YidScreenSettings, val state, val scrollState, val coroutineScope, var linkOpen, val showHome, val firstFocus, fun PairForm, var address, var code, fun PairedHome, val allowControl, … (+7 more) |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 242 | fun YidScreenSettings, val state, val scrollState, val coroutineScope, var linkOpen, val showHome, val firstFocus, fun PairForm, var address, var code, fun PairedHome, val allowControl, … (+7 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/SavedStatusScreen.kt` | 360 | val SAVED_IMAGE_HOLD_MS, fun SavedStatusScreen, val context, val layoutDirection, val creators, val scope, val onClose, val exoPlayer, var videoRendered, val listener, fun onRenderedFirstFrame, val lifecycleOwner, … (+27 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusDownloadsScreen.kt` | 439 | val TILE_WIDTH, fun statusSortLabel, fun StatusDownloadsScreen, val blockVideos, val _, val downloads, val menuState, var kind, var sort, var selectedCreator, val creatorReps, val filtered, … (+13 more) |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusesScreen.kt` | 141 | fun StatusesScreen, val creators, val seenPostIds, val contentFilter, var query, val searchFocus, val sourcesConfig, val sections, fun open, fun androidx |

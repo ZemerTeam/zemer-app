@@ -167,7 +167,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/dpi/DensityMath.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/dpi/DensityScaler.kt` | 86 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/App.kt` | 421 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2456 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2457 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ResumePlaybackActivity.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/accessibility/ButtonMapperAccessibilityService.kt` | 45 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/auth/AuthState.kt` | 33 lines | `.kt` |
@@ -666,7 +666,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/StreamSourceSettings.kt` | 297 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/ThemeScreen.kt` | 590 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/UpdaterSettings.kt` | 408 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 241 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 242 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/SavedStatusScreen.kt` | 360 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusDownloadsScreen.kt` | 439 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusesScreen.kt` | 141 lines | `.kt` |
@@ -813,7 +813,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 130 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 116 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 107 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 48 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 51 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocol.kt` | 172 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 156 lines | `.kt` |
 | `app/src/main/res/drawable-night/widget_background.xml` | 6 lines | `.xml` |

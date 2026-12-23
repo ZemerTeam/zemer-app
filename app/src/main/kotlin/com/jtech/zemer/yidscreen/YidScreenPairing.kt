@@ -46,3 +46,6 @@ internal object YidScreenAddress {
 }
 
 const val YID_SCREEN_ROUTE = "settings/yidscreen"
+
+/** The destination itself; [YidScreenAddress.route] fills it in. */
+const val YID_SCREEN_ROUTE_PATTERN = "$YID_SCREEN_ROUTE?url={url}&code={code}"

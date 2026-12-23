@@ -155,6 +155,8 @@ private fun PairForm(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             modifier = Modifier.fillMaxWidth(),
         )
+        // Above the button: below it, the mini player hides the error on a small screen.
+        state.error?.let { InlineErrorPanel(stringResource(it)) }
         OnboardingPrimaryButton(
             text = stringResource(R.string.yidscreen_connect),
             onClick = { onConnect(address, code) },
@@ -162,7 +164,6 @@ private fun PairForm(
             loading = state.connecting,
             modifier = Modifier.fillMaxWidth(),
         )
-        state.error?.let { InlineErrorPanel(stringResource(it)) }
     }
 }
 

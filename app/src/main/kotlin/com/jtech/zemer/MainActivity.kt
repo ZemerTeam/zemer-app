@@ -297,6 +297,7 @@ import com.jtech.zemer.viewmodels.HomeViewModel
 import com.jtech.zemer.viewmodels.KidZoneViewModel
 import com.jtech.zemer.viewmodels.WhitelistedArtistsViewModel
 import com.jtech.zemer.viewmodels.WhitelistedPodcastsViewModel
+import com.jtech.zemer.yidscreen.YID_SCREEN_ROUTE_PATTERN
 import com.jtech.zemer.yidscreen.YidScreenAddress
 import com.metrolist.innertube.YouTube
 import com.metrolist.innertube.models.SongItem
@@ -2176,8 +2177,8 @@ class MainActivity : ComponentActivity() {
         if (uri.scheme == "zemer") {
             if (uri.host == "pair") {
                 val route = YidScreenAddress.route(uri.getQueryParameter("url"), uri.getQueryParameter("code"))
-                // A new intent is delivered here twice (onNewIntent and its listener).
-                navController.navigate(route) { launchSingleTop = true }
+                // Replaces an open pairing screen: launchSingleTop would keep showing the previous link's code.
+                navController.navigate(route) { popUpTo(YID_SCREEN_ROUTE_PATTERN) { inclusive = true } }
             }
             return
         }
