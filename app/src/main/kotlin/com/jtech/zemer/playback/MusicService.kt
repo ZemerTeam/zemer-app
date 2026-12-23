@@ -167,6 +167,8 @@ import com.jtech.zemer.utils.enumPreference
 import com.jtech.zemer.utils.enumPreferenceFlow
 import com.jtech.zemer.utils.get
 import com.jtech.zemer.utils.reportException
+import com.jtech.zemer.yidscreen.YidScreenController
+import com.jtech.zemer.yidscreen.YidScreenLink
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -224,6 +226,10 @@ class MusicService :
 
     @Inject
     lateinit var mediaLibrarySessionCallback: MediaLibrarySessionCallback
+
+    @Inject
+    lateinit var yidScreenLink: YidScreenLink
+    private val yidScreenController by lazy { YidScreenController(this, yidScreenLink) }
 
     private var deviceDiscoverer: NsdDeviceDiscoverer? = null
     val discoveryHandler = FCastDiscoveryHandler()
@@ -401,7 +407,7 @@ class MusicService :
     var queueTitle: String? = null
 
     val currentMediaMetadata = MutableStateFlow<com.jtech.zemer.models.MediaMetadata?>(null)
-    private val currentSong =
+    val currentSong =
         currentMediaMetadata
             .flatMapLatest { mediaMetadata ->
                 database.song(mediaMetadata?.id)
@@ -425,7 +431,8 @@ class MusicService :
 
     lateinit var player: ExoPlayer
     private lateinit var mediaSession: MediaLibrarySession
-    private lateinit var sessionPlayer: CastAwarePlayer
+    lateinit var sessionPlayer: CastAwarePlayer
+        private set
 
     private var isAudioEffectSessionOpened = false
     private var loudnessEnhancer: LoudnessEnhancer? = null
@@ -821,6 +828,8 @@ class MusicService :
                 discardUnreadablePersistFile(PERSISTENT_PLAYER_STATE_FILE, it)
             }
         }
+
+        yidScreenController.start()
 
         // Save queue periodically to prevent queue loss from crash or force kill
         scope.launch {
@@ -3154,6 +3163,7 @@ class MusicService :
         // ALWAYS SAVE: flush the current episode's position before the player is released, so a
         // swipe-kill still resumes next time.
         episodePositionTracker.onDestroyFlush()
+        yidScreenController.stop()
         // Best-effort final watchtime ping for the in-flight listen (the scope may not outlive us,
         // but the enqueue is synchronous and the consumer usually drains before teardown).
         watchTimeReporter.onDestroy()
@@ -3217,11 +3227,28 @@ class MusicService :
         }
     }
 
+    // The skips of every control outside the app's own UI (the widget, a YidScreen home). The local skip
+    // advances the queue, whose media-item transition reloads the receiver while casting. A broadcast has no
+    // transport, and these reach the raw player past the session's command mask, so they are dropped there.
+    fun skipNext() {
+        if (currentQueue !is StationQueue) player.seekToNext()
+    }
+
     /**
-     * ACTION_RESUME_PLAYBACK from the launcher shortcut's trampoline (#508): resume in the background
-     * without opening the UI. Media3 promotes the service to the foreground once playback starts.
+     * seekToPreviousMediaItem when casting: the local clock is meaningless remotely, so seekToPrevious's
+     * "restart current track if >3s in" would misfire.
      */
-    private fun resumePlayback() {
+    fun skipPrevious() {
+        if (currentQueue is StationQueue) return
+        if (discoveryHandler.isConnected) player.seekToPreviousMediaItem() else player.seekToPrevious()
+    }
+
+    /**
+     * ACTION_RESUME_PLAYBACK from the launcher shortcut's trampoline (#508), or Play on a YidScreen home:
+     * resume in the background without opening the UI. Media3 promotes the service to the foreground once
+     * playback starts.
+     */
+    fun resumePlayback() {
         when (ResumeShortcut.decide(queueRestoreInFlight, player.mediaItemCount)) {
             ResumeShortcut.Action.WAIT_FOR_RESTORE -> resumeWhenRestored = true
             ResumeShortcut.Action.NOTHING_TO_RESUME -> toast(R.string.nothing_to_resume)
@@ -3264,16 +3291,8 @@ class MusicService :
                     player.play()
                 }
             }
-            // The local skip advances the queue, whose media-item transition reloads the receiver while
-            // casting. PREV uses seekToPreviousMediaItem when casting: the local clock is meaningless
-            // remotely, so seekToPrevious's "restart current track if >3s in" would misfire.
-            // A broadcast has no transport: the widget's skip taps reach the raw player and would
-            // bypass the session command mask, so they are dropped while a station plays.
-            MusicWidget.ACTION_NEXT -> if (currentQueue !is StationQueue) player.seekToNext()
-            MusicWidget.ACTION_PREV ->
-                if (currentQueue !is StationQueue) {
-                    if (discoveryHandler.isConnected) player.seekToPreviousMediaItem() else player.seekToPrevious()
-                }
+            MusicWidget.ACTION_NEXT -> skipNext()
+            MusicWidget.ACTION_PREV -> skipPrevious()
         }
         return super.onStartCommand(intent, flags, startId)
     }

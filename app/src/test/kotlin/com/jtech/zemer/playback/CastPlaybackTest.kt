@@ -17,6 +17,23 @@ import org.junit.Test
 class CastPlaybackTest {
 
     @Test
+    fun `only a YidScreen speaker's arrow keys skip songs`() {
+        assertTrue(CastPlayback.arrowKeysSkip("Kitchen (YidScreen)"))
+        assertTrue("a name made unique on the network", CastPlayback.arrowKeysSkip("Kitchen (YidScreen) (2)"))
+        assertFalse("a TV remote's arrows seek", CastPlayback.arrowKeysSkip("Living Room TV"))
+    }
+
+    @Test
+    fun `an arrow key press skips once`() {
+        assertEquals(1, CastPlayback.skipForKey("ArrowRight", released = false, repeat = false, handled = false))
+        assertEquals(-1, CastPlayback.skipForKey("ArrowLeft", released = false, repeat = false, handled = false))
+        assertEquals(0, CastPlayback.skipForKey("ArrowRight", released = true, repeat = false, handled = false))
+        assertEquals(0, CastPlayback.skipForKey("ArrowRight", released = false, repeat = true, handled = false))
+        assertEquals(0, CastPlayback.skipForKey("ArrowRight", released = false, repeat = false, handled = true))
+        assertEquals(0, CastPlayback.skipForKey("Enter", released = false, repeat = false, handled = false))
+    }
+
+    @Test
     fun `isPlaying is true only for PLAYING`() {
         assertTrue(CastPlayback.isPlaying(PlaybackState.PLAYING))
         assertFalse(CastPlayback.isPlaying(PlaybackState.PAUSED))

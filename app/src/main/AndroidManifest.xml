@@ -171,6 +171,18 @@
                 <data android:pathPrefix="/watch" />
             </intent-filter>
 
+            <!-- Pairing link of a YidScreen home: zemer://pair?url=...&code=... -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="zemer"
+                    android:host="pair" />
+            </intent-filter>
+
             <!-- Share filter -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

@@ -297,6 +297,7 @@ import com.jtech.zemer.viewmodels.HomeViewModel
 import com.jtech.zemer.viewmodels.KidZoneViewModel
 import com.jtech.zemer.viewmodels.WhitelistedArtistsViewModel
 import com.jtech.zemer.viewmodels.WhitelistedPodcastsViewModel
+import com.jtech.zemer.yidscreen.YidScreenAddress
 import com.metrolist.innertube.YouTube
 import com.metrolist.innertube.models.SongItem
 import com.metrolist.innertube.models.WatchEndpoint
@@ -2171,6 +2172,15 @@ class MainActivity : ComponentActivity() {
         // shared plain text (or a mailto:/tel: link) parses as an opaque Uri, whose getQueryParameter throws
         val uri = (intent.data ?: intent.extras?.getString(Intent.EXTRA_TEXT)?.toUri())?.takeIf { it.isHierarchical } ?: return
         val coroutineScope = lifecycleScope
+
+        if (uri.scheme == "zemer") {
+            if (uri.host == "pair") {
+                val route = YidScreenAddress.route(uri.getQueryParameter("url"), uri.getQueryParameter("code"))
+                // A new intent is delivered here twice (onNewIntent and its listener).
+                navController.navigate(route) { launchSingleTop = true }
+            }
+            return
+        }
 
         when (val path = uri.pathSegments.firstOrNull()) {
             "playlist" -> uri.getQueryParameter("list")?.let { playlistId ->

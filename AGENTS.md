@@ -1042,6 +1042,18 @@ PiP transition can recreate the Activity, whose onStop revert leaves an empty wi
 casting or broadcasting. **Don't reintroduce a `!blockVideos` visibility gate** on a video row/section:
 the design is "always shown, relabeled + audio-gated, never hidden".
 
+### YidScreen (`yidscreen/`: a home dashboard shows and controls the phone) - `docs/yidscreen/README.md`
+
+Paired with an 8-digit code, the phone long-polls the household's own self-hosted hub from `MusicService` and reports
+its state. YidScreen is another developer's project: an API change is agreed with its author. Rules:
+
+- The hub is NOT a Zemer server: a plain OkHttp client (no `withZemerHeaders()`, no redirects), https only.
+- Only `401 {"error":"revoked"}` ends a pairing. The address and token are never logged, reported or put in DataStore
+  (its settings are telemetry), and video ids are never sent.
+- Commands run through the shared seams (`sessionPlayer`, `resumePlayback`, `skipNext`, `skipPrevious`), only when the
+  state offers them (`can`), and never from an answer older than 40 s.
+- FCast arrow keys skip songs only for a receiver named `(YidScreen)`; on a TV they are the remote's own.
+
 ### Right-to-left layout (Hebrew) - `docs/ui/standards.md` §13
 
 `supportsRtl` is on: a Hebrew phone, or the app language set to Hebrew, mirrors the UI. **A left-to-right phone must

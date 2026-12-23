@@ -15,9 +15,9 @@
 | BuildConfig fields visible in Gradle | `ARCHITECTURE`, `COMMIT_HASH`, `RUN_NUMBER`, `GOOGLE_TOKEN_EXCHANGE_URL`, `CONTENT_MIRROR_URL`, `ZEMER_LYRICS_BASE_URL` |
 | Room schema directory | `app/schemas` |
 | Native build | Yes (see `build-release.md`) |
-| Tracked app paths | `1183` |
-| Tracked app Kotlin files | `882` (`645` in `src/main`, `233` in `src/test`, `4` in `src/androidTest`) |
-| Tracked app resource paths | `215` |
+| Tracked app paths | `1197` |
+| Tracked app Kotlin files | `895` (`655` in `src/main`, `236` in `src/test`, `4` in `src/androidTest`) |
+| Tracked app resource paths | `216` |
 | Tracked app asset paths | `0` in `src/main` (`3` test fixtures under `src/androidTest/assets`) |
 | Tracked app Room schema files | `36` |
 
@@ -99,17 +99,18 @@
 | `com.jtech.zemer.ui.screens.podcast` | 1 |
 | `com.jtech.zemer.ui.screens.recognition` | 2 |
 | `com.jtech.zemer.ui.screens.search` | 3 |
-| `com.jtech.zemer.ui.screens.settings` | 18 |
+| `com.jtech.zemer.ui.screens.settings` | 19 |
 | `com.jtech.zemer.ui.screens.statuses` | 4 |
 | `com.jtech.zemer.ui.theme` | 7 |
 | `com.jtech.zemer.ui.utils` | 22 |
-| `com.jtech.zemer.utils` | 42 |
+| `com.jtech.zemer.utils` | 43 |
 | `com.jtech.zemer.utils.markdown` | 1 |
 | `com.jtech.zemer.utils.mp4` | 2 |
 | `com.jtech.zemer.utils.ogg` | 1 |
 | `com.jtech.zemer.utils.updater` | 7 |
-| `com.jtech.zemer.viewmodels` | 52 |
+| `com.jtech.zemer.viewmodels` | 53 |
 | `com.jtech.zemer.widget` | 2 |
+| `com.jtech.zemer.yidscreen` | 7 |
 
 <!-- /generated:app-packages -->
 
@@ -167,17 +168,18 @@
 | `com/jtech/zemer/ui/screens/podcast` | 1 |
 | `com/jtech/zemer/ui/screens/recognition` | 2 |
 | `com/jtech/zemer/ui/screens/search` | 3 |
-| `com/jtech/zemer/ui/screens/settings` | 18 |
+| `com/jtech/zemer/ui/screens/settings` | 19 |
 | `com/jtech/zemer/ui/screens/statuses` | 4 |
 | `com/jtech/zemer/ui/theme` | 7 |
 | `com/jtech/zemer/ui/utils` | 22 |
-| `com/jtech/zemer/utils` | 42 |
+| `com/jtech/zemer/utils` | 43 |
 | `com/jtech/zemer/utils/markdown` | 1 |
 | `com/jtech/zemer/utils/mp4` | 2 |
 | `com/jtech/zemer/utils/ogg` | 1 |
 | `com/jtech/zemer/utils/updater` | 7 |
-| `com/jtech/zemer/viewmodels` | 52 |
+| `com/jtech/zemer/viewmodels` | 53 |
 | `com/jtech/zemer/widget` | 2 |
+| `com/jtech/zemer/yidscreen` | 7 |
 
 <!-- /generated:app-directories -->
 

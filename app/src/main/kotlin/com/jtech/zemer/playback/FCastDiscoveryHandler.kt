@@ -41,6 +41,7 @@ class DevEventHandler(
     val device: CastingDevice,
     private val onTrackEnded: (() -> Unit)? = null,
     private val onPlaybackError: ((String) -> Unit)? = null,
+    private val onSkip: ((Int) -> Unit)? = null,
 ) : DeviceEventHandler {
     private var wasConnected = false
 
@@ -56,6 +57,9 @@ class DevEventHandler(
             val isReconnect = wasConnected
             wasConnected = true
             handler.connectedDeviceFlow.value = device
+            if (CastPlayback.arrowKeysSkip(device.name()) && device.supportsFeature(DeviceFeature.KEY_EVENT_SUBSCRIPTION)) {
+                castCall { device.subscribeEvent(EventSubscription.KeyDown(listOf(KeyName.ARROW_LEFT, KeyName.ARROW_RIGHT))) }
+            }
 
             val url = handler.currentStreamUrl
             val type = handler.currentContentType
@@ -115,7 +119,12 @@ class DevEventHandler(
     }
     override fun speedChanged(speed: Double) {}
     override fun sourceChanged(source: Source) {}
-    override fun keyEvent(event: KeyEvent) {}
+    override fun keyEvent(event: KeyEvent) {
+        // Stale-device guard; only a receiver we subscribed to (arrowKeysSkip) sends these.
+        if (handler.connectedDevice !== device) return
+        val direction = CastPlayback.skipForKey(event.name, event.released, event.repeat, event.handled)
+        if (direction != 0) onSkip?.invoke(direction)
+    }
     override fun mediaEvent(event: MediaEvent) {
         // Stale-device guard: a replaced device ending its (stopped) track must not auto-advance the queue.
         if (handler.connectedDevice !== device) return
@@ -220,6 +229,7 @@ class FCastDiscoveryHandler : DeviceDiscovererEventHandler {
         resumePosition: Double = 0.0,
         onTrackEnded: (() -> Unit)? = null,
         onPlaybackError: ((String) -> Unit)? = null,
+        onSkip: ((Int) -> Unit)? = null,
     ): Boolean {
         // Silence the outgoing receiver before dropping its socket (same order as disconnect()): a bare
         // disconnect leaves its loaded stream playing — the relay keeps serving it — so switching devices
@@ -255,7 +265,7 @@ class FCastDiscoveryHandler : DeviceDiscovererEventHandler {
         }
         connectedDevice = newDevice
         remoteConnectionState.value = DeviceConnectionState.Connecting
-        val issued = runCatching { newDevice.connect(null, DevEventHandler(this, newDevice, onTrackEnded, onPlaybackError), 1000u) }
+        val issued = runCatching { newDevice.connect(null, DevEventHandler(this, newDevice, onTrackEnded, onPlaybackError, onSkip), 1000u) }
             .onFailure { reportException(it, "FCast connect") }
             .isSuccess
         if (!issued) onConnectionDisconnected()

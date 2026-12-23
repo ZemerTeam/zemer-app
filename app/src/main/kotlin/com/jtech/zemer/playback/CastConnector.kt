@@ -1,6 +1,7 @@
 package com.jtech.zemer.playback
 
 import com.jtech.zemer.models.MediaMetadata
+import kotlinx.coroutines.launch
 import org.fcast.sender_sdk.DeviceInfo
 
 /** Result of a user-initiated cast connect, for the picker to surface. */
@@ -76,6 +77,8 @@ class CastConnector(private val service: MusicService) {
             // Receiver fetch failures (e.g. googlevideo 403ing the receiver's connection) escalate
             // through the recovery ladder instead of silently killing the session.
             onPlaybackError = { message -> service.castController.onRemotePlaybackError(message) },
+            // From an SDK thread, like the callbacks above: hop to the player's.
+            onSkip = { direction -> service.scope.launch { if (direction > 0) service.skipNext() else service.skipPrevious() } },
         )
         if (!issued) return CastConnectResult.Failed(device.name)
         // Record what the receiver will be playing so the first PLAYLIST_CHANGED doesn't reload it.

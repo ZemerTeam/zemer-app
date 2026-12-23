@@ -20,8 +20,10 @@ class RemoteVolumeTracker {
     val volume: StateFlow<Double> = _volume.asStateFlow()
 
     // Receiver reports arrive on SDK callback threads while steps/sets run on the main thread.
+    /** False while [volume] is still the placeholder. */
     @Volatile
-    private var known = false
+    var known = false
+        private set
 
     /** Forgets the previous connection's level for a fresh one (connectTo). */
     fun reset() {
