@@ -38,6 +38,7 @@ Two kinds of documents live here:
 | [`tracking/README.md`](tracking/README.md) | Anonymous usage telemetry posted to `tracking.zemer.io`: events, identity, queueing, and the backfills. |
 | [`video_quality/README.md`](video_quality/README.md) | Video quality beyond 720p: the full quality ladder for streaming and downloads, and the in-player switcher. |
 | [`watchtime/README.md`](watchtime/README.md) | Watch-time reporting: the emulated YouTube Music playback-stats session (view + watch-time pings) for DIRECT plays. |
+| [`yidscreen/README.md`](yidscreen/README.md) | YidScreen: showing and controlling this phone's music from a home dashboard - pairing, the connection, its rules, and tests. |
 | [`zemer_playlists/README.md`](zemer_playlists/README.md) | Zemer Playlists: the Home shelf of hand-curated playlists served by the search server. |
 | [`reference/kotlin-files.md`](reference/kotlin-files.md) | Generated. Every tracked Kotlin file with line count, package, composable flag, import count, declaration count, and external import roots. |
 | [`reference/non-kotlin-files.md`](reference/non-kotlin-files.md) | Generated. Every tracked non-Kotlin file with line/byte count and file-type-specific metadata for XML, JSON, Gradle, scripts, assets, resources, and gitlinks. |

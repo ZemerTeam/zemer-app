@@ -37,6 +37,7 @@ import com.jtech.zemer.ui.component.Material3SettingsGroup
 import com.jtech.zemer.ui.component.Material3SettingsItem
 import com.jtech.zemer.ui.component.zemerTopAppBarColors
 import com.jtech.zemer.extensions.toast
+import com.jtech.zemer.yidscreen.YID_SCREEN_ROUTE
 
 data class SettingItem(
     val id: String,
@@ -125,6 +126,14 @@ fun SettingsScreen(
             icon = R.drawable.link,
             section = stringResource(R.string.settings_section_player_content),
             route = "settings/general"
+        ),
+        SettingItem(
+            id = "yidscreen",
+            title = stringResource(R.string.yidscreen),
+            description = stringResource(R.string.settings_desc_yidscreen),
+            icon = R.drawable.home_outlined,
+            section = stringResource(R.string.settings_section_player_content),
+            route = YID_SCREEN_ROUTE
         ),
         SettingItem(
             id = "privacy",

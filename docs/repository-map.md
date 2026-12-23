@@ -22,7 +22,7 @@ module-facts table of [`app/README.md`](app/README.md). Not listed there:
 | Component type | Declared component / behavior |
 | --- | --- |
 | Application class | `.App` |
-| Main activity | `.MainActivity`, exported, `launchMode="singleTask"`, `supportsPictureInPicture="true"`, `configChanges` covering `orientation`, `screenSize`, `smallestScreenSize`, `screenLayout`, `keyboardHidden`; handles launcher/`MUSIC_PLAYER`, `MEDIA_PLAY_FROM_SEARCH`, YouTube (`youtube.com`, `m.`/`www.`/`music.youtube.com`, `youtu.be`, `vnd.youtube`) and Zemer (`music.zemer.io`, `video.zemer.io`) deep links, and `SEND` of `text/plain`. |
+| Main activity | `.MainActivity`, exported, `launchMode="singleTask"`, `supportsPictureInPicture="true"`, `configChanges` covering `orientation`, `screenSize`, `smallestScreenSize`, `screenLayout`, `keyboardHidden`; handles launcher/`MUSIC_PLAYER`, `MEDIA_PLAY_FROM_SEARCH`, YouTube (`youtube.com`, `m.`/`www.`/`music.youtube.com`, `youtu.be`, `vnd.youtube`) and Zemer (`music.zemer.io`, `video.zemer.io`) deep links, the YidScreen pairing link (`zemer://pair`), and `SEND` of `text/plain`. |
 | Resume trampoline | `.ResumePlaybackActivity`, exported, `Theme.NoDisplay`, no history, excluded from recents. |
 | Recognition dialog | `.ui.screens.recognition.RecognizeMusicDialogActivity`, not exported, singleTop, transparent theme, excluded from recents. |
 | Crop activity | `com.yalantis.ucrop.UCropActivity`, `screenOrientation="fullSensor"`. |
@@ -54,12 +54,12 @@ The following inventory is generated from repository files outside `.git`, `.gra
 
 ### Counts
 
-- Files counted: `1479`
+- Files counted: `1494`
 - By extension:
-  - `.kt`: `971`
-  - `.xml`: `196`
+  - `.kt`: `984`
+  - `.xml`: `197`
   - `.mjs`: `110`
-  - `.md`: `64`
+  - `.md`: `65`
   - `.json`: `54`
   - `.webp`: `15`
   - `.c`: `8`
@@ -99,7 +99,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `.github/workflows/ui-audit.yml` | 55 lines | `.yml` |
 | `.gitignore` | 117 lines | `[none]` |
 | `.gitmodules` | 3 lines | `[none]` |
-| `AGENTS.md` | 1275 lines | `.md` |
+| `AGENTS.md` | 1287 lines | `.md` |
 | `LICENSE` | 674 lines | `[none]` |
 | `README.md` | 9 lines | `.md` |
 | `app/.gitignore` | 1 lines | `[none]` |
@@ -150,7 +150,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/RelatedSongsInsertTest.kt` | 52 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/StatsQueriesTest.kt` | 98 lines | `.kt` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | `.xml` |
-| `app/src/main/AndroidManifest.xml` | 301 lines | `.xml` |
+| `app/src/main/AndroidManifest.xml` | 313 lines | `.xml` |
 | `app/src/main/cpp/zemersig/CMakeLists.txt` | 14 lines | `.txt` |
 | `app/src/main/cpp/zemersig/apk_cert.c` | 100 lines | `.c` |
 | `app/src/main/cpp/zemersig/apk_cert.h` | 8 lines | `.h` |
@@ -167,7 +167,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/dpi/DensityMath.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/dpi/DensityScaler.kt` | 86 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/App.kt` | 421 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2446 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/MainActivity.kt` | 2459 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ResumePlaybackActivity.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/accessibility/ButtonMapperAccessibilityService.kt` | 45 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/auth/AuthState.kt` | 33 lines | `.kt` |
@@ -178,7 +178,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/constants/LibraryFilter.kt` | 14 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/constants/MediaSessionConstants.kt` | 23 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/constants/PlaybackMode.kt` | 11 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/constants/PreferenceKeys.kt` | 681 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/constants/PreferenceKeys.kt` | 684 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/crash/CrashReport.kt` | 209 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/crash/CrashReporter.kt` | 138 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/crash/CrashScrubber.kt` | 23 lines | `.kt` |
@@ -315,7 +315,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastAutoAdvance.kt` | 75 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastAwarePlayer.kt` | 203 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastConnect.kt` | 139 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/CastConnector.kt` | 94 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/CastConnector.kt` | 97 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastController.kt` | 386 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastDeviceAddressResolver.kt` | 94 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastDeviceCatalog.kt` | 80 lines | `.kt` |
@@ -323,7 +323,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastErrorRecovery.kt` | 73 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastIdleWatchdog.kt` | 53 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastNativeLibLoader.kt` | 207 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/CastPlayback.kt` | 95 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/CastPlayback.kt` | 110 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastRelayProtocol.kt` | 89 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastSessionLocks.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastStreamRelay.kt` | 375 lines | `.kt` |
@@ -337,13 +337,13 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodePositionTracker.kt` | 157 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodeResume.kt` | 39 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ErrorSkipGuard.kt` | 57 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 390 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 402 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ForegroundSafeNotificationProvider.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ListenAccumulator.kt` | 69 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaLibrarySessionCallback.kt` | 812 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaStoreDownloadManager.kt` | 1293 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaStoreDownloadService.kt` | 320 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/MusicService.kt` | 3370 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/MusicService.kt` | 3389 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/NotificationGate.kt` | 40 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlaybackErrors.kt` | 82 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlaybackNonceRegistry.kt` | 76 lines | `.kt` |
@@ -351,7 +351,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlayerConnection.kt` | 421 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlayerVideoUiLogic.kt` | 81 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/QueuePersist.kt` | 46 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/RemoteVolumeTracker.kt` | 54 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/RemoteVolumeTracker.kt` | 56 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ResumeShortcut.kt` | 19 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SeekMath.kt` | 15 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SleepTimer.kt` | 81 lines | `.kt` |
@@ -414,7 +414,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/search/ZemerSearchRepository.kt` | 510 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/search/ZemerStationsModels.kt` | 209 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/sig/InstallCredential.kt` | 35 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/sig/InstallKeyStore.kt` | 61 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/sig/InstallKeyStore.kt` | 15 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/sig/InstallRegistration.kt` | 84 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/sig/NativeSig.kt` | 43 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/sig/SigCanonical.kt` | 93 lines | `.kt` |
@@ -602,7 +602,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/LoginGateScreen.kt` | 276 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/LoginScreen.kt` | 319 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/LoginWebPolicy.kt` | 34 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/NavigationBuilder.kt` | 495 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/NavigationBuilder.kt` | 514 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/OnboardingScreen.kt` | 84 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/PodcastGenreScreen.kt` | 132 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/PodcastGenresScreen.kt` | 95 lines | `.kt` |
@@ -661,11 +661,12 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/LyricsProviderDialogs.kt` | 92 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/PlayerSettings.kt` | 368 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/PrivacySettings.kt` | 158 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/SettingsScreen.kt` | 265 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/SettingsScreen.kt` | 274 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/StorageSettings.kt` | 468 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/StreamSourceSettings.kt` | 297 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/ThemeScreen.kt` | 590 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/UpdaterSettings.kt` | 408 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/ui/screens/settings/YidScreenSettings.kt` | 242 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/SavedStatusScreen.kt` | 360 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusDownloadsScreen.kt` | 439 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/ui/screens/statuses/StatusesScreen.kt` | 141 lines | `.kt` |
@@ -716,6 +717,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/utils/EnvironmentPaths.kt` | 25 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/utils/FutureUtils.kt` | 43 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/utils/IsraeliArtistRegistry.kt` | 71 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/utils/KeystoreFile.kt` | 59 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/utils/LogBufferTree.kt` | 71 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/utils/LogExport.kt` | 113 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/utils/MediaStoreHelper.kt` | 730 lines | `.kt` |
@@ -795,6 +797,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/VideoHomeRowsViewModel.kt` | 96 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/WhitelistedArtistsViewModel.kt` | 70 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/WhitelistedPodcastsViewModel.kt` | 89 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/viewmodels/YidScreenViewModel.kt` | 71 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerCuratedPlaylistViewModel.kt` | 72 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerCuratedPlaylistsViewModel.kt` | 81 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerFlagRefetch.kt` | 29 lines | `.kt` |
@@ -806,6 +809,13 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/viewmodels/ZemerStatusesViewModel.kt` | 63 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/widget/MusicWidget.kt` | 429 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/widget/WidgetLayout.kt` | 14 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/ServiceYidScreenPlayer.kt` | 256 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenClient.kt` | 131 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenController.kt` | 117 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenLink.kt` | 117 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenPairing.kt` | 51 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocol.kt` | 172 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/yidscreen/YidScreenSession.kt` | 165 lines | `.kt` |
 | `app/src/main/res/drawable-night/widget_background.xml` | 6 lines | `.xml` |
 | `app/src/main/res/drawable/account.xml` | 9 lines | `.xml` |
 | `app/src/main/res/drawable/add.xml` | 9 lines | `.xml` |
@@ -974,6 +984,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/res/drawable/warning.xml` | 9 lines | `.xml` |
 | `app/src/main/res/drawable/widget_background.xml` | 6 lines | `.xml` |
 | `app/src/main/res/drawable/widget_preview.xml` | 18 lines | `.xml` |
+| `app/src/main/res/drawable/wifi.xml` | 9 lines | `.xml` |
 | `app/src/main/res/font/heebo_bold.ttf` | 44304 bytes | `.ttf` |
 | `app/src/main/res/font/heebo_extrabold.ttf` | 44528 bytes | `.ttf` |
 | `app/src/main/res/layout/widget_loading.xml` | 45 lines | `.xml` |
@@ -1010,7 +1021,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/res/values/app_name.xml` | 4 lines | `.xml` |
 | `app/src/main/res/values/colors.xml` | 9 lines | `.xml` |
 | `app/src/main/res/values/metrolist_strings.xml` | 680 lines | `.xml` |
-| `app/src/main/res/values/strings.xml` | 481 lines | `.xml` |
+| `app/src/main/res/values/strings.xml` | 505 lines | `.xml` |
 | `app/src/main/res/values/styles.xml` | 26 lines | `.xml` |
 | `app/src/main/res/values/values.xml` | 8 lines | `.xml` |
 | `app/src/main/res/xml-v25/shortcuts.xml` | 33 lines | `.xml` |
@@ -1090,7 +1101,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastErrorRecoveryTest.kt` | 120 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastIdleWatchdogTest.kt` | 65 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastNativeLibLoaderTest.kt` | 84 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/playback/CastPlaybackTest.kt` | 160 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/playback/CastPlaybackTest.kt` | 177 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastRelayProtocolTest.kt` | 125 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastStreamRelayTest.kt` | 342 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastVolumeKeysTest.kt` | 93 lines | `.kt` |
@@ -1110,7 +1121,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/playback/PlayerVideoUiLogicTest.kt` | 128 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueueContinuationTest.kt` | 42 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/QueuePersistTest.kt` | 116 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 57 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/playback/RemoteVolumeTrackerTest.kt` | 67 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/ResumeShortcutTest.kt` | 26 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/SeekMathTest.kt` | 35 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/VideoAvailabilityCacheTest.kt` | 75 lines | `.kt` |
@@ -1257,6 +1268,9 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/viewmodels/RestoreRetryDelayTest.kt` | 16 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/viewmodels/StaleAlbumDeleteTest.kt` | 29 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/widget/WidgetLayoutTest.kt` | 26 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenPairingTest.kt` | 74 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenProtocolTest.kt` | 149 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/yidscreen/YidScreenSessionTest.kt` | 331 lines | `.kt` |
 | `app/src/test/resources/contentsig/content-sig-vectors.json` | 36 lines | `.json` |
 | `app/src/test/resources/lyrics/apple-1571752969.expected.lrc` | 51 lines | `.lrc` |
 | `app/src/test/resources/lyrics/apple-1571752969.json` | 1 lines | `.json` |
@@ -1286,17 +1300,17 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/universal/release/baselineProfiles/0/app-universal-release.dm` | 10017 bytes | `.dm` |
 | `app/universal/release/baselineProfiles/1/app-universal-release.dm` | 9981 bytes | `.dm` |
 | `build.gradle.kts` | 36 lines | `.kts` |
-| `docs/README.md` | 44 lines | `.md` |
-| `docs/app/README.md` | 199 lines | `.md` |
+| `docs/README.md` | 45 lines | `.md` |
+| `docs/app/README.md` | 201 lines | `.md` |
 | `docs/app/database.md` | 662 lines | `.md` |
 | `docs/app/playback.md` | 123 lines | `.md` |
-| `docs/app/preferences-sync-auth.md` | 224 lines | `.md` |
-| `docs/app/viewmodels.md` | 132 lines | `.md` |
+| `docs/app/preferences-sync-auth.md` | 227 lines | `.md` |
+| `docs/app/viewmodels.md` | 134 lines | `.md` |
 | `docs/build-release.md` | 62 lines | `.md` |
 | `docs/fcast/01-architecture.md` | 67 lines | `.md` |
 | `docs/fcast/02-on-demand-native-lib.md` | 59 lines | `.md` |
-| `docs/fcast/03-discovery-and-connection.md` | 113 lines | `.md` |
-| `docs/fcast/04-playback-and-transport.md` | 152 lines | `.md` |
+| `docs/fcast/03-discovery-and-connection.md` | 116 lines | `.md` |
+| `docs/fcast/04-playback-and-transport.md` | 155 lines | `.md` |
 | `docs/fcast/05-auto-advance.md` | 116 lines | `.md` |
 | `docs/fcast/06-ui.md` | 67 lines | `.md` |
 | `docs/fcast/07-testing-and-troubleshooting.md` | 123 lines | `.md` |
@@ -1323,26 +1337,27 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/recognize_music/02-whitelist-guarantee.md` | 69 lines | `.md` |
 | `docs/recognize_music/03-entry-points-and-ui.md` | 80 lines | `.md` |
 | `docs/recognize_music/README.md` | 73 lines | `.md` |
-| `docs/reference/kotlin-files.md` | 984 lines | `.md` |
-| `docs/reference/non-kotlin-files.md` | 457 lines | `.md` |
-| `docs/reference/resource-index.md` | 318 lines | `.md` |
+| `docs/reference/kotlin-files.md` | 997 lines | `.md` |
+| `docs/reference/non-kotlin-files.md` | 458 lines | `.md` |
+| `docs/reference/resource-index.md` | 319 lines | `.md` |
 | `docs/remote_cipher_config/01-concepts-and-format.md` | 135 lines | `.md` |
 | `docs/remote_cipher_config/02-runtime-store.md` | 94 lines | `.md` |
 | `docs/remote_cipher_config/03-extraction-and-self-heal.md` | 102 lines | `.md` |
 | `docs/remote_cipher_config/04-operations.md` | 131 lines | `.md` |
 | `docs/remote_cipher_config/README.md` | 60 lines | `.md` |
-| `docs/repository-map.md` | 1572 lines | `.md` |
+| `docs/repository-map.md` | 1587 lines | `.md` |
 | `docs/sabr/README.md` | 375 lines | `.md` |
 | `docs/stations/README.md` | 72 lines | `.md` |
 | `docs/status/README.md` | 93 lines | `.md` |
 | `docs/status/jewishstatus-api.md` | 71 lines | `.md` |
 | `docs/status/yidstatus-api.md` | 50 lines | `.md` |
 | `docs/tracking/README.md` | 290 lines | `.md` |
-| `docs/ui/README.md` | 598 lines | `.md` |
+| `docs/ui/README.md` | 601 lines | `.md` |
 | `docs/ui/standards.md` | 427 lines | `.md` |
 | `docs/video_quality/README.md` | 128 lines | `.md` |
 | `docs/watchtime/README.md` | 180 lines | `.md` |
 | `docs/whitelist/README.md` | 238 lines | `.md` |
+| `docs/yidscreen/README.md` | 59 lines | `.md` |
 | `docs/zemer_playlists/README.md` | 94 lines | `.md` |
 | `gradle.properties` | 26 lines | `.properties` |
 | `gradle/libs.versions.toml` | 149 lines | `.toml` |

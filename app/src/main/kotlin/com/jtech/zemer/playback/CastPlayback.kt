@@ -92,4 +92,19 @@ object CastPlayback {
      */
     fun steppedVolume(current: Double, direction: Int, step: Double = VOLUME_STEP): Double =
         (current + direction * step).coerceIn(0.0, 1.0)
+
+    /**
+     * Whether a receiver's arrow keys mean next/previous. FCast has no "next" message to the phone, so a
+     * YidScreen speaker sends its dashboard's Next and Previous as arrow keys. Only it does: on any other
+     * receiver the arrows are the TV remote's own (seeking, showing controls) and must never skip a song.
+     */
+    fun arrowKeysSkip(deviceName: String): Boolean = "(YidScreen)" in deviceName
+
+    /** +1 next, -1 previous, 0 for anything else: another key, a held key's repeats, one the receiver used itself. */
+    fun skipForKey(name: String, released: Boolean, repeat: Boolean, handled: Boolean): Int = when {
+        released || repeat || handled -> 0
+        name == "ArrowRight" -> 1
+        name == "ArrowLeft" -> -1
+        else -> 0
+    }
 }

@@ -1,6 +1,6 @@
 # Non-Kotlin file reference
 
-Every tracked non-Kotlin path outside `docs/` is listed. Text files report line counts; binary files report byte counts; gitlinks are recorded as non-file tracked paths. Total paths: `451`.
+Every tracked non-Kotlin path outside `docs/` is listed. Text files report line counts; binary files report byte counts; gitlinks are recorded as non-file tracked paths. Total paths: `452`.
 
 | Path | Size/status | Type metadata |
 | --- | ---: | --- |
@@ -12,7 +12,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `.github/workflows/ui-audit.yml` | 55 lines | text `.yml` |
 | `.gitignore` | 117 lines | text `[none]` |
 | `.gitmodules` | 3 lines | text `[none]` |
-| `AGENTS.md` | 1275 lines | text `.md` |
+| `AGENTS.md` | 1287 lines | text `.md` |
 | `LICENSE` | 674 lines | text `[none]` |
 | `README.md` | 9 lines | text `.md` |
 | `app/.gitignore` | 1 lines | text `[none]` |
@@ -59,7 +59,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/androidTest/assets/sample-flat.m4a` | 5341038 bytes | binary `.m4a` |
 | `app/src/androidTest/assets/sample-opus.webm` | 5878798 bytes | binary `.webm` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | text `.xml`; XML root `resources` |
-| `app/src/main/AndroidManifest.xml` | 301 lines | text `.xml`; XML root `manifest` |
+| `app/src/main/AndroidManifest.xml` | 313 lines | text `.xml`; XML root `manifest` |
 | `app/src/main/cpp/zemersig/CMakeLists.txt` | 14 lines | text `.txt` |
 | `app/src/main/cpp/zemersig/apk_cert.c` | 100 lines | text `.c` |
 | `app/src/main/cpp/zemersig/apk_cert.h` | 8 lines | text `.h` |
@@ -238,6 +238,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/drawable/warning.xml` | 9 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/drawable/widget_background.xml` | 6 lines | text `.xml`; XML root `shape` |
 | `app/src/main/res/drawable/widget_preview.xml` | 18 lines | text `.xml`; XML root `layer-list` |
+| `app/src/main/res/drawable/wifi.xml` | 9 lines | text `.xml`; XML root `vector` |
 | `app/src/main/res/font/heebo_bold.ttf` | 44304 bytes | binary `.ttf` |
 | `app/src/main/res/font/heebo_extrabold.ttf` | 44528 bytes | binary `.ttf` |
 | `app/src/main/res/layout/widget_loading.xml` | 45 lines | text `.xml`; XML root `LinearLayout` |
@@ -274,7 +275,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/main/res/values/app_name.xml` | 4 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/colors.xml` | 9 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/metrolist_strings.xml` | 680 lines | text `.xml`; XML root `resources` |
-| `app/src/main/res/values/strings.xml` | 481 lines | text `.xml`; XML root `resources` |
+| `app/src/main/res/values/strings.xml` | 505 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/styles.xml` | 26 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/values/values.xml` | 8 lines | text `.xml`; XML root `resources` |
 | `app/src/main/res/xml-v25/shortcuts.xml` | 33 lines | text `.xml`; XML root `shortcuts` |

@@ -297,6 +297,8 @@ import com.jtech.zemer.viewmodels.HomeViewModel
 import com.jtech.zemer.viewmodels.KidZoneViewModel
 import com.jtech.zemer.viewmodels.WhitelistedArtistsViewModel
 import com.jtech.zemer.viewmodels.WhitelistedPodcastsViewModel
+import com.jtech.zemer.yidscreen.YID_SCREEN_ROUTE_PATTERN
+import com.jtech.zemer.yidscreen.YidScreenAddress
 import com.metrolist.innertube.YouTube
 import com.metrolist.innertube.models.SongItem
 import com.metrolist.innertube.models.WatchEndpoint
@@ -2171,6 +2173,17 @@ class MainActivity : ComponentActivity() {
         // shared plain text (or a mailto:/tel: link) parses as an opaque Uri, whose getQueryParameter throws
         val uri = (intent.data ?: intent.extras?.getString(Intent.EXTRA_TEXT)?.toUri())?.takeIf { it.isHierarchical } ?: return
         val coroutineScope = lifecycleScope
+
+        if (uri.scheme == "zemer") {
+            if (uri.host == "pair") {
+                val route = YidScreenAddress.route(uri.getQueryParameter("url"), uri.getQueryParameter("code"))
+                // Replaces an open pairing screen: launchSingleTop would keep showing the previous link's code.
+                navController.navigate(route) { popUpTo(YID_SCREEN_ROUTE_PATTERN) { inclusive = true } }
+                // Used up: a recreated activity would open it again over what the user has typed.
+                intent.data = null
+            }
+            return
+        }
 
         when (val path = uri.pathSegments.firstOrNull()) {
             "playlist" -> uri.getQueryParameter("list")?.let { playlistId ->

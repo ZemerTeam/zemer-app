@@ -94,6 +94,9 @@ clobber the resume position, and a stale `END` would auto-advance mid-switch.
   receivers send instead of an end event.
 - `timeChanged`: updates `remoteTime` + `remoteTimeUpdatedAt`, and `lastProgressSec` only for `time > 0`
   ([05](05-auto-advance.md)). `durationChanged`, `volumeChanged` update their flows.
+- `keyEvent` → `onSkip` (`CastPlayback.skipForKey`): FCast has no "next" message, so a YidScreen speaker sends its
+  Next and Previous as arrow keys. Subscribed on `Connected` only for a device named `(YidScreen)`
+  (`arrowKeysSkip`) - on a TV the arrows are the remote's own and must never skip a song.
 - `mediaEvent(END)` → `onTrackEnded` (auto-advance). `playbackError` always reports `FCast playback
   error: …`, then (if not stale) → `onPlaybackError` (the recovery ladder).
 

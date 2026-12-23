@@ -50,6 +50,9 @@ ui-audit **R27-playpause** fails CI on a raw toggle in UI code.
 - `ACTION_NEXT` skips locally (the transition reloads the receiver).
 - `ACTION_PREV` uses `seekToPreviousMediaItem()` while connected (same reason as above).
 
+Both skips are `MusicService.skipNext()` / `skipPrevious()`, shared with a [YidScreen](../yidscreen/README.md)
+home's buttons.
+
 The widget's **rendering** is cast-aware too: `widgetIsPlaying()` / `updateWidget()` render the
 receiver's state and interpolated clock while connected (the frozen local state would show a "play" icon
 whose tap pauses the audible receiver). Local-player callbacks are silent while casting, so a
