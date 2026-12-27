@@ -87,6 +87,17 @@ class SimpMusicLyricsTest {
         assertEquals(Int.MAX_VALUE, durationDelta(null, 213))
     }
 
+    /** Regression: YouTube's automatic captions uploaded to the catalog were shown as the song's lyrics. */
+    @Test
+    fun `an entry whose text is automatic captions in any body is dropped`() {
+        val captions = "Heat. Heat.\n[Music]\nHeat. Heat.\n[Music]\n[Music]"
+        assertTrue(isCaptionDump(SimpMusicLyricsData(plainLyrics = captions)))
+        assertTrue(isCaptionDump(SimpMusicLyricsData(plainLyrics = "", syncedLyrics = "[00:01.00] [Musik]\n[00:02.00] [Musik]\n[00:03.00] [Musik]")))
+        assertTrue(isCaptionDump(SimpMusicLyricsData(richSyncLyrics = "[00:01.00] <00:01.00>[Music]\n[00:02.00] <00:02.00>[Music]\n[00:03.00] <00:03.00>[Music]")))
+        assertFalse(isCaptionDump(SimpMusicLyricsData(plainLyrics = "[Chorus]\nwords\n[Verse]\nwords\n[Chorus]", syncedLyrics = "")))
+        assertFalse(isCaptionDump(SimpMusicLyricsData()))
+    }
+
     /** A Zemer-vetted entry serves its timings only when the server's synced flag says they were verified. */
     @Test
     fun `a vetted entry serves synced bodies only under the server's synced flag, plain otherwise`() {

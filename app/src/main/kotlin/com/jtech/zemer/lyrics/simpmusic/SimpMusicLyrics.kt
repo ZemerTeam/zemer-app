@@ -7,6 +7,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import kotlin.math.abs
 import com.jtech.zemer.lyrics.LyricsHttp
+import com.jtech.zemer.lyrics.LyricsUtils
 import io.ktor.client.request.get
 import kotlinx.coroutines.CancellationException
 
@@ -33,7 +34,7 @@ object SimpMusicLyrics {
         if (response.status == HttpStatusCode.OK) {
             val apiResponse = response.body<SimpMusicApiResponse>()
             if (apiResponse.success) {
-                apiResponse.data
+                apiResponse.data.filterNot(::isCaptionDump)
             } else {
                 emptyList()
             }
@@ -115,6 +116,10 @@ internal fun entryBody(entry: SimpMusicLyricsData?, synced: Boolean): String? = 
     synced -> firstNonBlankLyrics(entry.richSyncLyrics, entry.syncedLyrics)
     else -> firstNonBlankLyrics(entry.plainLyrics)
 }
+
+/** An [entry] that is YouTube's automatic captions, not lyrics ([LyricsUtils.isCaptionDump]): never served. */
+internal fun isCaptionDump(entry: SimpMusicLyricsData): Boolean =
+    listOfNotNull(entry.plainLyrics, entry.syncedLyrics, entry.richSyncLyrics).any(LyricsUtils::isCaptionDump)
 
 /** Distance in seconds between a track and ours for ranking; unknown durations sort last. */
 internal fun durationDelta(trackDuration: Int?, duration: Int): Int =

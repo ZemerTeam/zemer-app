@@ -119,8 +119,10 @@ download-completion prefetch (`MediaStoreDownloadManager`) call it and none re-i
   and within `IDENTITY_TOLERANCE_SEC` (5 s) of ours (`sameRecording`); anything else is a miss, never plain text —
   an unverifiable entry is never "probably right". Known hole, NOT closable client-side: the catalog is
   community-filled, so a wrong-text upload matching title, artist and duration passes every gate; only Report and
-  the Zemer server's own text remedy it. Prefers `richSyncLyrics` > `syncedLyrics` > `plainLyrics`, and a synced
-  body only within `SYNC_TOLERANCE_SEC` (1 s) — otherwise plain (`syncAllowed`; an unknown duration never syncs).
+  the Zemer server's own text remedy it. An entry that is YouTube's automatic captions (three or more `[Music]` /
+  `[Applause]` tags in any caption language, `LyricsUtils.isCaptionDump`; the server drops them too) is dropped on both
+  paths, and a SimpMusic row cached before this filter is re-resolved (`LyricsEntity.needsFetch`).
+  Prefers `richSyncLyrics` > `syncedLyrics` > `plainLyrics`, and a synced body only within `SYNC_TOLERANCE_SEC` (1 s) — otherwise plain (`syncAllowed`; an unknown duration never syncs).
   Downloads embed only this identity-exact body, through `LyricsUtils.stripWordTags` (plain LRC, never `<mm:ss.xx>`
   word tags; `MediaStoreDownloadManager`).
 * **LrcLib** (`lyrics/lrclib/`): title/artist keyed. `LrcLib.identityMatches` requires title ≥ 0.75 AND artist

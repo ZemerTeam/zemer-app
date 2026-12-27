@@ -113,7 +113,7 @@ fun LyricsScreen(
     // Opening the screen fetches when nothing is cached, and re-resolves a legacy (pre-provider) row once so
     // its provenance becomes known. The decision + policy are LyricsStore's (one path with the service prefetch
     // and Refetch); it skips episodes itself.
-    val needsFetch = LyricsEntity.needsFetch(currentLyrics)
+    val needsFetch = remember(currentLyrics) { LyricsEntity.needsFetch(currentLyrics) }
     LaunchedEffect(mediaMetadata.id, needsFetch) {
         if (needsFetch) {
             delay(500)

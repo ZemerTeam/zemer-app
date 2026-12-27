@@ -8,6 +8,21 @@ import org.junit.Test
 
 class LyricsUtilsTest {
     @Test
+    fun `three caption tags in any of the caption languages are automatic captions`() {
+        for (tag in listOf("[Music]", "[Musik]", "[Música]", "[Müzik]", "[Muzică]", "[μουσική]", "[संगीत]", "[音楽]", "[음악]", "[музыка]", "[МУЗЫКА]", "[מוזיקה]", "[موسيقى]", "[เพลง]", "[âm nhạc]", "[Applause]", "[Aplausos]", "[מחיאות כפיים]", "[تصفيق]", "[تشویق]", "[Vỗ tay]", "[ปรบมือ]", "[Tepuk tangan]", "[background music]")) {
+            assertTrue(tag, LyricsUtils.isCaptionDump("$tag\nwords\n$tag\n$tag"))
+            assertFalse(tag, LyricsUtils.isCaptionDump("$tag\nwords\n$tag"))
+        }
+    }
+
+    @Test
+    fun `section labels, line times and the word itself are not caption tags`() {
+        assertFalse(LyricsUtils.isCaptionDump("[Chorus]\na\n[Verse 1]\nb\n[Bridge]\nc\n[פזמון]\nd\n[Chorus]"))
+        assertFalse(LyricsUtils.isCaptionDump("[00:01.00] music\n[00:02.00] music\n[00:03.00] music\n[00:04.00] music"))
+        assertFalse(LyricsUtils.isCaptionDump("[open\nmusic\nclose]\n[open\nmusic\nclose]\n[open\nmusic\nclose]"))
+    }
+
+    @Test
     fun `plain line-synced lyrics parse with no words`() {
         val lines = LyricsUtils.parseLyrics("[00:01.50] hello there\n[00:03.00] second")
         assertEquals(2, lines.size)

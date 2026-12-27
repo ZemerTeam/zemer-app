@@ -37,6 +37,17 @@ object LyricsUtils {
         return junk * 50 <= text.length
     }
 
+    /** A music / applause tag as YouTube's automatic captions write it, in the languages they mishear our songs as. */
+    private val CAPTION_TAG_REGEX =
+        "\\[[^\\]\\n]*(?:m[uú]si|m[uü]z|музык|μουσικ|מוזיקה|موس|संगीत|เพลง|音楽|음악|âm nh|appla|aplau|כפיים|تصفيق|تشوی|Vỗ|ปรบ|tepuk)[^\\]\\n]*\\]"
+            .toRegex(RegexOption.IGNORE_CASE)
+
+    /**
+     * YouTube's automatic captions uploaded as lyrics ("Heat. Heat. [Music]"): three or more caption tags. Section
+     * labels such as `[Chorus]` are not caption tags. The server drops the same entries with its own `isCaptionDump`.
+     */
+    fun isCaptionDump(text: String): Boolean = CAPTION_TAG_REGEX.findAll(text).take(3).count() == 3
+
     /**
      * The lyrics with any word tags removed and spacing normalised, for places that expose the raw
      * LRC body (the lyrics tag embedded in a download). Line timestamps are kept.
