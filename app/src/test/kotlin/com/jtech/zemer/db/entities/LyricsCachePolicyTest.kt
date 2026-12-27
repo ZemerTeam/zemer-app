@@ -74,6 +74,22 @@ class LyricsCachePolicyTest {
         }
     }
 
+    /** Regression: automatic captions already cached from SimpMusic stayed on screen until a manual Refetch. */
+    @Test
+    fun `cached automatic captions from SimpMusic are replaced once, whatever the chain answers`() {
+        val captions = "[00:01.00] [Music]\n[00:05.00] Heat. Heat.\n[00:09.00] [Music]\n[00:12.00] [Applause]"
+        for (provider in listOf("SimpMusic", "Zemer · simpmusic")) {
+            val row = LyricsEntity("v", captions, provider)
+            assertTrue(provider, LyricsEntity.needsFetch(row))
+            val gone = LyricsEntity.resolved("v", row, LYRICS_NOT_FOUND, null)
+            assertEquals(LyricsEntity("v", LYRICS_NOT_FOUND, null), gone)
+            assertFalse(LyricsEntity.needsFetch(gone))
+            assertEquals(LyricsEntity("v", "real words", "LrcLib"), LyricsEntity.resolved("v", row, "real words", "LrcLib"))
+        }
+        // text the user typed or may have typed, and other providers' answers, are never judged
+        for (provider in listOf("manual", PROVIDER_LEGACY, "LrcLib")) assertFalse(provider, LyricsEntity.needsFetch(LyricsEntity("v", captions, provider)))
+    }
+
     @Test
     fun `not found with nothing cached stores the negative row`() {
         assertEquals(LyricsEntity("v", LYRICS_NOT_FOUND, null), LyricsEntity.resolved("v", null, LYRICS_NOT_FOUND, null))

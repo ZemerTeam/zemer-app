@@ -2,6 +2,7 @@ package com.jtech.zemer.db.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.jtech.zemer.lyrics.LyricsUtils
 
 @Entity(tableName = "lyrics")
 data class LyricsEntity(
@@ -35,10 +36,15 @@ data class LyricsEntity(
          * Whether the provider chain should run for [cached]: nothing cached, or a legacy row (provider
          * null) holding a real body that is re-resolved once so its provenance becomes known. A not-found
          * row is a negative cache and is NOT re-fetched: re-running every provider over the network on
-         * each play of a song without lyrics is exactly what the cache exists to prevent.
+         * each play of a song without lyrics is exactly what the cache exists to prevent. A SimpMusic row that is
+         * YouTube's automatic captions (cached before they were filtered) is replaced by the chain's answer.
          */
         fun needsFetch(cached: LyricsEntity?): Boolean =
-            cached == null || (cached.provider == null && cached.lyrics != LYRICS_NOT_FOUND)
+            cached == null || (cached.provider == null && cached.lyrics != LYRICS_NOT_FOUND) || isCachedCaptionDump(cached)
+
+        /** Only a row SimpMusic answered, directly or through the resolver: manual and legacy text is never judged. */
+        private fun isCachedCaptionDump(cached: LyricsEntity): Boolean =
+            cached.provider?.contains("simpmusic", ignoreCase = true) == true && LyricsUtils.isCaptionDump(cached.lyrics)
 
         /**
          * The row to store after the chain answered [lyrics]/[provider] for a song whose cache held
