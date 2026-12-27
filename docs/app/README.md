@@ -15,8 +15,8 @@
 | BuildConfig fields visible in Gradle | `ARCHITECTURE`, `COMMIT_HASH`, `RUN_NUMBER`, `GOOGLE_TOKEN_EXCHANGE_URL`, `CONTENT_MIRROR_URL`, `ZEMER_LYRICS_BASE_URL` |
 | Room schema directory | `app/schemas` |
 | Native build | Yes (see `build-release.md`) |
-| Tracked app paths | `1183` |
-| Tracked app Kotlin files | `882` (`645` in `src/main`, `233` in `src/test`, `4` in `src/androidTest`) |
+| Tracked app paths | `1184` |
+| Tracked app Kotlin files | `883` (`645` in `src/main`, `234` in `src/test`, `4` in `src/androidTest`) |
 | Tracked app resource paths | `215` |
 | Tracked app asset paths | `0` in `src/main` (`3` test fixtures under `src/androidTest/assets`) |
 | Tracked app Room schema files | `36` |
