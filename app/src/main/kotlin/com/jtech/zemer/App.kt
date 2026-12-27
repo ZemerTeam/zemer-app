@@ -105,6 +105,7 @@ class App : Application(), SingletonImageLoader.Factory {
             // gated by the "Enable debug logging" preference in observeSettingsChanges().
             Timber.plant(LogBufferTree)
         }
+        NativeSig.loadFailure?.let { reportException(it, "signer library, signing=${NativeSig.available}") }
         // Hidden-API exemptions for the Shizuku installer are applied lazily on first use
         // (AppInstaller.ensureHiddenApiBypass) so non-Shizuku users don't pay for it at startup.
 

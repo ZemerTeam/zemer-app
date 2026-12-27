@@ -234,6 +234,9 @@ must not regress:
   resets, the unofficial-copy count.
 - **No key = no header, never a failure.** A build type without its key source gets no native library
   (`ZEMER_SIG_SKIP`) and behaves identically, unsigned; a load or signing failure only drops the header.
+  But the servers refuse an unsigned official build as an unofficial copy, so when the system cannot load the library
+  from the APK (an APK flashed as a system app), `NativeSig.bindTo` loads a private copy of it (`loadCopy`, written
+  afresh to `codeCacheDir` each time) and `App` reports the original error.
 - **The canonical message is byte-exact with the server.** Any change to `SigCanonical` must keep
   `SigCanonicalTest` (7 contract vectors + 400 server-signed URLs) and `SigNativeHostTest` (the C HMAC on the
   host) green; contract changes travel as handoff-doc edits with new vectors.
