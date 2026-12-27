@@ -42,11 +42,11 @@ internal object NativeSig {
             val abis = if (Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS
             val copy = File(context.codeCacheDir, "libzemersig.so")
             if (!copyLibrary(File(context.applicationInfo.sourceDir), abis.asList(), copy)) return // built without a key
-            loadFailure = loadError
             System.load(copy.absolutePath)
             available = true
             ZemerSig.signer = ::hmac
         }.onFailure { loadError?.addSuppressed(it) }
+        loadFailure = loadError
     }
 
     /** Copies the signer for the first of [abis] that [apk] holds to [to] (replaced whole); false when it has none. */
