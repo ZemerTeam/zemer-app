@@ -24,7 +24,7 @@ object RelayDownload {
 
     /** What a download should do with a non-2xx HTTP status. */
     enum class HttpErrorAction {
-        /** Relay 404: the track is genuinely unavailable -> fail fast (no retry), contracted message. */
+        /** Relay 404, or a 403 for the track itself: genuinely unavailable -> fail fast (no retry), contracted message. */
         UNAVAILABLE,
 
         /** Relay 429: the device's daily download cap is used up -> fail fast (no retry). */
@@ -40,9 +40,11 @@ object RelayDownload {
     /**
      * Classify a non-2xx [code] for a download. Only relay URLs ([isRelay]) get the typed handling that
      * mirrors the playback error contract; a DIRECT (googlevideo) error stays GENERIC exactly as before.
+     * [refusal] is the response's `X-Zemer-Refusal`: a 403 that names one refused the request's signature, which a
+     * retry signs afresh (a retired install key falls back to the version key); a 403 without one refused the track.
      */
-    fun classifyHttpError(isRelay: Boolean, code: Int): HttpErrorAction = when {
-        isRelay && code == 404 -> HttpErrorAction.UNAVAILABLE
+    fun classifyHttpError(isRelay: Boolean, code: Int, refusal: String? = null): HttpErrorAction = when {
+        isRelay && (code == 404 || (code == 403 && refusal.isNullOrBlank())) -> HttpErrorAction.UNAVAILABLE
         isRelay && code == 429 -> HttpErrorAction.LIMITED
         isRelay && (code == 502 || code == 503) -> HttpErrorAction.TRANSIENT
         else -> HttpErrorAction.GENERIC

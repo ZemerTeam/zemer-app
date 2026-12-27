@@ -63,11 +63,23 @@ class RelayDownloadTest {
     @Test
     fun `other relay errors are generic`() {
         assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = true, code = 500))
-        assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = true, code = 403))
+    }
+
+    /** Regression: a track the relay refuses (403) was requested four times before the download failed. */
+    @Test
+    fun `a relay 403 for the track fails fast, a refused signature is retried`() {
+        for (none in listOf(null, "", " ")) {
+            assertEquals(RelayDownload.HttpErrorAction.UNAVAILABLE, RelayDownload.classifyHttpError(isRelay = true, code = 403, refusal = none))
+        }
+        for (refusal in listOf("update_required", "clock_skew", "unofficial_copy")) {
+            assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = true, code = 403, refusal = refusal))
+        }
     }
 
     @Test
     fun `non-relay errors are always generic (DIRECT path unchanged)`() {
+        // an expired googlevideo URL: the retry resolves the stream afresh
+        assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = false, code = 403))
         assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = false, code = 404))
         assertEquals(RelayDownload.HttpErrorAction.GENERIC, RelayDownload.classifyHttpError(isRelay = false, code = 502))
     }

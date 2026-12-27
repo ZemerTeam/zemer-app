@@ -1,6 +1,7 @@
 package com.jtech.zemer.playback
 
 import com.jtech.zemer.net.ZemerHeaders.withZemerHeaders
+import com.jtech.zemer.net.ZemerRefusal
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -776,7 +777,7 @@ constructor(
             // overwrite the CANCELLED state, and pin the foreground notification service open forever.
             throw e
         } catch (e: RelayFinalException) {
-            // A relay 404 (unavailable) or 429 (daily cap): a retry gets the same answer. Fail immediately
+            // A relay 404 / 403 (unavailable) or 429 (daily cap): a retry gets the same answer. Fail immediately
             // (no 3x retry) with the relay's message.
             Timber.w("Relay download refused for ${song.id}: ${e.message}")
             updateDownloadState(
@@ -822,7 +823,7 @@ constructor(
         }
     }
 
-    /** A relay /download answer a retry cannot change (404 unavailable, 429 daily cap): the download fails
+    /** A relay /download answer a retry cannot change (404 / 403 unavailable, 429 daily cap): the download fails
      *  fast (no retry) with [message] rather than the generic retry-then-fail path. */
     private class RelayFinalException(message: String) : Exception(message)
 
@@ -1084,7 +1085,7 @@ constructor(
 
         if (!response.isSuccessful) {
             response.close()
-            when (RelayDownload.classifyHttpError(isRelay, responseCode)) {
+            when (RelayDownload.classifyHttpError(isRelay, responseCode, response.header(ZemerRefusal.HEADER))) {
                 // Genuinely unavailable: fail fast (no 3x retry) with the contracted message.
                 RelayDownload.HttpErrorAction.UNAVAILABLE ->
                     throw RelayFinalException(context.getString(R.string.relay_error_unavailable))
