@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jtech.zemer.constants.HistorySource
 import com.jtech.zemer.db.MusicDatabase
+import com.jtech.zemer.extensions.isLoginRefused
 import com.jtech.zemer.utils.filterWhitelisted
 import com.jtech.zemer.utils.reportException
 import com.metrolist.innertube.YouTube
@@ -80,7 +81,7 @@ constructor(
                 }
                 historyPage.value = it.copy(sections = filteredSections)
             }.onFailure {
-                reportException(it)
+                if (!it.isLoginRefused) reportException(it)
             }
         }
     }

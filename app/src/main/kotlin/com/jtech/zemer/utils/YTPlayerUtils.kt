@@ -4,6 +4,7 @@ import android.net.ConnectivityManager
 import androidx.core.net.toUri
 import androidx.media3.common.PlaybackException
 import com.jtech.zemer.constants.AudioQuality
+import com.jtech.zemer.extensions.isLoginRefused
 import com.jtech.zemer.playback.VideoDecoderCaps
 import com.jtech.zemer.playback.VideoQualityLogic
 import com.jtech.zemer.playback.VideoQualityRung
@@ -26,7 +27,6 @@ import com.metrolist.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import com.metrolist.innertube.models.response.PlayerResponse
 import com.metrolist.innertube.utils.ResilientDns
 import com.metrolist.innertube.utils.parseCookieString
-import io.ktor.client.plugins.ClientRequestException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -570,8 +570,7 @@ object YTPlayerUtils {
      * unexpected status) is reported.
      */
     private fun logPlayerRequestFailure(failure: Throwable, client: YouTubeClient) {
-        val unauthorized = (failure as? ClientRequestException)?.response?.status?.value == 401
-        if (unauthorized) {
+        if (failure.isLoginRefused) {
             Timber.tag(TAG).w(failure, "player() request FAILED for %s", client.clientName)
         } else {
             Timber.tag(TAG).e(failure, "player() request FAILED for %s", client.clientName)

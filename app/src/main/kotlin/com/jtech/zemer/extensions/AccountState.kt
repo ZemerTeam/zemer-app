@@ -4,6 +4,8 @@ import android.content.Context
 import com.jtech.zemer.constants.DataSyncIdKey
 import com.jtech.zemer.utils.dataStore
 import com.metrolist.innertube.YouTube
+import io.ktor.client.plugins.ClientRequestException
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -27,3 +29,7 @@ val isPersonalAccountSignedIn: Boolean
 /** Reactive equivalent of [isPersonalAccountSignedIn] for Compose UI. */
 fun Context.isPersonalAccountFlow(): Flow<Boolean> =
     dataStore.data.map { (it[DataSyncIdKey] ?: "").isNotBlank() }
+
+/** YouTube refused the login (401): it expired or was signed out, the user's state and not a bug to report. */
+val Throwable.isLoginRefused: Boolean
+    get() = (this as? ClientRequestException)?.response?.status == HttpStatusCode.Unauthorized
