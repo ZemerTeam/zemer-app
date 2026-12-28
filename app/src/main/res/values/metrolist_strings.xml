@@ -569,6 +569,8 @@
     <string name="about_lead_developers">Lead Developers</string>
     <string name="about_collaborator">Collaborator</string>
     <string name="about_collaborators">Collaborators</string>
+    <string name="about_translators">Translators</string>
+    <string name="about_translator_french">French</string>
     <string name="about_jtechforums">JTechForums</string>
     <string name="about_website">Website</string>
     <string name="about_avatar_cd">%1$s avatar</string>
