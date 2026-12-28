@@ -31,6 +31,11 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
+    <!-- Zemer never uses Bluetooth itself. Some Android 8 phones ask for its state inside the audio device
+         callback ExoPlayer registers, on our playback thread, and crash the app without this permission. -->
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+
     <!-- Shizuku libraries declare minSdk 23/24 variants; safe on our minSdk 26 -->
     <uses-sdk tools:overrideLibrary="rikka.shizuku.api, rikka.shizuku.provider, rikka.shizuku.shared, rikka.shizuku.aidl" />
 
