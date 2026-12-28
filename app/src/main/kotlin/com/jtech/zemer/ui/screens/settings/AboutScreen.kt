@@ -112,6 +112,14 @@ private val collaborators = listOf(
     ),
 )
 
+private val translators = listOf(
+    Contributor(
+        name = "QinFrance",
+        roleRes = R.string.about_translator_french,
+        githubHandle = "QinFrance",
+    ),
+)
+
 private const val ZEMER_TEAM_URL = "https://github.com/ZemerTeam"
 private const val RELEASES_URL = "https://forums.jtechforums.org/t/zemer-official-release/5144"
 private const val DISCUSSION_URL = "https://forums.jtechforums.org/t/zemer-bugs-comments-and-feedback/5160"
@@ -252,6 +260,15 @@ fun AboutScreen(
         // Collaborators.
         SectionTitle(stringResource(R.string.about_collaborators))
         collaborators.forEach { contributor ->
+            ContributorCard(contributor = contributor, onOpen = context::openUrlOrCopy)
+            Spacer(Modifier.height(12.dp))
+        }
+
+        Spacer(Modifier.height(4.dp))
+
+        // Translators.
+        SectionTitle(stringResource(R.string.about_translators))
+        translators.forEach { contributor ->
             ContributorCard(contributor = contributor, onOpen = context::openUrlOrCopy)
             Spacer(Modifier.height(12.dp))
         }
