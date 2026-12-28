@@ -7,7 +7,8 @@ client + models + `LyricsProvider`), `ui/component/Lyrics.kt` (the pane), `ui/co
 
 ## Provider chain (`lyrics/LyricsHelper.kt`)
 Default order (`LyricsProviderRegistry`, user-reorderable in Content settings): `ZemerLyricsProvider` →
-`SimpMusicLyricsProvider` → `LrcLibLyricsProvider` → `YouTubeLyricsProvider`.
+`SimpMusicLyricsProvider` → `LrcLibLyricsProvider` → `YouTubeLyricsProvider`. The YouTube lyrics tab (`next`, then
+`browse`) is asked for without the login: YouTube answers 401 to an expired personal one (`YouTubeLyricsLoginTest`).
 `LyricsHelper.getLyrics` returns `Fetched(lyrics, provider, lineExtras)`; the provider label is part of every
 provider result (`LyricsProvider.getLabeledLyrics` → `LabeledLyrics`), so every path persists the same string in
 `LyricsEntity.provider` (nullable; Room `AutoMigration(35, 36)`). Every fetch-and-persist goes through

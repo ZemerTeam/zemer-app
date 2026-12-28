@@ -1,9 +1,12 @@
 package com.jtech.zemer.statuses
 
+import com.jtech.zemer.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 
 /** JVM coverage of the saved-status record's JSON round-trip (the DataStore persistence format). */
 class StatusDownloadTest {
@@ -18,6 +21,22 @@ class StatusDownloadTest {
     fun `save is offered only for the kinds the gallery can hold`() {
         assertEquals(setOf("video", "image", "text"), SAVEABLE_STATUS_KINDS)
         assertTrue("audio" !in SAVEABLE_STATUS_KINDS) // v41 crash: Save on an audio status threw
+    }
+
+    @Test
+    fun `a save without the storage permission says so and is not reported`() {
+        val denied = MissingStoragePermission()
+        assertEquals(R.string.storage_permission_required, statusSaveMessage(Result.failure<Unit>(denied)))
+        assertFalse(isStatusSaveBug(denied)) // v41 on Android 9 reported a raw FileNotFoundException
+    }
+
+    @Test
+    fun `other save results keep their message, and only real failures are reported`() {
+        assertEquals(R.string.status_saved_toast, statusSaveMessage(Result.success(Unit)))
+        assertEquals(R.string.status_save_failed, statusSaveMessage(Result.failure<Unit>(MissingStatusMedia())))
+        assertEquals(R.string.status_save_failed, statusSaveMessage(Result.failure<Unit>(IOException())))
+        assertFalse(isStatusSaveBug(MissingStatusMedia()))
+        assertTrue(isStatusSaveBug(IOException()))
     }
 
     @Test

@@ -80,8 +80,10 @@ import com.jtech.zemer.constants.BlockVideosKey
 import com.jtech.zemer.extensions.copyToClipboard
 import com.jtech.zemer.extensions.openStatusLink
 import com.jtech.zemer.extensions.toast
+import com.jtech.zemer.statuses.StatusGallery
 import com.jtech.zemer.statuses.StatusTextImage
 import com.jtech.zemer.statuses.linkifyStatusText
+import com.jtech.zemer.statuses.statusSaveMessage
 import androidx.compose.ui.text.style.TextAlign
 import com.jtech.zemer.ui.component.ExpandableStatusCaption
 import com.jtech.zemer.ui.component.StatusCopyButton
@@ -89,6 +91,7 @@ import com.jtech.zemer.ui.component.StatusLoadingIndicator
 import com.jtech.zemer.ui.component.StatusStoryTopOverlay
 import com.jtech.zemer.ui.component.StatusVideoSurface
 import com.jtech.zemer.ui.component.ZemerFab
+import com.jtech.zemer.ui.menu.rememberStoragePermissionGate
 import com.jtech.zemer.ui.utils.ForceLightStatusBarIcons
 import com.jtech.zemer.ui.utils.PauseMusicWhileActive
 import com.jtech.zemer.ui.utils.KeepScreenOn
@@ -458,6 +461,7 @@ fun StoryScreen(
     var saving by remember { mutableStateOf(false) }
     // Download progress (0..1) shown as a ring around the save FAB while a save is in flight.
     var saveProgress by remember { mutableFloatStateOf(0f) }
+    val storageGate = rememberStoragePermissionGate()
 
     // Each creator is a pager page; scrolling between them turns a 3D cube. Only the SETTLED creator gets
     // the live face (media + progress + gestures); neighbors show a lightweight avatar face so the cube has
@@ -761,11 +765,15 @@ fun StoryScreen(
                             val body = savePost.textBody ?: savePost.caption ?: "";
                             { StatusTextImage.render(body, bg, fg) }
                         } else null
-                        scope.launch {
-                            val result = viewModel.saveStatus(savePost, cre, renderText) { p -> saveProgress = p }
-                            saving = false
-                            context.toast(if (result.isSuccess) R.string.status_saved_toast else R.string.status_save_failed)
+                        val save: () -> Unit = {
+                            scope.launch {
+                                val result = viewModel.saveStatus(savePost, cre, renderText) { p -> saveProgress = p }
+                                saving = false
+                                context.toast(statusSaveMessage(result))
+                            }
                         }
+                        // Asks only when this save needs the permission: Android 10+ never does.
+                        if (StatusGallery.canWrite(context)) save() else storageGate(save)
                     },
                 )
                 // Progress ring drawn ON TOP of the FAB (so the FAB + its elevation shadow don't cover it),
