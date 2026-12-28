@@ -3,7 +3,9 @@ package com.jtech.zemer.statuses
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.core.net.toUri
+import com.jtech.zemer.R
 import com.jtech.zemer.utils.reportException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +44,7 @@ class StatusDownloadManager @Inject constructor(
         renderTextBitmap: (() -> Bitmap)? = null,
         onProgress: (Float) -> Unit = {},
     ): Result<StatusDownload> = runCatching {
+        if (!StatusGallery.canWrite(context)) throw MissingStoragePermission()
         val creatorName = creator.displayName
         val baseName = statusDownloadStamp(post.postedAt)
         val uri: Uri = when (post.kind) {
@@ -70,7 +73,7 @@ class StatusDownloadManager @Inject constructor(
             mediaUri = uri.toString(),
             savedAt = System.currentTimeMillis(),
         ).also { store.add(it) }
-    }.onFailure { if (it !is MissingStatusMedia) reportException(it) }
+    }.onFailure { if (isStatusSaveBug(it)) reportException(it) }
 
     /** Delete the saved gallery file and drop the index record. */
     suspend fun remove(download: StatusDownload) {
@@ -140,3 +143,18 @@ val SAVEABLE_STATUS_KINDS = setOf("video", "image", "text")
 
 /** A status whose media path the platform did not send: nothing to save, and nothing to report. */
 internal class MissingStatusMedia : Exception("status media url was null")
+
+/** The user did not grant the storage permission a save needs before Android 10: the viewer says so. */
+internal class MissingStoragePermission : Exception("storage permission not granted")
+
+/** Whether a failed save is worth a report, not a state the user or the platform left it in. */
+internal fun isStatusSaveBug(failure: Throwable): Boolean =
+    failure !is MissingStatusMedia && failure !is MissingStoragePermission
+
+/** The one-line message the viewer shows for a finished save. */
+@StringRes
+internal fun statusSaveMessage(result: Result<*>): Int = when {
+    result.isSuccess -> R.string.status_saved_toast
+    result.exceptionOrNull() is MissingStoragePermission -> R.string.storage_permission_required
+    else -> R.string.status_save_failed
+}

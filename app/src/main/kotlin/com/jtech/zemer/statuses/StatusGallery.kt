@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import com.jtech.zemer.utils.MediaStoreHelper
+import com.jtech.zemer.utils.PermissionHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -30,6 +31,11 @@ object StatusGallery {
 
     private fun moviesDir(creatorName: String) =
         "${Environment.DIRECTORY_MOVIES}/$ZEMER/$STATUS/${sanitizeCreatorForFile(creatorName)}"
+
+    /** False when a save needs the storage permission (before Android 10) and it is not granted. */
+    fun canWrite(context: Context): Boolean =
+        !MediaStoreHelper.needsStoragePermission(Build.VERSION.SDK_INT, video = true, customPath = false) ||
+            PermissionHelper.hasMediaStoreWritePermission(context)
 
     /** Save a downloaded image file under the creator's images folder; [baseName] has no extension. */
     suspend fun saveImage(context: Context, file: File, mime: String, creatorName: String, baseName: String): Uri =
