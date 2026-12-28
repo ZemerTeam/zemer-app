@@ -59,7 +59,7 @@ Every tracked non-Kotlin path outside `docs/` is listed. Text files report line 
 | `app/src/androidTest/assets/sample-flat.m4a` | 5341038 bytes | binary `.m4a` |
 | `app/src/androidTest/assets/sample-opus.webm` | 5878798 bytes | binary `.webm` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | text `.xml`; XML root `resources` |
-| `app/src/main/AndroidManifest.xml` | 301 lines | text `.xml`; XML root `manifest` |
+| `app/src/main/AndroidManifest.xml` | 306 lines | text `.xml`; XML root `manifest` |
 | `app/src/main/cpp/zemersig/CMakeLists.txt` | 14 lines | text `.txt` |
 | `app/src/main/cpp/zemersig/apk_cert.c` | 100 lines | text `.c` |
 | `app/src/main/cpp/zemersig/apk_cert.h` | 8 lines | text `.h` |
