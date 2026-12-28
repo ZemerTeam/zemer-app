@@ -286,15 +286,15 @@ class InnerTube {
         browseId: String? = null,
         params: String? = null,
         continuation: String? = null,
-        setLogin: Boolean = false,
+        setLogin: Boolean = useLoginForBrowse,
     ) = httpClient.post("browse") {
-        ytClient(client, setLogin = setLogin || useLoginForBrowse)
+        ytClient(client, setLogin = setLogin)
         setBody(
             BrowseBody(
                 context = client.toContext(
                     locale,
                     visitorData,
-                    if (setLogin || useLoginForBrowse) dataSyncId else null
+                    if (setLogin) dataSyncId else null
                 ),
                 browseId = browseId,
                 params = params,
@@ -311,11 +311,12 @@ class InnerTube {
         index: Int?,
         params: String?,
         continuation: String? = null,
+        setLogin: Boolean = true,
     ) = httpClient.post("next") {
-        ytClient(client, setLogin = true)
+        ytClient(client, setLogin = setLogin)
         setBody(
             NextBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
+                context = client.toContext(locale, visitorData, if (setLogin) dataSyncId else null),
                 videoId = videoId,
                 playlistId = playlistId,
                 playlistSetVideoId = playlistSetVideoId,
