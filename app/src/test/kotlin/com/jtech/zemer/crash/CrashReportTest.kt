@@ -42,6 +42,9 @@ class CrashReportTest {
         assertEquals("seen key=<redacted> n=<redacted>", CrashScrubber.scrub("seen key=K1 n=2"))
         assertEquals("X-Zemer-Sig: <redacted>", CrashScrubber.scrub("X-Zemer-Sig: v=2;k=40;t=1;n=a;b=c;s=d"))
         assertEquals("Authorization: <redacted>", CrashScrubber.scrub("Authorization: Bearer abc.def"))
+        // The stream resolver's refusal line: whether there was a token is not a secret.
+        val refusal = "Stream validation FAILED for VISIONOS, videoId=_mFn-JLzShc, hasPot=false"
+        assertEquals(refusal, CrashScrubber.scrub(refusal))
     }
 
     @Test
