@@ -17,6 +17,7 @@ import com.jtech.zemer.db.entities.Album
 import com.jtech.zemer.db.entities.Artist
 import com.jtech.zemer.db.entities.LocalItem
 import com.jtech.zemer.db.entities.Song
+import com.jtech.zemer.extensions.isLoginRefused
 import com.jtech.zemer.extensions.toEnum
 import com.jtech.zemer.models.toMediaMetadata
 import com.jtech.zemer.playback.queues.Queue
@@ -52,7 +53,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import io.ktor.client.plugins.ClientRequestException
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -967,8 +967,7 @@ class HomeViewModel @Inject constructor(
                                 accountName.value = info.name
                                 accountImageUrl.value = info.thumbnailUrl
                             }.onFailure {
-                                val signedOut = it is YouTube.NotSignedInException ||
-                                    (it as? ClientRequestException)?.response?.status?.value == 401
+                                val signedOut = it is YouTube.NotSignedInException || it.isLoginRefused
                                 if (!signedOut) reportException(it)
                             }
                         } else {
