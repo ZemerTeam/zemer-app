@@ -635,6 +635,9 @@ config are in `docs/status/`. The feature is **fail-soft and isolated**; the rul
   `MediaStoreHelper.deleteFromMediaStore`), never `MediaStoreDownloadManager`. The FAB uses a
   drawable-painter icon, never the Material download icon (keeps the download-unification ratchets
   green). `StatusDownloadManager` runs fetch → save → index off the main thread, fail-soft.
+- **Before Android 10 a save needs the storage permission** (`StatusGallery.canWrite`): the FAB asks through the
+  shared `rememberStoragePermissionGate`; refused, nothing is fetched or reported and the toast reads "Storage
+  permission required" (`statusSaveMessage`). Android 10+ never asks for a status save.
 - **No Room migration**: the index is `StatusDownloadsStore`, a JSON array in DataStore (records
   `{id, kind, creatorId, creatorName, creatorAvatar, postedAt, caption, textBody, mediaUri, savedAt}`).
   Pure naming/index/view logic (`StatusDownloadNaming`, `StatusDownload`, `StatusDownloadsView`) is
