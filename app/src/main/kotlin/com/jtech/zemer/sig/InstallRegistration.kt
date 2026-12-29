@@ -11,8 +11,10 @@ import timber.log.Timber
 
 /**
  * Gives this install its own signing key ([ZemerSig.install]): the stored one when it was issued for this build,
- * else one registration with the content server, at most once per app start. Until then, and whenever any step
- * fails (no network, 403 / 429 / 503, an unreadable store), requests keep the version key. Never throws.
+ * else a registration with the content server at app start. Until then, and whenever any step fails (no network,
+ * 403 / 429 / 503, an unreadable store), requests keep the version key. Never throws. A registration that got no
+ * answer is tried again in the same run once a Zemer server answers another request ([onServerAnswer]), as
+ * [RegistrationRetry] allows; a refused one waits for the next start.
  *
  * Self-heals a retired key ([onRefused]): a request signed with the install key and refused `update_required`
  * drops the key (requests go back to the version key at once) and deletes the stored copy, then registers again at
@@ -29,6 +31,10 @@ object InstallRegistration {
     private var appContext: Context? = null
     private var lastRetryAt: Long? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** Swappable for tests. */
+    @Volatile
+    internal var retry = RegistrationRetry()
 
     suspend fun ensure(context: Context) {
         if (ZemerSig.signer == null || attempted) return // a build without a version key cannot register
@@ -52,9 +58,20 @@ object InstallRegistration {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            retry.failed(e, nowMs())
             Timber.w("InstallRegistration: registration failed (%s); keeping the version key", e.javaClass.simpleName)
         }
     }
+
+    /** A Zemer server answered a request, so the network works: makes the next registration attempt when one is due. */
+    fun onServerAnswer() {
+        if (!retry.pending || !retry.take(nowMs())) return
+        val context = appContext ?: return
+        scope.launch { register(InstallKeyStore(context)) }
+    }
+
+    /** Monotonic, so a clock corrected after boot neither rushes nor holds back an attempt. */
+    private fun nowMs() = System.nanoTime() / 1_000_000
 
     /** A Zemer server refused a request with [error]; [sentSignature] is the `X-Zemer-Sig` that request carried. */
     fun onRefused(sentSignature: String?, error: String, now: Long = System.currentTimeMillis()) {

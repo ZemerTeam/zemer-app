@@ -15,8 +15,8 @@
 | BuildConfig fields visible in Gradle | `ARCHITECTURE`, `COMMIT_HASH`, `RUN_NUMBER`, `GOOGLE_TOKEN_EXCHANGE_URL`, `CONTENT_MIRROR_URL`, `ZEMER_LYRICS_BASE_URL` |
 | Room schema directory | `app/schemas` |
 | Native build | Yes (see `build-release.md`) |
-| Tracked app paths | `1187` |
-| Tracked app Kotlin files | `886` (`645` in `src/main`, `237` in `src/test`, `4` in `src/androidTest`) |
+| Tracked app paths | `1189` |
+| Tracked app Kotlin files | `888` (`646` in `src/main`, `238` in `src/test`, `4` in `src/androidTest`) |
 | Tracked app resource paths | `215` |
 | Tracked app asset paths | `0` in `src/main` (`3` test fixtures under `src/androidTest/assets`) |
 | Tracked app Room schema files | `36` |
@@ -80,7 +80,7 @@
 | `com.jtech.zemer.recognition.shazam` | 2 |
 | `com.jtech.zemer.repositories` | 1 |
 | `com.jtech.zemer.search` | 10 |
-| `com.jtech.zemer.sig` | 6 |
+| `com.jtech.zemer.sig` | 7 |
 | `com.jtech.zemer.stats` | 1 |
 | `com.jtech.zemer.statuses` | 14 |
 | `com.jtech.zemer.sync` | 5 |
@@ -148,7 +148,7 @@
 | `com/jtech/zemer/recognition/shazam` | 2 |
 | `com/jtech/zemer/repositories` | 1 |
 | `com/jtech/zemer/search` | 10 |
-| `com/jtech/zemer/sig` | 6 |
+| `com/jtech/zemer/sig` | 7 |
 | `com/jtech/zemer/stats` | 1 |
 | `com/jtech/zemer/statuses` | 14 |
 | `com/jtech/zemer/sync` | 5 |

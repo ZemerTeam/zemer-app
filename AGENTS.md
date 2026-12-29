@@ -211,9 +211,12 @@ must not regress:
   `InstallKeyStore`): `POST content.zemer.io/install` (empty body, always the VERSION key) returns `{id, key}`; the id
   (`i<versionCode>.`, debug `id<versionCode>.`) names the build it was issued for, and a different build registers
   again. Stored AES-GCM-encrypted under a non-exportable Android Keystore key in `noBackupFilesDir`; never logged,
-  never sent (only the HMAC uses it). Registration runs at most once per app start; until it succeeds, and whenever
-  the stored key is missing or unreadable, requests keep the version key (403 / 429 / 503 are retried on a later
-  start). Version 1 signatures and `/install` itself always use the version key. No attestation of any kind.
+  never sent (only the HMAC uses it). Registration runs at app start; until it succeeds, and whenever the stored key
+  is missing or unreadable, requests keep the version key. An attempt that got NO answer is made again in the same run
+  when a Zemer server answers another request (`onServerAnswer`, so never while offline), at the pace agreed with the
+  server (`RegistrationRetry`: 30 s, 2 min, 10 min, then hourly; six attempts, three timed-out ones); 403 / 429 / 503
+  and a failed certificate check wait for a later start. Version 1 signatures and `/install` itself always use the
+  version key. No attestation of any kind.
   **A retired install key self-heals, never locks out** (`InstallRegistration.onRefused`, fed by the same hook on
   both clients): a 403 `update_required` on a request whose `X-Zemer-Sig` `k=` is the install id drops the key
   (requests go back to the version key at once), deletes the stored copy and registers again at most once an hour.
