@@ -376,6 +376,7 @@ Every entry is the ONE implementation; files are under `ui/component/` unless st
 - **Text share:** `context.shareText(url)` (`extensions/ContextExt.kt`); `Tracker.action(SHARE, …)` + `onDismiss()` stay at the call site; file/stream shares keep their own builder. Ratchet `R19-share` (lyric-image share in `component/Lyrics.kt` excluded).
 - **Clipboard:** `context.copyToClipboard(label, text, confirmationRes = R.string.copied)` (also toasts; `text` is a `CharSequence`). Ratchet `R20-clipboard`.
 - **External link:** `context.openUrlOrCopy(url)` (`extensions/ContextExt.kt`) over `LocalUriHandler.openUri`, which throws `ActivityNotFoundException` on the many filtered phones with no browser; with no handler (or a broken one the system throws on) it copies the link and says so. User-content links in statuses keep `openStatusLink`. Ratchet `R28-openuri`.
+- **System pickers:** `context.launchPicker(launcher, input)` (`extensions/ContextExt.kt`) for every file, folder and image picker: a bare `launcher.launch(...)` crashes on the phones that have no picker. Ratchet `R29-picker`.
 - **Toast:** `context.toast(resId | text, long = false)` from any `Context`. Ratchet `R21-toast`.
 - **Keep the screen on:** `KeepScreenOn()` (`ui/utils/KeepScreenOn.kt`) while a screen is shown: the lyrics view and both status viewers (live and saved). Never set the window flag by hand.
 - **Play/pause:** `PlayerConnection.playPause()` (cast-aware) over a raw `player.togglePlayPause()` in UI code, which resumes LOCAL audio while casting. Ratchet `R27-playpause`.
@@ -392,7 +393,7 @@ Every entry is the ONE implementation; files are under `ui/component/` unless st
 
 **Loading skeletons must match the content that replaces them, and never render on another tab.** The Home content tabs share one `LazyColumn`, and the Home shimmer is music-shaped and driven by music-VM state, so `shouldShowShimmer` **must** stay gated on `homeTab == HomeContentTab.MUSIC` (kept on one line) - else a never-resolving skeleton paints on Radio/Podcasts/Videos. Ratchet `R22-home-shimmer` (a positive assertion).
 
-Enforcement lives in `scripts/ui-audit.sh` (see the rule list at the top of that file; R13 and R23-R28 are described inline beside their greps) + `docs/ui/standards.md`;
+Enforcement lives in `scripts/ui-audit.sh` (see the rule list at the top of that file; R13 and R23-R29 are described inline beside their greps) + `docs/ui/standards.md`;
 when you add a new shared helper with a greppable anti-pattern, add a ratchet rule there in the same pass.
 
 ### The home tab (telemetry-ranked rows; zero-InnerTube for content)
@@ -1283,4 +1284,4 @@ repo (the maintainers' handoff-docs folder).
 
 - **Build both** `:app:assembleDebug` and `:app:assembleRelease` (release catches R8/shrink breakage).
 - **Streaming / cipher / poToken changes** must be proven with the `tests/` harness against the live CDN (HTTP 206 / whole-song drain), and ideally confirmed on-device via the `YTPlayerUtils` logcat (`Playback: client=…, itag=…`).
-- **UI changes** must comply with `docs/ui/standards.md` (the UI rulebook - Material 3 standard, design tokens, shared `Dialog.kt` dialogs, shared grouped-list components `Material3SettingsGroup`/`Material3MenuItem` per section 11) and stay 100% D-pad navigable - any new row/list component must carry the `.focusable()` + focus-border treatment, since upstream (Metrolist) rows omit it. Update the doc when a rule changes. Run `bash scripts/ui-audit.sh` - it checks sections 5, 7, 8, 11 and the R12-R28 rules (listed in `scripts/ui-audit.sh`) (no *new* hardcoded user-facing strings, raw `AlertDialog`s, raw font sizes, hardcoded hex colors, or raw `ListItem(` action rows under `ui/menu/`; strings and dialogs are baselined at zero, menus build from `Material3MenuGroup`).
+- **UI changes** must comply with `docs/ui/standards.md` (the UI rulebook - Material 3 standard, design tokens, shared `Dialog.kt` dialogs, shared grouped-list components `Material3SettingsGroup`/`Material3MenuItem` per section 11) and stay 100% D-pad navigable - any new row/list component must carry the `.focusable()` + focus-border treatment, since upstream (Metrolist) rows omit it. Update the doc when a rule changes. Run `bash scripts/ui-audit.sh` - it checks sections 5, 7, 8, 11 and the R12-R29 rules (listed in `scripts/ui-audit.sh`) (no *new* hardcoded user-facing strings, raw `AlertDialog`s, raw font sizes, hardcoded hex colors, or raw `ListItem(` action rows under `ui/menu/`; strings and dialogs are baselined at zero, menus build from `Material3MenuGroup`).
