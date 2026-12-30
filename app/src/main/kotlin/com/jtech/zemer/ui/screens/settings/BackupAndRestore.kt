@@ -35,6 +35,7 @@ import com.jtech.zemer.ui.component.RequestInitialDpadFocus
 import com.jtech.zemer.LocalPlayerAwareWindowInsets
 import com.jtech.zemer.R
 import com.jtech.zemer.db.entities.Song
+import com.jtech.zemer.extensions.launchPicker
 import com.jtech.zemer.ui.component.AppBarTitle
 import com.jtech.zemer.ui.component.BackNavigationIcon
 import com.jtech.zemer.ui.component.PreferenceEntry
@@ -124,7 +125,8 @@ fun BackupAndRestore(
                         icon = { Icon(painterResource(R.drawable.backup), null) },
                         onClick = {
                             val formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
-                            backupLauncher.launch(
+                            context.launchPicker(
+                                backupLauncher,
                                 "${context.getString(R.string.app_name)}_${
                                     LocalDateTime.now().format(formatter)
                                 }.backup"
@@ -138,7 +140,7 @@ fun BackupAndRestore(
                         title = { Text(stringResource(R.string.action_restore)) },
                         icon = { Icon(painterResource(R.drawable.restore), null) },
                         onClick = {
-                            restoreLauncher.launch(arrayOf("application/octet-stream"))
+                            context.launchPicker(restoreLauncher, arrayOf("application/octet-stream"))
                         },
                     )
                 },
@@ -147,7 +149,7 @@ fun BackupAndRestore(
                         title = {Text(stringResource(R.string.import_online))},
                         icon = { Icon(painterResource(R.drawable.playlist_add), null) },
                         onClick = {
-                            importM3uLauncherOnline.launch(arrayOf("audio/*"))
+                            context.launchPicker(importM3uLauncherOnline, arrayOf("audio/*"))
                         }
                     )
                 },
@@ -156,7 +158,7 @@ fun BackupAndRestore(
                         title = { Text(stringResource(R.string.import_csv)) },
                         icon = { Icon(painterResource(R.drawable.playlist_add), null) },
                         onClick = {
-                            importPlaylistFromCsv.launch(arrayOf("text/csv", "text/comma-separated-values", "application/csv", "text/plain"))
+                            context.launchPicker(importPlaylistFromCsv, arrayOf("text/csv", "text/comma-separated-values", "application/csv", "text/plain"))
                         }
                     )
                 },

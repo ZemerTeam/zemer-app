@@ -49,6 +49,7 @@ import com.jtech.zemer.R
 import com.jtech.zemer.constants.CustomDownloadPathKey
 import com.jtech.zemer.constants.MaxImageCacheSizeKey
 import com.jtech.zemer.constants.MaxSongCacheSizeKey
+import com.jtech.zemer.extensions.launchPicker
 import com.jtech.zemer.extensions.tryOrNull
 import com.jtech.zemer.ui.component.ActionPromptDialog
 import com.jtech.zemer.ui.component.AppBarTitle
@@ -209,7 +210,7 @@ fun StorageSettings(
                             R.string.custom_download_path_summary,
                             resolvedDownloadPath
                         ),
-                        onClick = { downloadPickerLauncher.launch(null) }
+                        onClick = { context.launchPicker(downloadPickerLauncher, null) }
                     )
                 }
                 add {

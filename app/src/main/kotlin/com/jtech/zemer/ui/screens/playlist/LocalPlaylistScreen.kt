@@ -104,6 +104,7 @@ import com.jtech.zemer.constants.ThumbnailCornerRadius
 import com.jtech.zemer.db.entities.Playlist
 import com.jtech.zemer.db.entities.PlaylistSong
 import com.jtech.zemer.extensions.isPersonalAccountSignedIn
+import com.jtech.zemer.extensions.launchPicker
 import com.jtech.zemer.extensions.move
 import com.jtech.zemer.extensions.toMediaItem
 import com.jtech.zemer.playback.queues.ListQueue
@@ -905,7 +906,8 @@ fun LocalPlaylistHeader(
                 onDismiss = { showEditNoteDialog = false },
                 onConfirm = {
                     showEditNoteDialog = false
-                    pickLauncher.launch(
+                    context.launchPicker(
+                        pickLauncher,
                         PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly)
                     )
                 },
@@ -971,7 +973,8 @@ fun LocalPlaylistHeader(
                                             {
                                                 CustomThumbnailMenu(
                                                     onEdit = {
-                                                        pickLauncher.launch(
+                                                        context.launchPicker(
+                                                            pickLauncher,
                                                             PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly)
                                                         )
                                                     },
@@ -1049,7 +1052,8 @@ fun LocalPlaylistHeader(
                                             {
                                                 CustomThumbnailMenu(
                                                     onEdit = {
-                                                        pickLauncher.launch(
+                                                        context.launchPicker(
+                                                            pickLauncher,
                                                             PickVisualMediaRequest(mediaType = ActivityResultContracts.PickVisualMedia.ImageOnly)
                                                         )
                                                     },

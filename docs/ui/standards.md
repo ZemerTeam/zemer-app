@@ -58,6 +58,9 @@ baselines those gaps (`scripts/ui-audit-baseline.tsv`) and ratchets them down.
 - **Toast through the one helper.** `context.toast(resId | text, long = false)`
   (`extensions/ContextExt.kt`) over a hand-rolled `Toast.makeText(...).show()`. Enforced by `R21-toast`
   (baseline 0).
+- **System pickers through the one helper.** `context.launchPicker(launcher, input)`
+  (`extensions/ContextExt.kt`) over a bare `launcher.launch(...)`, which crashes on a phone with no file,
+  folder or image picker. Enforced by `R29-picker` (baseline 0).
 - **Play/pause through `PlayerConnection.playPause()`.** A raw `player.togglePlayPause()` in UI code
   drives the LOCAL player, so while casting it resumes local audio on top of the cast. Enforced by
   `R27-playpause` (baseline 0).

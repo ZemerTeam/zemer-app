@@ -8,6 +8,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.StringRes
 import com.jtech.zemer.R
 import com.jtech.zemer.constants.InnerTubeCookieKey
@@ -102,6 +103,14 @@ fun Context.openUrlOrCopy(url: String) {
 fun Context.openSettingsScreen(vararg intents: Intent) {
     val opened = startFirst(intents.asList()) { startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     if (!opened) toast(R.string.settings_screen_unavailable)
+}
+
+/**
+ * Open a system file, folder or image picker. Flip phones and stripped ROMs have none, and launching a missing one
+ * throws ActivityNotFoundException; say so instead of crashing.
+ */
+fun <I> Context.launchPicker(picker: ActivityResultLauncher<I>, input: I) {
+    if (!startFirst(listOf(input)) { picker.launch(it) }) toast(R.string.file_picker_unavailable)
 }
 
 /** Starts the first of [candidates] that [start] does not throw on; false when every one throws. */
