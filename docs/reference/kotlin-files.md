@@ -264,7 +264,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/jtech/zemer/search/ZemerStationsModels.kt` | 209 | `com.jtech.zemer.search` | no | 1 | 64 | kotlinx.serialization |
 | `app/src/main/kotlin/com/jtech/zemer/sig/InstallCredential.kt` | 35 | `com.jtech.zemer.sig` | no | 3 | 13 | java.util, kotlinx.serialization |
 | `app/src/main/kotlin/com/jtech/zemer/sig/InstallKeyStore.kt` | 61 | `com.jtech.zemer.sig` | no | 10 | 18 | android.content, android.security, android.util, java.io, java.security, javax.crypto |
-| `app/src/main/kotlin/com/jtech/zemer/sig/InstallRegistration.kt` | 101 | `com.jtech.zemer.sig` | no | 8 | 23 | android.content, kotlinx.coroutines, timber.log |
+| `app/src/main/kotlin/com/jtech/zemer/sig/InstallRegistration.kt` | 102 | `com.jtech.zemer.sig` | no | 8 | 23 | android.content, kotlinx.coroutines, timber.log |
 | `app/src/main/kotlin/com/jtech/zemer/sig/NativeSig.kt` | 84 | `com.jtech.zemer.sig` | no | 6 | 17 | android.annotation, android.content, android.os, java.io, java.util |
 | `app/src/main/kotlin/com/jtech/zemer/sig/RegistrationRetry.kt` | 50 | `com.jtech.zemer.sig` | no | 5 | 13 | io.ktor, java.net |
 | `app/src/main/kotlin/com/jtech/zemer/sig/SigCanonical.kt` | 93 | `com.jtech.zemer.sig` | no | 1 | 20 | java.io |

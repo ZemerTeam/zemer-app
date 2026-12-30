@@ -18,7 +18,8 @@ import timber.log.Timber
  *
  * Self-heals a retired key ([onRefused]): a request signed with the install key and refused `update_required`
  * drops the key (requests go back to the version key at once) and deletes the stored copy, then registers again at
- * most once per [RETRY_MS]. A refusal of the version key itself is a real retirement and is left as it is.
+ * most once per [RETRY_MS] (one that got no answer follows [RegistrationRetry] too). A refusal of the version key
+ * itself is a real retirement and is left as it is.
  */
 object InstallRegistration {
     const val KEY_REFUSED = "update_required"

@@ -219,7 +219,8 @@ must not regress:
   version key. No attestation of any kind.
   **A retired install key self-heals, never locks out** (`InstallRegistration.onRefused`, fed by the same hook on
   both clients): a 403 `update_required` on a request whose `X-Zemer-Sig` `k=` is the install id drops the key
-  (requests go back to the version key at once), deletes the stored copy and registers again at most once an hour.
+  (requests go back to the version key at once), deletes the stored copy and registers again at most once an hour
+  (a registration that got no answer then follows the same retry pace).
   A refusal of the VERSION key is a real retirement and is left alone; `bad signature` (a body mismatch) never
   drops the key. So the servers can retire an install key without an app update.
 - **An unofficial copy is told so, for one launch only** (`net/UnofficialCopy`, fed by the same hook): a 403 whose
