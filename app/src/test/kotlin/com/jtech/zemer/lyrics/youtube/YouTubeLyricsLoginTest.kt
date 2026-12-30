@@ -1,5 +1,6 @@
 package com.jtech.zemer.lyrics.youtube
 
+import com.jtech.zemer.lyrics.LyricsUnavailableException
 import com.metrolist.innertube.InnerTube
 import com.metrolist.innertube.YouTube
 import com.metrolist.innertube.models.WatchEndpoint
@@ -21,6 +22,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -46,6 +48,7 @@ class YouTubeLyricsLoginTest {
                     requests += request to sent
                     val answer = when {
                         request.url.encodedPath.endsWith("browse") -> LYRICS
+                        "gone" in sent -> NO_QUEUE
                         "autoplay" in sent -> next(contents = "")
                         else -> next(contents = AUTOMIX)
                     }
@@ -93,7 +96,21 @@ class YouTubeLyricsLoginTest {
         }
     }
 
+    /** A crash report (NullPointerException in next): the lyrics lookup must read it as "no lyrics", which is not reported. */
+    @Test
+    fun `a video YouTube no longer has is no lyrics, and a failed queue`() = runBlocking {
+        assertSame(LyricsUnavailableException, YouTubeLyricsProvider.getLyrics("gone", "", "", 0, null).exceptionOrNull())
+        assertTrue(YouTube.next(WatchEndpoint(videoId = "gone")).exceptionOrNull() is YouTube.NoQueueException)
+    }
+
     private companion object {
+        /** YouTube's live answer for an unknown video id (2026-12-30): a queue without content, tabs without endpoints. */
+        const val NO_QUEUE = """{"contents":{"singleColumnMusicWatchNextResultsRenderer":{"tabbedRenderer":
+            {"watchNextTabbedResultsRenderer":{"tabs":[
+            {"tabRenderer":{"title":"Up next","content":{"musicQueueRenderer":{"hack":true,"musicQueueConfig":{},
+            "header":{"musicQueueHeaderRenderer":{"title":{"runs":[{"text":"Playing from"}]}}}}}}},
+            {"tabRenderer":{"title":"Lyrics","unselectable":true}}]}}}}}"""
+
         const val AUTOMIX = """{"automixPreviewVideoRenderer":{"content":{"automixPlaylistVideoRenderer":
             {"navigationEndpoint":{"watchPlaylistEndpoint":{"playlistId":"autoplay"}}}}}}"""
 

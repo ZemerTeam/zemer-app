@@ -658,6 +658,7 @@ object YouTube {
         )
     }
 
+    /** Fails with [NoQueueException] when YouTube answers without a queue (a video it no longer has). */
     suspend fun next(endpoint: WatchEndpoint, continuation: String? = null, setLogin: Boolean = true): Result<NextResult> = runCatching {
         val response = innerTube.next(
             WEB_REMIX,
@@ -671,7 +672,8 @@ object YouTube {
         val playlistPanelRenderer = response.continuationContents?.playlistPanelContinuation
             ?: response.contents.singleColumnMusicWatchNextResultsRenderer?.tabbedRenderer
                 ?.watchNextTabbedResultsRenderer?.tabs?.get(0)?.tabRenderer?.content?.musicQueueRenderer
-                ?.content?.playlistPanelRenderer!!
+                ?.content?.playlistPanelRenderer
+            ?: throw NoQueueException()
         val title = response.contents.singleColumnMusicWatchNextResultsRenderer?.tabbedRenderer
             ?.watchNextTabbedResultsRenderer?.tabs?.get(0)?.tabRenderer?.content?.musicQueueRenderer
             ?.header?.musicQueueHeaderRenderer?.subtitle?.runs?.firstOrNull()?.text
@@ -720,6 +722,8 @@ object YouTube {
             counterparts = counterparts,
         )
     }
+
+    class NoQueueException : Exception("YouTube answered without a queue")
 
     /** Lyrics are the same for everyone, so the login is never sent: an expired one is answered 401. */
     suspend fun lyrics(endpoint: BrowseEndpoint): Result<String?> = runCatching {

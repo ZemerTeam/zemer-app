@@ -22,7 +22,8 @@ object YouTubeLyricsProvider : LyricsProvider {
     ): Result<String> =
         runCatching {
             // Without the login, like YouTube.lyrics: an expired one is answered 401.
-            val nextResult = YouTube.next(WatchEndpoint(videoId = id), setLogin = false).getOrThrow()
+            val nextResult = YouTube.next(WatchEndpoint(videoId = id), setLogin = false)
+                .getOrElse { throw if (it is YouTube.NoQueueException) LyricsUnavailableException else it }
             YouTube
                 .lyrics(
                     endpoint = nextResult.lyricsEndpoint
