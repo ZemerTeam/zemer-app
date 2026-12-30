@@ -17,6 +17,7 @@ import com.jtech.zemer.utils.EnvironmentPaths.toStorageRoot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.Closeable
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -58,11 +59,18 @@ class MediaStoreHelper(private val context: Context) {
         )
 
         /**
-         * Whether a download can be saved. A MediaStore save on API 29+ goes to the primary shared volume, which
-         * some devices lack or have unmounted; an audio download to a custom folder does not use it.
+         * Whether a download can be saved. A MediaStore save goes to the primary shared volume, which some
+         * devices lack or have unmounted; an audio download to a custom folder does not use it.
          */
         internal fun canSaveDownload(primaryVolumePresent: Boolean, video: Boolean, customPath: Boolean): Boolean =
             primaryVolumePresent || (customPath && !video)
+
+        /**
+         * Whether MediaProvider has attached the volume [query] reads. If not, the query returns null before
+         * Android 10 and throws "Volume external_primary not found" since. Any other failure says nothing about it.
+         */
+        internal fun volumeAttached(query: () -> Closeable?): Boolean =
+            runCatching(query).fold({ it?.close(); it != null }, { it !is IllegalArgumentException })
 
         /**
          * Whether a save needs the storage permission: before Android 10 a MediaStore save writes a path in
@@ -74,25 +82,23 @@ class MediaStoreHelper(private val context: Context) {
 
     private val customDownloadPathKey = CustomDownloadPathKey
 
+    /** Some devices list the primary volume before MediaProvider has attached it, so it is also queried. */
     private fun primaryVolumePresent(): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q ||
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            volumeAttached { queryNothing(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI) }
+        } else {
             MediaStore.VOLUME_EXTERNAL_PRIMARY in MediaStore.getExternalVolumeNames(context) &&
-            primaryVolumeQueryable()
+                volumeAttached { queryNothing(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)) }
+        }
 
-    /**
-     * Some devices list the primary volume before MediaProvider has attached it, and every query on it then throws
-     * "Volume external_primary not found". A query that matches nothing tells them apart.
-     */
-    private fun primaryVolumeQueryable(): Boolean =
-        runCatching {
-            context.contentResolver.query(
-                MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
-                arrayOf(MediaStore.Audio.Media._ID),
-                "${MediaStore.Audio.Media._ID} = -1",
-                null,
-                null,
-            )?.close()
-        }.exceptionOrNull() !is IllegalArgumentException
+    private fun queryNothing(collection: Uri) =
+        context.contentResolver.query(
+            collection,
+            arrayOf(MediaStore.Audio.Media._ID),
+            "${MediaStore.Audio.Media._ID} = -1",
+            null,
+            null,
+        )
 
     /** [canSaveDownload] for this device. Reads a preference: call off the main thread. */
     fun canSaveDownload(video: Boolean): Boolean =
