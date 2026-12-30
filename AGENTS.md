@@ -1146,7 +1146,7 @@ detail: `docs/ui/standards.md §12`. Rules:
   MediaStore save; only an audio download to a custom folder does not) fails at once when that volume is
   missing or unmounted (`MediaStoreHelper.canSaveDownload`, warn-logged, nothing fetched); a device state, not a bug.
   The check is a query that matches nothing (`volumeAttached`), since some devices list the volume before MediaProvider
-  attaches it: "Volume ... not found" means missing, and so does a null cursor, the only sign before Android 10.
+  attaches it: "Volume ... not found" means missing, and before Android 10 a null cursor does (the only sign there).
   So does a MediaStore save before Android 10 without the storage permission (`missingStoragePermission`; the row
   reads "Storage permission required"). Every menu's Download and Retry ask for the permission first
   (`downloadMenuItem`'s required `storageGate`, `rememberStoragePermissionGate`) and run whatever the answer, so the

@@ -24,20 +24,24 @@ class MediaStoreHelperTest {
     @Test
     fun `a volume is attached when a query on it answers`() {
         var closed = false
-        assertTrue(MediaStoreHelper.volumeAttached { Closeable { closed = true } })
+        assertTrue(MediaStoreHelper.volumeAttached(sdk = 28) { Closeable { closed = true } })
         assertTrue(closed)
     }
 
     @Test
     fun `a volume is not attached when a query on it finds no volume`() {
-        // before Android 10 the query returns null, since then it throws "Volume external_primary not found"
-        assertFalse(MediaStoreHelper.volumeAttached { null })
-        assertFalse(MediaStoreHelper.volumeAttached { throw IllegalArgumentException("Volume external_primary not found") })
+        assertFalse(MediaStoreHelper.volumeAttached(sdk = 28) { null })
+        assertFalse(
+            MediaStoreHelper.volumeAttached(sdk = 29) {
+                throw IllegalArgumentException("Volume external_primary not found")
+            },
+        )
     }
 
     @Test
     fun `any other query failure does not count as a missing volume`() {
-        assertTrue(MediaStoreHelper.volumeAttached { throw SecurityException("Permission Denial") })
+        assertTrue(MediaStoreHelper.volumeAttached(sdk = 28) { throw SecurityException("Permission Denial") })
+        assertTrue(MediaStoreHelper.volumeAttached(sdk = 29) { null })
     }
 
     @Test

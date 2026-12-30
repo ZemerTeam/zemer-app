@@ -69,8 +69,11 @@ class MediaStoreHelper(private val context: Context) {
          * Whether MediaProvider has attached the volume [query] reads. If not, the query returns null before
          * Android 10 and throws "Volume external_primary not found" since. Any other failure says nothing about it.
          */
-        internal fun volumeAttached(query: () -> Closeable?): Boolean =
-            runCatching(query).fold({ it?.close(); it != null }, { it !is IllegalArgumentException })
+        internal fun volumeAttached(sdk: Int, query: () -> Closeable?): Boolean =
+            runCatching(query).fold(
+                { it?.close(); it != null || sdk >= Build.VERSION_CODES.Q },
+                { it !is IllegalArgumentException },
+            )
 
         /**
          * Whether a save needs the storage permission: before Android 10 a MediaStore save writes a path in
@@ -85,20 +88,22 @@ class MediaStoreHelper(private val context: Context) {
     /** Some devices list the primary volume before MediaProvider has attached it, so it is also queried. */
     private fun primaryVolumePresent(): Boolean =
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            volumeAttached { queryNothing(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI) }
+            volumeAttached(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI)
         } else {
             MediaStore.VOLUME_EXTERNAL_PRIMARY in MediaStore.getExternalVolumeNames(context) &&
-                volumeAttached { queryNothing(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)) }
+                volumeAttached(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
         }
 
-    private fun queryNothing(collection: Uri) =
-        context.contentResolver.query(
-            collection,
-            arrayOf(MediaStore.Audio.Media._ID),
-            "${MediaStore.Audio.Media._ID} = -1",
-            null,
-            null,
-        )
+    private fun volumeAttached(collection: Uri): Boolean =
+        volumeAttached(Build.VERSION.SDK_INT) {
+            context.contentResolver.query(
+                collection,
+                arrayOf(MediaStore.Audio.Media._ID),
+                "${MediaStore.Audio.Media._ID} = -1",
+                null,
+                null,
+            )
+        }
 
     /** [canSaveDownload] for this device. Reads a preference: call off the main thread. */
     fun canSaveDownload(video: Boolean): Boolean =
