@@ -113,7 +113,7 @@ Key declarations are the first 12 `class`/`object`/`interface`/`fun`/`val`/`var`
 | File | Lines | Key declarations |
 | --- | ---: | --- |
 | `innertube/src/main/kotlin/com/metrolist/innertube/InnerTube.kt` | 711 | class InnerTube, var httpClient, var locale, var visitorData, var dataSyncId, var cookie, var cookieMap, var useLoginForBrowse, fun createClient, fun HttpRequestBuilder, val sapisid, val currentTime, … (+35 more) |
-| `innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt` | 982 | object YouTube, val innerTube, var locale, var visitorData, var dataSyncId, var cookie, var useLoginForBrowse, fun search, val response, val sections, val searchItems, var searchContinuation, … (+139 more) |
+| `innertube/src/main/kotlin/com/metrolist/innertube/YouTube.kt` | 986 | object YouTube, val innerTube, var locale, var visitorData, var dataSyncId, var cookie, var useLoginForBrowse, fun search, val response, val sections, val searchItems, var searchContinuation, … (+140 more) |
 | `innertube/src/main/kotlin/com/metrolist/innertube/models/AccountInfo.kt` | 8 | class AccountInfo, val name, val email, val channelHandle, val thumbnailUrl |
 | `innertube/src/main/kotlin/com/metrolist/innertube/models/AutomixPreviewVideoRenderer.kt` | 18 | class AutomixPreviewVideoRenderer, val content, class Content, val automixPlaylistVideoRenderer, class AutomixPlaylistVideoRenderer, val navigationEndpoint |
 | `innertube/src/main/kotlin/com/metrolist/innertube/models/Badges.kt` | 13 | class Badges, val musicInlineBadgeRenderer, class MusicInlineBadgeRenderer, val icon |
