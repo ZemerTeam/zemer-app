@@ -378,7 +378,9 @@ object YTPlayerUtils {
                 }
 
                 if (clientIndex == fallbackClients.size - 1) {
-                    Timber.tag(TAG).d( "Last fallback — skipping validation: ${client.clientName}")
+                    // This and the two refusals below log at WARN: release builds strip DEBUG, and a crash report
+                    // must say which clients were refused before an unchecked URL was handed out.
+                    Timber.tag(TAG).w("Last fallback — skipping validation: ${client.clientName}, videoId=$videoId")
                     successClient = client.clientName
                     successClientObj = client
                     break
@@ -405,7 +407,7 @@ object YTPlayerUtils {
                     successClientObj = client
                     break
                 } else {
-                    Timber.tag(TAG).d( "Stream validation FAILED for ${client.clientName}")
+                    Timber.tag(TAG).w("Stream validation FAILED for ${client.clientName}, videoId=$videoId, hasPot=${"&pot=" in streamUrl}")
                     // A cipher client failing validation can mean a wrong-but-non-throwing signature
                     // from a stale/wrong player config — caught here at resolution, so it never
                     // reaches ExoPlayer and MusicService's 403 handler never fires. Ask the cipher to
@@ -419,7 +421,7 @@ object YTPlayerUtils {
                     }
                 }
             } else {
-                Timber.tag(TAG).d( "Status NOT OK for ${client.clientName}: ${streamPlayerResponse?.playabilityStatus?.status}, reason: ${streamPlayerResponse?.playabilityStatus?.reason}")
+                Timber.tag(TAG).w("Status NOT OK for ${client.clientName}, videoId=$videoId: ${streamPlayerResponse?.playabilityStatus?.status}, reason: ${streamPlayerResponse?.playabilityStatus?.reason}")
             }
         }
 

@@ -1085,6 +1085,8 @@ constructor(
 
         if (!response.isSuccessful) {
             response.close()
+            // `c` is the YouTube client the URL was issued to: the crash report's only word on who was refused.
+            if (!isRelay) Timber.w("Download refused: HTTP $responseCode, client=${validatedUrl.queryParameter("c")}, videoId=$songId")
             when (RelayDownload.classifyHttpError(isRelay, responseCode, response.header(ZemerRefusal.HEADER))) {
                 // Genuinely unavailable: fail fast (no 3x retry) with the contracted message.
                 RelayDownload.HttpErrorAction.UNAVAILABLE ->
