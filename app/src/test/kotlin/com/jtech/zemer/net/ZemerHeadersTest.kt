@@ -3,6 +3,7 @@ package com.jtech.zemer.net
 import com.jtech.zemer.net.ZemerHeaders.withZemerHeaders
 import com.jtech.zemer.sig.InstallCredential
 import com.jtech.zemer.sig.InstallRegistration
+import com.jtech.zemer.sig.RegistrationRetry
 import com.jtech.zemer.sig.SigCanonical
 import com.jtech.zemer.sig.ZemerSig
 import io.ktor.client.HttpClient
@@ -31,6 +32,7 @@ import org.junit.Test
 import java.net.InetAddress
 import java.security.MessageDigest
 import java.net.ServerSocket
+import java.nio.channels.UnresolvedAddressException
 import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
@@ -181,6 +183,29 @@ class ZemerHeadersTest {
         ZemerSig.install = InstallCredential(installId, ByteArray(32) { 7 })
         okGet("http://stream.zemer.io:$port/update-required-ok")
         assertNull("OkHttp clients self-heal too", ZemerSig.install)
+    }
+
+    @Test
+    fun `an answer from a Zemer server makes the due registration attempt, on both clients`() = runBlocking {
+        val port = server.localPort
+        fun due() = RegistrationRetry().apply { failed(UnresolvedAddressException(), Long.MIN_VALUE) }
+        try {
+            HttpClient(OkHttp) {
+                engine { config { dns(dns) } }
+                install(ZemerHeaders.KtorPlugin)
+            }.use { client ->
+                InstallRegistration.retry = due()
+                client.get("http://example.org:$port/page")
+                assertTrue("another host's answer says nothing about ours", InstallRegistration.retry.pending)
+                client.get("http://search.zemer.io:$port/ok")
+                assertFalse(InstallRegistration.retry.pending)
+            }
+            InstallRegistration.retry = due()
+            okGet("http://stream.zemer.io:$port/ok")
+            assertFalse("OkHttp clients too", InstallRegistration.retry.pending)
+        } finally {
+            InstallRegistration.retry = RegistrationRetry()
+        }
     }
 
     @Test

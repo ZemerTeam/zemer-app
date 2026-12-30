@@ -67,6 +67,7 @@ object ZemerHeaders {
         onResponse { response ->
             if (!ZemerHosts.isZemerHost(response.call.request.url.host)) return@onResponse
             ZemerSig.onServerDate(response.headers["Date"])
+            InstallRegistration.onServerAnswer()
             val body = refusalBody(response.call)
             UnofficialCopy.onResponse(response.status.value, response.headers[ZemerRefusal.HEADER], response.headers["Content-Type"]) { body }
             onRefusal(response.status.value, response.call.request.headers[ZemerSig.HEADER], response.headers[ZemerRefusal.HEADER], response.headers["Content-Type"]) { body }
@@ -143,6 +144,7 @@ object ZemerHeaders {
                 ?.let { builder.header(ZemerSig.HEADER, it) }
             return chain.proceed(builder.build()).also { response ->
                 ZemerSig.onServerDate(response.header("Date"))
+                InstallRegistration.onServerAnswer()
                 val body = { runCatching { response.peekBody(PEEK_BYTES).string() }.getOrNull() }
                 UnofficialCopy.onResponse(response.code, response.header(ZemerRefusal.HEADER), response.header("Content-Type"), body)
                 onRefusal(response.code, response.request.header(ZemerSig.HEADER), response.header(ZemerRefusal.HEADER), response.header("Content-Type"), body)
