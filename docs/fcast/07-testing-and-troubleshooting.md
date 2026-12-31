@@ -29,7 +29,8 @@ SDK or Android (all under `app/src/test/kotlin/com/jtech/zemer/playback/`):
 
 **Not unit-tested:** the stateful wiring (`FCastDiscoveryHandler`, `CastController`, `PlayerConnection`,
 the `MusicService` cast paths) depends on Media3, coroutines, SDK threads and Android, and the project
-has no Robolectric. Its decisions live in the pure objects above; the wiring is covered by building both
+has no Robolectric. The volume keys outside the app have a device test (`CastVolumeSessionTest` in `androidTest`,
+not run by CI). The decisions live in the pure objects above; the wiring is covered by building both
 APKs (`./gradlew :app:assembleDebug :app:assembleRelease`, `bash scripts/ui-audit.sh`) and the manual
 checklist.
 
@@ -51,8 +52,9 @@ checklist.
 10. **Widget** icon and seek bar mirror the receiver; **fullscreen lyrics** follow the remote clock.
 11. **Background mid-connect** - the picker is not stuck on "Connecting…" on return.
 12. **Volume** on both an FCast receiver and a Chromecast - keys and the slider move the receiver, the TV
-    remote moves the slider, other apps keep local volume; keys stay inert until the receiver reports a
-    level or the slider is used.
+    remote moves the slider; with Zemer in the background or the screen off the keys still move the receiver,
+    and an app playing its own sound keeps them; keys stay inert until the receiver reports a level or the
+    slider is used.
 13. **Status viewer** while casting - the receiver pauses, volume keys drive the video, and it resumes on
     close only if it was playing.
 
@@ -62,9 +64,9 @@ checklist.
 - **ABIs:** only `arm64-v8a` / `armeabi-v7a`; others get `Failed(UNSUPPORTED_DEVICE)`.
 - **Volume keys are inert until the receiver's level is known** - the SDK has no volume getter, and
   stepping the `1.0` placeholder could set a quiet receiver near max.
-- **Touch-mode dialogs with nothing focused don't route volume keys**: the `Dialog.kt` dialogs use
+- **Touch-mode dialogs with nothing focused leave the volume keys to Android**: the `Dialog.kt` dialogs use
   `seedFocus = false` (so text fields keep focus) and Compose's key pipeline needs a focused node, so
-  keys fall through to the system volume. D-pad use always focuses something.
+  the keys still move the receiver, with the system volume panel. D-pad use always focuses something.
 
 ## Logs and telemetry
 

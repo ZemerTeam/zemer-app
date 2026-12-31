@@ -94,8 +94,15 @@ volume-down (`RemoteVolumeTrackerTest`).
 Key routing is `CastVolumeKeys.decide(keyCode, action, isCasting, videoPlaybackActive)` →
 `AdjustUp` / `AdjustDown` / `Consume` / `Ignore`. Not casting, a non-volume key, or an open local video
 is `Ignore` (the OS handles it); a casting `ACTION_UP` is `Consume`d so the system volume UI does not
-flash. **Volume is app-scoped by design** - no MediaSession remote `VolumeProvider`, which could hijack
-volume in other apps - so the rule must be wired into every window:
+flash.
+
+**Outside Zemer's windows** (another app, the lock screen, the screen off) Android routes the keys: while
+casting, `CastAwarePlayer` reports a remote `DeviceInfo` (`VOLUME_STEPS` steps) and the device-volume commands,
+so media3 makes the session's playback remote and the keys, and the system volume panel, move the receiver.
+Another app that plays its own sound still gets the keys. An open local video, or the end of the cast, makes the
+session local again. `CastVolumeSessionTest` (a device test) presses the real keys.
+
+**Inside Zemer's windows** the rule stays wired into every window, so no system volume panel shows there:
 
 - The Activity: `MainActivity.dispatchKeyEvent`.
 - Overlay windows (bottom-sheet menus, dialogs) never route keys to the Activity, so
@@ -105,7 +112,7 @@ volume in other apps - so the rule must be wired into every window:
   (`BottomSheetMenu`, `AccountSettingsDialog`, the share-intent song dialog in `MainActivity`) seed
   focus; the `Dialog.kt` dialogs pass `seedFocus = false` so a text field keeps its focus (see the
   limitation in [07](07-testing-and-troubleshooting.md)). **Any new dialog/sheet window must apply
-  `castVolumeKeyModifier()`**, or its volume keys hit the system volume while casting.
+  `castVolumeKeyModifier()`**, or its volume keys show the system volume panel while casting.
 
 ## Play intent (`shouldPlay`)
 

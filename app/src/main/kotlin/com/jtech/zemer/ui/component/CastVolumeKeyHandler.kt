@@ -55,7 +55,7 @@ private fun onCastVolumeKeyEvent(event: KeyEvent, handler: FCastDiscoveryHandler
         native.keyCode,
         native.action,
         isCasting = handler.isConnected,
-        videoPlaybackActive = handler.videoPlaybackActive,
+        videoPlaybackActive = handler.videoPlaybackActive.value,
     )) {
         CastVolumeKeyAction.AdjustUp -> {
             handler.adjustVolume(+1)

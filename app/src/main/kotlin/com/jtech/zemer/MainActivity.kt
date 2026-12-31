@@ -2363,7 +2363,7 @@ class MainActivity : ComponentActivity() {
             event.keyCode,
             event.action,
             isCasting = handler?.isConnected == true,
-            videoPlaybackActive = handler?.videoPlaybackActive == true,
+            videoPlaybackActive = handler?.videoPlaybackActive?.value == true,
         )) {
             CastVolumeKeyAction.AdjustUp -> {
                 handler?.adjustVolume(+1)

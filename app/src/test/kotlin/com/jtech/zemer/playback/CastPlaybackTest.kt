@@ -157,4 +157,15 @@ class CastPlaybackTest {
             1e-9
         )
     }
+
+    @Test
+    fun `a key press moves the volume Android shows by exactly one step`() {
+        for (steps in 0..CastPlayback.VOLUME_STEPS) {
+            val volume = CastPlayback.stepsToVolume(steps)
+            assertEquals(steps, CastPlayback.volumeToSteps(volume))
+            val up = CastPlayback.volumeToSteps(CastPlayback.steppedVolume(volume, direction = 1))
+            assertEquals(minOf(steps + 1, CastPlayback.VOLUME_STEPS), up)
+        }
+        assertEquals(1.0, CastPlayback.stepsToVolume(CastPlayback.VOLUME_STEPS), 0.0)
+    }
 }

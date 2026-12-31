@@ -1,6 +1,7 @@
 package com.jtech.zemer.playback
 
 import org.fcast.sender_sdk.PlaybackState
+import kotlin.math.roundToInt
 
 /**
  * Pure mappings for FCast remote playback state and clock units, extracted so they are unit-testable
@@ -82,8 +83,17 @@ object CastPlayback {
     fun shouldEndCastOnTaskClear(stopOnTaskClear: Boolean, isCasting: Boolean): Boolean =
         stopOnTaskClear && isCasting
 
+    /** The receiver's volume as Android shows it: whole steps from 0 to this, one per key press. */
+    const val VOLUME_STEPS = 15
+
     /** Fraction of full [0.0, 1.0] volume a single hardware-key press adjusts by. */
-    const val VOLUME_STEP = 1.0 / 15
+    const val VOLUME_STEP = 1.0 / VOLUME_STEPS
+
+    /** The receiver's [0.0, 1.0] volume in [VOLUME_STEPS]. */
+    fun volumeToSteps(volume: Double): Int = (volume * VOLUME_STEPS).roundToInt()
+
+    /** Inverse of [volumeToSteps]. */
+    fun stepsToVolume(steps: Int): Double = steps.toDouble() / VOLUME_STEPS
 
     /**
      * The receiver volume [current] would move to after one press in [direction] (+1 up / -1 down),
