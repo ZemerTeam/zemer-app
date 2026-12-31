@@ -378,7 +378,7 @@ class PlayerConnection(
         if (playbackError != null) {
             // An expired stream URL is re-resolved by the service (not in RELAY); if that fails for good, the
             // resolver's own error is the one reported.
-            // Bytes that do not parse, a hole in the cached spans and a stale range (416) are refetched by the
+            // Bytes that do not parse, an unreadable cached span and a stale range (416) are refetched by the
             // service; one it does not refetch, or a downloaded file that fails, is reported by the service, after
             // its own breadcrumbs.
             val recovered = service.reResolvesExpiredUrls &&

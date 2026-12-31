@@ -36,8 +36,8 @@ object PlaybackErrors {
     fun isStaleRange(error: Throwable): Boolean = httpStatus(error) == 416
 
     /**
-     * A read that ran off the end of the cached spans: a cached item is opened by its bare media id, so a hole in
-     * the cache sends that id to the file source, which finds no such file. Fixed the same way as corrupt bytes.
+     * A cached span whose file cannot be read (gone or damaged), when the stream did not stand in for it
+     * ([streamCacheFactory]). Fixed the same way as corrupt bytes.
      */
     fun isCacheHole(error: Throwable): Boolean =
         generateSequence(error) { it.cause }.take(MAX_CAUSES).any { it is FileDataSource.FileDataSourceException }
