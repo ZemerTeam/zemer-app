@@ -54,9 +54,9 @@ The following inventory is generated from repository files outside `.git`, `.gra
 
 ### Counts
 
-- Files counted: `1486`
+- Files counted: `1488`
 - By extension:
-  - `.kt`: `978`
+  - `.kt`: `980`
   - `.xml`: `196`
   - `.mjs`: `110`
   - `.md`: `64`
@@ -150,6 +150,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/RelatedSongsInsertTest.kt` | 52 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/StatsQueriesTest.kt` | 98 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/playback/CastVolumeSessionTest.kt` | 136 lines | `.kt` |
+| `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 158 lines | `.kt` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | `.xml` |
 | `app/src/main/AndroidManifest.xml` | 306 lines | `.xml` |
 | `app/src/main/cpp/zemersig/CMakeLists.txt` | 14 lines | `.txt` |
@@ -344,7 +345,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaLibrarySessionCallback.kt` | 812 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaStoreDownloadManager.kt` | 1296 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaStoreDownloadService.kt` | 320 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/MusicService.kt` | 3370 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/MusicService.kt` | 3376 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/NotificationGate.kt` | 40 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlaybackErrors.kt` | 82 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/PlaybackNonceRegistry.kt` | 76 lines | `.kt` |
@@ -356,6 +357,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/ResumeShortcut.kt` | 19 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SeekMath.kt` | 15 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SleepTimer.kt` | 81 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/StreamCache.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoAvailabilityCache.kt` | 69 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoDecoderCaps.kt` | 35 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoModeController.kt` | 893 lines | `.kt` |
@@ -1296,7 +1298,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/README.md` | 44 lines | `.md` |
 | `docs/app/README.md` | 199 lines | `.md` |
 | `docs/app/database.md` | 662 lines | `.md` |
-| `docs/app/playback.md` | 123 lines | `.md` |
+| `docs/app/playback.md` | 124 lines | `.md` |
 | `docs/app/preferences-sync-auth.md` | 224 lines | `.md` |
 | `docs/app/viewmodels.md` | 132 lines | `.md` |
 | `docs/build-release.md` | 62 lines | `.md` |
@@ -1330,7 +1332,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/recognize_music/02-whitelist-guarantee.md` | 69 lines | `.md` |
 | `docs/recognize_music/03-entry-points-and-ui.md` | 80 lines | `.md` |
 | `docs/recognize_music/README.md` | 73 lines | `.md` |
-| `docs/reference/kotlin-files.md` | 991 lines | `.md` |
+| `docs/reference/kotlin-files.md` | 993 lines | `.md` |
 | `docs/reference/non-kotlin-files.md` | 457 lines | `.md` |
 | `docs/reference/resource-index.md` | 318 lines | `.md` |
 | `docs/remote_cipher_config/01-concepts-and-format.md` | 135 lines | `.md` |
@@ -1338,7 +1340,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/remote_cipher_config/03-extraction-and-self-heal.md` | 102 lines | `.md` |
 | `docs/remote_cipher_config/04-operations.md` | 131 lines | `.md` |
 | `docs/remote_cipher_config/README.md` | 60 lines | `.md` |
-| `docs/repository-map.md` | 1579 lines | `.md` |
+| `docs/repository-map.md` | 1581 lines | `.md` |
 | `docs/sabr/README.md` | 375 lines | `.md` |
 | `docs/stations/README.md` | 72 lines | `.md` |
 | `docs/status/README.md` | 93 lines | `.md` |
