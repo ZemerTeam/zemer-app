@@ -1143,10 +1143,10 @@ detail: `docs/ui/standards.md §12`. Rules:
 - **`requestedVideoBitrate` survives a failed attempt** - cleared on success/cancel/delete, never in the
   per-attempt `finally` (else `retryDownload` falls back to uncapped quality).
 - **No shared storage volume = fail up front:** a download whose save needs the primary shared volume (every
-  MediaStore save on API 29+; only an audio download to a custom folder does not) fails at once when that volume is
+  MediaStore save; only an audio download to a custom folder does not) fails at once when that volume is
   missing or unmounted (`MediaStoreHelper.canSaveDownload`, warn-logged, nothing fetched); a device state, not a bug.
-  Listed is not enough: some devices list the volume before MediaProvider attaches it, so the check also runs a query
-  that matches nothing and treats "Volume ... not found" as missing.
+  The check is a query that matches nothing (`volumeAttached`), since some devices list the volume before MediaProvider
+  attaches it: "Volume ... not found" means missing, and before Android 10 a null cursor does (the only sign there).
   So does a MediaStore save before Android 10 without the storage permission (`missingStoragePermission`; the row
   reads "Storage permission required"). Every menu's Download and Retry ask for the permission first
   (`downloadMenuItem`'s required `storageGate`, `rememberStoragePermissionGate`) and run whatever the answer, so the
