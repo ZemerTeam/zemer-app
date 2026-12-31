@@ -10,7 +10,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/androidTest/kotlin/com/jtech/zemer/OpusDevicePipelineTest.kt` | 108 | `com.jtech.zemer` | no | 7 | 29 | android.util, androidx.test, java.io, org.junit |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/RelatedSongsInsertTest.kt` | 52 | `com.jtech.zemer.db` | no | 12 | 9 | android.database, androidx.room, androidx.test, org.junit |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/StatsQueriesTest.kt` | 98 | `com.jtech.zemer.db` | no | 15 | 14 | androidx.room, androidx.test, java.time, kotlinx.coroutines, org.junit |
-| `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 134 | `com.jtech.zemer.playback` | no | 22 | 29 | android.net, androidx.media3, androidx.test, java.io, okhttp3.OkHttpClient, org.junit |
+| `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 158 | `com.jtech.zemer.playback` | no | 24 | 36 | android.net, androidx.media3, androidx.test, java.io, okhttp3.OkHttpClient, org.junit |
 | `app/src/main/kotlin/com/dpi/ActivityLifecycleManager.kt` | 127 | `com.dpi` | no | 9 | 28 | android.annotation, android.app, android.os, java.util, timber.log |
 | `app/src/main/kotlin/com/dpi/BaseLifecycleContentProvider.kt` | 36 | `com.dpi` | no | 4 | 7 | android.content, android.database, android.net |
 | `app/src/main/kotlin/com/dpi/DensityConfiguration.kt` | 136 | `com.dpi` | no | 8 | 15 | android.annotation, android.app, android.content, android.os, android.util, timber.log |
@@ -205,7 +205,7 @@ Every tracked Kotlin file is listed with hard metadata extracted from the file t
 | `app/src/main/kotlin/com/jtech/zemer/playback/ResumeShortcut.kt` | 19 | `com.jtech.zemer.playback` | no | 0 | 3 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SeekMath.kt` | 15 | `com.jtech.zemer.playback` | no | 0 | 3 |  |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SleepTimer.kt` | 81 | `com.jtech.zemer.playback` | no | 11 | 12 | androidx.compose, androidx.media3, kotlin.time, kotlinx.coroutines |
-| `app/src/main/kotlin/com/jtech/zemer/playback/StreamCache.kt` | 34 | `com.jtech.zemer.playback` | no | 4 | 1 | androidx.media3 |
+| `app/src/main/kotlin/com/jtech/zemer/playback/StreamCache.kt` | 48 | `com.jtech.zemer.playback` | no | 7 | 4 | androidx.media3 |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoAvailabilityCache.kt` | 69 | `com.jtech.zemer.playback` | no | 3 | 18 | kotlinx.coroutines |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoDecoderCaps.kt` | 35 | `com.jtech.zemer.playback` | no | 2 | 6 | android.media, java.util |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoModeController.kt` | 893 | `com.jtech.zemer.playback` | no | 33 | 124 | android.os, android.view, androidx.media3, kotlinx.coroutines, org.fcast, timber.log |

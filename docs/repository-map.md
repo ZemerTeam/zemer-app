@@ -149,7 +149,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/androidTest/kotlin/com/jtech/zemer/OpusDevicePipelineTest.kt` | 108 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/RelatedSongsInsertTest.kt` | 52 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/StatsQueriesTest.kt` | 98 lines | `.kt` |
-| `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 134 lines | `.kt` |
+| `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 158 lines | `.kt` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | `.xml` |
 | `app/src/main/AndroidManifest.xml` | 306 lines | `.xml` |
 | `app/src/main/cpp/zemersig/CMakeLists.txt` | 14 lines | `.txt` |
@@ -356,7 +356,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/ResumeShortcut.kt` | 19 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SeekMath.kt` | 15 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/SleepTimer.kt` | 81 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/StreamCache.kt` | 34 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/StreamCache.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoAvailabilityCache.kt` | 69 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoDecoderCaps.kt` | 35 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/VideoModeController.kt` | 893 lines | `.kt` |

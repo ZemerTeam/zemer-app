@@ -2,6 +2,7 @@ package com.jtech.zemer.playback
 
 import android.net.Uri
 import androidx.media3.common.C
+import androidx.media3.common.ParserException
 import androidx.media3.database.StandaloneDatabaseProvider
 import androidx.media3.datasource.ByteArrayDataSource
 import androidx.media3.datasource.DataSource
@@ -19,6 +20,7 @@ import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.io.File
@@ -28,7 +30,7 @@ class StreamCacheTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val dir = File(context.cacheDir, "stream-cache-test")
     private val media = ByteArray(300_000) { (it * 31 % 251).toByte() }
-    private val url = Uri.parse("https://example.invalid/stream")
+    private val url = Uri.parse("https://example.invalid/stream?clen=300000")
     private lateinit var downloads: SimpleCache
     private lateinit var player: SimpleCache
     private val resolvedAt = mutableListOf<Long>()
@@ -107,6 +109,28 @@ class StreamCacheTest {
         val offline = DataSource.Factory { ByteArrayDataSource { error("fully cached: no stream needed") } }
         assertArrayEquals(media, readAll("video:gap", offline))
         assertEquals(emptyList<Long>(), resolvedAt)
+    }
+
+    /** Say 480p cached on Wi-Fi and 360p picked on mobile data: the two must never be joined into one file. */
+    @Test
+    fun aStreamInAnotherFormatDoesNotFollowTheCachedBytes() {
+        val key = "video:format"
+        cache(key, 0, 100_000)
+        cache(key, 200_000, C.LENGTH_UNSET.toLong())
+        val other = ByteArray(150_000) { 7 }
+        val otherUrl = Uri.parse("https://example.invalid/stream?clen=150000")
+        val otherSource = streamCacheFactory(
+            downloads, player, { ByteArrayDataSource { other } }, { it.withUri(otherUrl) },
+        ).createDataSource()
+        val spec = spec(key).buildUpon().setPosition(100_000).build()
+
+        val error = assertThrows(ParserException::class.java) { otherSource.open(spec) }
+        otherSource.close()
+        assertTrue("fetched afresh, not retried in place", PlaybackErrors.isCorruptMedia(error))
+        assertEquals("nothing of the old format is left", 0, player.getCachedSpans(key).size)
+
+        assertEquals(50_000L, otherSource.open(spec))
+        otherSource.close()
     }
 
     @Test
