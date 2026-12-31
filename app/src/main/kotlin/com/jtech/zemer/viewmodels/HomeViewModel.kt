@@ -890,6 +890,9 @@ class HomeViewModel @Inject constructor(
             uiState.update { it.copy(isRefreshing = true) }
             try {
                 load(force = true)
+                // A load already running makes the call above return at once. Stay refreshing until that one ends,
+                // or every further pull re-requests all the other rows (110 rounds in a minute on a slow phone).
+                uiState.first { !it.isLoading }
             } catch (e: java.util.concurrent.CancellationException) {
                 throw e
             } catch (e: Exception) {
