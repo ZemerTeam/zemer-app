@@ -40,11 +40,11 @@ import androidx.media3.common.Player.STATE_IDLE
 import androidx.media3.common.Timeline
 import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.cache.CacheDataSource
-import androidx.media3.datasource.cache.CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR
 import androidx.media3.datasource.cache.SimpleCache
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -1878,8 +1878,8 @@ class MusicService :
             return
         }
 
-        // Bytes the extractor cannot parse, a range past the end of a changed resource (416), or a read that ran
-        // off the cached spans: drop this item's cached spans and fetch it fresh, once. A downloaded
+        // Bytes the extractor cannot parse, a range past the end of a changed resource (416), or a cached span
+        // that cannot be read: drop this item's cached spans and fetch it fresh, once. A downloaded
         // file and RELAY are left to the paths below (a file is not re-fetched here; relay has no cache).
         val failedId = player.currentMediaItem?.mediaId
         // SABR keeps its own stream registry and replay spool, which this cache purge would not reach.
@@ -2056,26 +2056,20 @@ class MusicService :
     }
 
     private fun createCacheDataSource(): CacheDataSource.Factory =
-        CacheDataSource
-            .Factory()
-            .setCache(downloadCache)
-            .setUpstreamDataSourceFactory(
-                CacheDataSource
-                    .Factory()
-                    .setCache(playerCache)
-                    .setUpstreamDataSourceFactory(
-                        DefaultDataSource.Factory(
-                            this,
-                            OkHttpDataSource.Factory(
-                            OkHttpClient
-                                .Builder()
-                                .dns(ResilientDns())
-                                .build(),
-                            ),
-                        ),
-                    ),
-            ).setCacheWriteDataSinkFactory(null)
-            .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
+        streamCacheFactory(
+            downloadCache,
+            playerCache,
+            DefaultDataSource.Factory(
+                this,
+                OkHttpDataSource.Factory(
+                    OkHttpClient
+                        .Builder()
+                        .dns(ResilientDns())
+                        .build(),
+                ),
+            ),
+            streamResolver(cacheRanOut = true),
+        )
 
     /** Per-media-item source decision, made at the position-0 open that starts playback: true = playing
      *  the local downloaded file, false/absent = streaming. Later opens (seeks, cache-span re-opens)
@@ -2188,8 +2182,18 @@ class MusicService :
     private fun stampCpn(url: String, mediaId: String): String =
         PlaybackNonceRegistry.appendCpn(url, watchTimeReporter.mediaCpnFor(VideoRendition.baseVideoId(mediaId)))
 
-    private fun createDataSourceFactory(): DataSource.Factory {
-        return ResolvingDataSource.Factory(createCacheDataSource()) { dataSpec ->
+    private fun createDataSourceFactory(): DataSource.Factory =
+        ResolvingDataSource.Factory(createCacheDataSource(), streamResolver(cacheRanOut = false))
+
+    /**
+     * Resolves an open to the cached bytes, the downloaded file or a stream URL. [cacheRanOut]: a read that started
+     * on cached bytes needs the ones after them ([streamCacheFactory]), so only a URL will do, for the whole gap.
+     */
+    private fun streamResolver(cacheRanOut: Boolean): ResolvingDataSource.Resolver {
+        fun firstChunk(spec: DataSpec) =
+            if (cacheRanOut) spec else spec.subrange(spec.uriPositionOffset, CHUNK_LENGTH)
+
+        return ResolvingDataSource.Resolver { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
 
             // Video-mode rendition: a `video:<id>` key resolves its video stream via the same
@@ -2205,11 +2209,11 @@ class MusicService :
                 // switch can never mix containers in one resource (the corruption class the
                 // position-0 purge exists for). Plain `video:<id>` stays the automatic pick.
                 val renditionItag = VideoRendition.renditionItag(mediaId)
-                if (playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH)) {
-                    return@Factory dataSpec
+                if (!cacheRanOut && playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH)) {
+                    return@Resolver dataSpec
                 }
                 songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let {
-                    return@Factory dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
+                    return@Resolver dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
                 }
                 // The shared metered-aware cap (one policy with muxed downloads — VideoRendition).
                 // Governs only the AUTOMATIC pick: an explicit rung is the user's own choice.
@@ -2251,7 +2255,7 @@ class MusicService :
                 // One resolution seeds EVERY rung's URL + the merge-audio partner, so a quality
                 // switch (and the adaptive rung's audio track) never pays another round-trip.
                 seedVideoUrlCaches(renditionId, nonNullVideo)
-                return@Factory dataSpec.withUri(stampCpn(videoUrl, mediaId).toUri()).subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
+                return@Resolver firstChunk(dataSpec.withUri(stampCpn(videoUrl, mediaId).toUri()))
             }
 
             // The audio half of an adaptive (video-only) quality rung — the MergingMediaSource's
@@ -2261,11 +2265,11 @@ class MusicService :
             // Tracker, recoverSong) — the ordinary audio path already owns those for this id.
             if (VideoRendition.isMergeAudioKey(mediaId)) {
                 val audioId = mediaId.removePrefix("videoaudio:")
-                if (playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH)) {
-                    return@Factory dataSpec
+                if (!cacheRanOut && playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH)) {
+                    return@Resolver dataSpec
                 }
                 songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let {
-                    return@Factory dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
+                    return@Resolver dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
                 }
                 val mergeAudio = runBlocking(Dispatchers.IO) {
                     YTPlayerUtils.playerResponseForPlayback(
@@ -2294,21 +2298,23 @@ class MusicService :
                 }
                 songUrlCache[mediaId] =
                     nonNullAudio.streamUrl to System.currentTimeMillis() + (nonNullAudio.streamExpiresInSeconds * 1000L)
-                return@Factory dataSpec.withUri(stampCpn(nonNullAudio.streamUrl, mediaId).toUri()).subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
+                return@Resolver firstChunk(dataSpec.withUri(stampCpn(nonNullAudio.streamUrl, mediaId).toUri()))
             }
 
             // Downloaded local file? Decide once at position 0 and honor it later; self-repair a stale
             // file. Shared with the RELAY resolver via [resolveDownloadedFileUri].
-            resolveDownloadedFileUri(mediaId, dataSpec.position)?.let {
-                return@Factory dataSpec.withUri(it.toUri())
+            if (!cacheRanOut) {
+                resolveDownloadedFileUri(mediaId, dataSpec.position)?.let {
+                    return@Resolver dataSpec.withUri(it.toUri())
+                }
             }
 
-            if (downloadCache.isCached(
+            if (!cacheRanOut && (downloadCache.isCached(
                     mediaId,
                     dataSpec.position,
                     if (dataSpec.length >= 0) dataSpec.length else 1
                 ) ||
-                playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH)
+                playerCache.isCached(mediaId, dataSpec.position, CHUNK_LENGTH))
             ) {
                 // Cached playback skips the stream resolution that records musicVideoType, so kick the
                 // on-demand probe NOW (deduped, one light call per unknown id per session) — the
@@ -2317,12 +2323,12 @@ class MusicService :
                 // the fallback for items that start mid-span).
                 videoModeController.requestVideoAvailability(mediaId)
                 scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
-                return@Factory dataSpec
+                return@Resolver dataSpec
             }
 
             songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let {
                 scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
-                return@Factory dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
+                return@Resolver dataSpec.withUri(stampCpn(it.first, mediaId).toUri())
             }
 
             val currentAuthCookie = YouTube.cookie
@@ -2413,7 +2419,7 @@ class MusicService :
                 // Keep the cast-MIME cache coherent with the URL cache it's written alongside, so a song
                 // played locally first then cast carries its real container (not the "audio/mp4" default).
                 songMimeCache[mediaId] = format.mimeType.split(";")[0]
-                return@Factory dataSpec.withUri(stampCpn(streamUrl, mediaId).toUri()).subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
+                return@Resolver firstChunk(dataSpec.withUri(stampCpn(streamUrl, mediaId).toUri()))
             }
         }
     }
