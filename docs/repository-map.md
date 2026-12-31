@@ -54,9 +54,9 @@ The following inventory is generated from repository files outside `.git`, `.gra
 
 ### Counts
 
-- Files counted: `1487`
+- Files counted: `1488`
 - By extension:
-  - `.kt`: `979`
+  - `.kt`: `980`
   - `.xml`: `196`
   - `.mjs`: `110`
   - `.md`: `64`
@@ -149,6 +149,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/androidTest/kotlin/com/jtech/zemer/OpusDevicePipelineTest.kt` | 108 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/RelatedSongsInsertTest.kt` | 52 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/db/StatsQueriesTest.kt` | 98 lines | `.kt` |
+| `app/src/androidTest/kotlin/com/jtech/zemer/playback/CastVolumeSessionTest.kt` | 136 lines | `.kt` |
 | `app/src/androidTest/kotlin/com/jtech/zemer/playback/StreamCacheTest.kt` | 158 lines | `.kt` |
 | `app/src/debug/res/values/app_name.xml` | 4 lines | `.xml` |
 | `app/src/main/AndroidManifest.xml` | 306 lines | `.xml` |
@@ -314,7 +315,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/offline/SubsetSynonyms.kt` | 74 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/payments/DonationClient.kt` | 98 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastAutoAdvance.kt` | 75 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/CastAwarePlayer.kt` | 203 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/CastAwarePlayer.kt` | 263 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastConnect.kt` | 139 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastConnector.kt` | 94 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastController.kt` | 386 lines | `.kt` |
@@ -324,7 +325,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastErrorRecovery.kt` | 73 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastIdleWatchdog.kt` | 53 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastNativeLibLoader.kt` | 207 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/CastPlayback.kt` | 95 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/CastPlayback.kt` | 105 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastRelayProtocol.kt` | 89 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastSessionLocks.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/CastStreamRelay.kt` | 375 lines | `.kt` |
@@ -338,7 +339,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodePositionTracker.kt` | 157 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/EpisodeResume.kt` | 39 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ErrorSkipGuard.kt` | 57 lines | `.kt` |
-| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 390 lines | `.kt` |
+| `app/src/main/kotlin/com/jtech/zemer/playback/FCastDiscoveryHandler.kt` | 389 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ForegroundSafeNotificationProvider.kt` | 48 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/ListenAccumulator.kt` | 69 lines | `.kt` |
 | `app/src/main/kotlin/com/jtech/zemer/playback/MediaLibrarySessionCallback.kt` | 812 lines | `.kt` |
@@ -1096,7 +1097,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastErrorRecoveryTest.kt` | 120 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastIdleWatchdogTest.kt` | 65 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastNativeLibLoaderTest.kt` | 84 lines | `.kt` |
-| `app/src/test/kotlin/com/jtech/zemer/playback/CastPlaybackTest.kt` | 160 lines | `.kt` |
+| `app/src/test/kotlin/com/jtech/zemer/playback/CastPlaybackTest.kt` | 171 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastRelayProtocolTest.kt` | 125 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastStreamRelayTest.kt` | 342 lines | `.kt` |
 | `app/src/test/kotlin/com/jtech/zemer/playback/CastVolumeKeysTest.kt` | 93 lines | `.kt` |
@@ -1304,10 +1305,10 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/fcast/01-architecture.md` | 67 lines | `.md` |
 | `docs/fcast/02-on-demand-native-lib.md` | 59 lines | `.md` |
 | `docs/fcast/03-discovery-and-connection.md` | 113 lines | `.md` |
-| `docs/fcast/04-playback-and-transport.md` | 152 lines | `.md` |
+| `docs/fcast/04-playback-and-transport.md` | 159 lines | `.md` |
 | `docs/fcast/05-auto-advance.md` | 116 lines | `.md` |
 | `docs/fcast/06-ui.md` | 67 lines | `.md` |
-| `docs/fcast/07-testing-and-troubleshooting.md` | 123 lines | `.md` |
+| `docs/fcast/07-testing-and-troubleshooting.md` | 125 lines | `.md` |
 | `docs/fcast/README.md` | 68 lines | `.md` |
 | `docs/generate.py` | 1309 lines | `.py` |
 | `docs/genres/README.md` | 99 lines | `.md` |
@@ -1331,7 +1332,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/recognize_music/02-whitelist-guarantee.md` | 69 lines | `.md` |
 | `docs/recognize_music/03-entry-points-and-ui.md` | 80 lines | `.md` |
 | `docs/recognize_music/README.md` | 73 lines | `.md` |
-| `docs/reference/kotlin-files.md` | 992 lines | `.md` |
+| `docs/reference/kotlin-files.md` | 993 lines | `.md` |
 | `docs/reference/non-kotlin-files.md` | 457 lines | `.md` |
 | `docs/reference/resource-index.md` | 318 lines | `.md` |
 | `docs/remote_cipher_config/01-concepts-and-format.md` | 135 lines | `.md` |
@@ -1339,7 +1340,7 @@ The following inventory is generated from repository files outside `.git`, `.gra
 | `docs/remote_cipher_config/03-extraction-and-self-heal.md` | 102 lines | `.md` |
 | `docs/remote_cipher_config/04-operations.md` | 131 lines | `.md` |
 | `docs/remote_cipher_config/README.md` | 60 lines | `.md` |
-| `docs/repository-map.md` | 1580 lines | `.md` |
+| `docs/repository-map.md` | 1581 lines | `.md` |
 | `docs/sabr/README.md` | 375 lines | `.md` |
 | `docs/stations/README.md` | 72 lines | `.md` |
 | `docs/status/README.md` | 93 lines | `.md` |

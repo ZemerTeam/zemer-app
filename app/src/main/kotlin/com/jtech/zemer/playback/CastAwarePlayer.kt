@@ -1,9 +1,14 @@
 package com.jtech.zemer.playback
 
+import androidx.media3.common.DeviceInfo
 import androidx.media3.common.FlagSet
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.Player
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.dropWhile
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -54,6 +59,51 @@ class CastAwarePlayer(
                 if (casting) notifyPlayStateChanged()
             }
         }
+        // Tell the session when the volume keys change hands. Before the first cast there is nothing to tell.
+        scope.launch {
+            combine(discoveryHandler.remoteConnectionState, discoveryHandler.videoPlaybackActive) { _, _ -> remoteVolume }
+                .distinctUntilChanged()
+                .dropWhile { !it }
+                .collect { notifyVolumeDeviceChanged() }
+        }
+        scope.launch {
+            discoveryHandler.remoteVolume.map(CastPlayback::volumeToSteps).distinctUntilChanged().collect { steps ->
+                if (remoteVolume) listeners.toList().forEach { it.onDeviceVolumeChanged(steps, false) }
+            }
+        }
+    }
+
+    /**
+     * Whether the volume keys belong to the receiver. While true the session reports a remote device, so Android
+     * sends it the keys wherever they are pressed (another app, the lock screen, the screen off), not only in Zemer's
+     * own windows ([CastVolumeKeys]). Another app that plays its own sound still gets them.
+     */
+    private val remoteVolume: Boolean get() = casting && !discoveryHandler.videoPlaybackActive.value
+
+    private fun notifyVolumeDeviceChanged() {
+        val commands = availableCommands
+        listeners.toList().forEach { l ->
+            l.onAvailableCommandsChanged(commands)
+            l.onDeviceInfoChanged(deviceInfo)
+            l.onDeviceVolumeChanged(deviceVolume, isDeviceMuted)
+        }
+    }
+
+    override fun getDeviceInfo(): DeviceInfo = if (remoteVolume) CAST_DEVICE else super.getDeviceInfo()
+
+    override fun getDeviceVolume(): Int =
+        if (remoteVolume) CastPlayback.volumeToSteps(discoveryHandler.remoteVolume.value) else super.getDeviceVolume()
+
+    override fun setDeviceVolume(volume: Int, flags: Int) {
+        if (remoteVolume) discoveryHandler.setVolume(CastPlayback.stepsToVolume(volume)) else super.setDeviceVolume(volume, flags)
+    }
+
+    override fun increaseDeviceVolume(flags: Int) {
+        if (remoteVolume) discoveryHandler.adjustVolume(+1) else super.increaseDeviceVolume(flags)
+    }
+
+    override fun decreaseDeviceVolume(flags: Int) {
+        if (remoteVolume) discoveryHandler.adjustVolume(-1) else super.decreaseDeviceVolume(flags)
     }
 
     override fun addListener(listener: Player.Listener) {
@@ -86,28 +136,33 @@ class CastAwarePlayer(
         }
     }
 
-    override fun getAvailableCommands(): Player.Commands =
-        if (maskTransportForStation) {
-            super.getAvailableCommands().buildUpon()
-                .removeAll(
-                    Player.COMMAND_SEEK_TO_NEXT,
-                    Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM,
-                    Player.COMMAND_SEEK_TO_PREVIOUS,
-                    Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
-                    Player.COMMAND_SEEK_BACK,
-                    Player.COMMAND_SEEK_FORWARD,
-                    Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
-                    Player.COMMAND_SEEK_TO_MEDIA_ITEM,
-                    Player.COMMAND_SET_REPEAT_MODE,
-                    Player.COMMAND_SET_SHUFFLE_MODE,
-                )
-                .build()
-        } else {
-            super.getAvailableCommands()
+    override fun getAvailableCommands(): Player.Commands {
+        val commands = super.getAvailableCommands().buildUpon()
+        if (remoteVolume) {
+            commands.addAll(
+                Player.COMMAND_GET_DEVICE_VOLUME,
+                Player.COMMAND_SET_DEVICE_VOLUME_WITH_FLAGS,
+                Player.COMMAND_ADJUST_DEVICE_VOLUME_WITH_FLAGS,
+            )
         }
+        if (maskTransportForStation) {
+            commands.removeAll(
+                Player.COMMAND_SEEK_TO_NEXT,
+                Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM,
+                Player.COMMAND_SEEK_TO_PREVIOUS,
+                Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
+                Player.COMMAND_SEEK_BACK,
+                Player.COMMAND_SEEK_FORWARD,
+                Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM,
+                Player.COMMAND_SEEK_TO_MEDIA_ITEM,
+                Player.COMMAND_SET_REPEAT_MODE,
+                Player.COMMAND_SET_SHUFFLE_MODE,
+            )
+        }
+        return commands.build()
+    }
 
-    override fun isCommandAvailable(command: Int): Boolean =
-        if (maskTransportForStation) getAvailableCommands().contains(command) else super.isCommandAvailable(command)
+    override fun isCommandAvailable(command: Int): Boolean = getAvailableCommands().contains(command)
 
     // While casting, present the receiver's play state so external surfaces show the correct play/pause
     // icon instead of the paused local player's. Kept mutually consistent (READY + playWhenReady) so
@@ -199,5 +254,10 @@ class CastAwarePlayer(
         val pct = position.toDouble() / duration.toDouble() * 100.0
         if (pct.isNaN()) return 0
         return pct.toInt().coerceIn(0, 100)
+    }
+
+    private companion object {
+        val CAST_DEVICE: DeviceInfo =
+            DeviceInfo.Builder(DeviceInfo.PLAYBACK_TYPE_REMOTE).setMaxVolume(CastPlayback.VOLUME_STEPS).build()
     }
 }

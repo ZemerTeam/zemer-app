@@ -154,9 +154,8 @@ class FCastDiscoveryHandler : DeviceDiscovererEventHandler {
 
     // True while a status viewer (StoryScreen / SavedStatusScreen) is playing a video on the phone
     // itself (the receiver is paused underneath it). Read by the hardware-volume-key routing so those keys adjust the local
-    // video rather than the muted receiver — see CastVolumeKeys.decide. Written from the UI (main
-    // thread), read on the key-dispatch (main) thread; @Volatile for safe publication regardless.
-    @Volatile var videoPlaybackActive: Boolean = false
+    // video rather than the muted receiver — see CastVolumeKeys.decide and CastAwarePlayer.getDeviceInfo.
+    val videoPlaybackActive = MutableStateFlow(false)
 
     // Tracking current playback intent and content for reconnections.
     @Volatile var shouldPlay: Boolean = true
