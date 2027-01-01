@@ -48,7 +48,8 @@ data class PlayerResponse(
     @Serializable
     data class StreamingData(
         val formats: List<Format>?,
-        val adaptiveFormats: List<Format>,
+        // some answers arrive without it; a required field failed the whole player response
+        val adaptiveFormats: List<Format> = emptyList(),
         val expiresInSeconds: Int,
         // The SABR/UMP media endpoint (additive). Present on modern clients; the app POSTs a
         // VideoPlaybackAbrRequest here to stream when SABR mode is on (see playback/sabr/).
